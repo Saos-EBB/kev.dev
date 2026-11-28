@@ -1,0 +1,346 @@
+/* /adhdActivated (loud.ts): light, shade and slam-ins on top of the room's own
+   styles. Everything is keyed on <html data-fx="loud">, which adhdActivated.html
+   sets, and reduced motion drops the attribute.
+   The light stays quiet: a soft halo here and there, nothing that shines all
+   the time. The loading grid and running text keep their plain look. */
+:root[data-fx="loud"] {
+  --fx-glow: var(--ai-accent);
+  --fx-shine: #ffffff;
+  --fx-soft: color-mix(in srgb, var(--fx-glow) 40%, transparent);
+  --fx-slam: cubic-bezier(0.2, 1.5, 0.3, 1); /* overshoots, then sits */
+}
+
+:root[data-fx="loud"][data-ai-theme="white"] {
+  --fx-glow: #3f9fd6;
+  --fx-shine: #89cff0;
+}
+
+/* ── what loud.ts puts over the page ── */
+.fx-sparks,
+.fx-flash,
+.fx-sweep {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.fx-flash {
+  background: var(--fx-shine);
+  opacity: 0;
+}
+
+.fx-sweep {
+  background: linear-gradient(100deg, transparent 38%, color-mix(in srgb, var(--fx-shine) 14%, transparent) 50%, transparent 62%);
+  opacity: 0;
+}
+
+/* ── the room ── */
+/* The same function list in both states, so the hit can fade back into it. */
+:root[data-fx="loud"] .ai-skull {
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--ai-ink) 50%, transparent)) drop-shadow(0 0 14px var(--fx-soft)) brightness(1);
+}
+
+:root[data-fx="loud"] .ai-skull.fx-hit {
+  animation: fx-chroma 320ms ease-out;
+}
+
+/* ── light and reflections in the room (room-light.ts) ──
+   Between the paint and the words. The shadow color is the wall's own, only
+   darker, so shade never turns the cherry grey; on white it has to stay light,
+   or the white room turns into a blue one. */
+:root[data-fx="loud"] {
+  --fx-shadow: #14030a;
+  --fx-dim: 50%; /* how much of it the dark and the deepest shade are */
+}
+
+:root[data-fx="loud"][data-ai-theme="white"] {
+  --fx-shadow: #2f6f96;
+  --fx-dim: 26%;
+}
+
+.fx-room {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+  --mx: 50%; /* the torch */
+  --my: 38%;
+  --foot: 78%; /* where the skull stands */
+  --middle: 50%;
+  --shade: color-mix(in srgb, var(--fx-shadow) var(--fx-dim), transparent);
+  --shade-soft: color-mix(in srgb, var(--fx-shadow) calc(var(--fx-dim) * 0.5), transparent);
+}
+
+.fx-room.is-on {
+  opacity: 1;
+}
+
+.fx-room > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The walls' material: a fine grain, the same everywhere. */
+.fx-grain {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.28;
+}
+
+:root[data-ai-theme="white"] .fx-grain {
+  opacity: 0.14;
+}
+
+/* Corners get less light: a soft dark line along every edge of the room. */
+.fx-corners {
+  filter: blur(0.9rem);
+  opacity: 0.7;
+}
+
+.fx-corners path {
+  fill: none;
+  stroke: var(--shade);
+  stroke-width: 2.4;
+}
+
+/* The skull's glow lands on the wall behind it and the floor under it. */
+.fx-spill {
+  background:
+    radial-gradient(ellipse 30% 44% at var(--middle) 50%, color-mix(in srgb, var(--fx-glow) 14%, transparent), transparent 72%),
+    radial-gradient(ellipse 24% 9% at var(--middle) calc(var(--foot) + 4%), color-mix(in srgb, var(--fx-glow) 16%, transparent), transparent 75%);
+}
+
+/* Polished floor: a streak of light under the torch. */
+.fx-sheen {
+  background: radial-gradient(ellipse 22% 70% at var(--mx) 62%, color-mix(in srgb, var(--fx-shine) 16%, transparent), transparent 70%);
+}
+
+/* The skull's shadow, where it stands. */
+.fx-shadow {
+  background: radial-gradient(ellipse 19% 5% at var(--middle) var(--foot), color-mix(in srgb, var(--fx-shadow) 80%, transparent) 0%, color-mix(in srgb, var(--fx-shadow) 40%, transparent) 45%, transparent 100%);
+}
+
+/* The dark, with two holes in it: around the skull and around the torch.
+   room-light.ts moves its opacity (a blow lights the room, the tube flickers). */
+.fx-dark {
+  background: var(--shade);
+  -webkit-mask-image: radial-gradient(circle at var(--middle) 50%, transparent 16vmax, #000 56vmax), radial-gradient(circle at var(--mx) var(--my), transparent 6vmax, #000 32vmax);
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(circle at var(--middle) 50%, transparent 16vmax, #000 56vmax), radial-gradient(circle at var(--mx) var(--my), transparent 6vmax, #000 32vmax);
+  mask-composite: intersect;
+}
+
+.fx-torch {
+  background: radial-gradient(circle at var(--mx) var(--my), color-mix(in srgb, var(--fx-shine) 9%, transparent), transparent 24vmax);
+}
+
+/* ── buttons ──
+   A soft halo, no more. The shine only runs once, when a button is pointed at. */
+:root[data-fx="loud"] :is(.ai-word, .ai-button, .ai-proj-more) {
+  overflow: hidden;
+  box-shadow: 0 0 0.7rem var(--fx-soft), var(--fx-cast, 0 0 0 transparent);
+}
+
+/* The signs hang in front of their wall: each throws a shadow away from the
+   skull, which is where the light comes from. */
+:root[data-fx="loud"] .ai-word { --cast: color-mix(in srgb, var(--fx-shadow) 75%, transparent); }
+:root[data-fx="loud"] .ai-word--left { --fx-cast: -1.3rem 0.9rem 1.5rem var(--cast); }
+:root[data-fx="loud"] .ai-word--right { --fx-cast: 1.3rem 0.9rem 1.5rem var(--cast); }
+:root[data-fx="loud"] .ai-word--floor { --fx-cast: 0 1.5rem 1.5rem var(--cast); }
+
+/* The shine needs a positioned box; .ai-button's own offsets are PRESS's. */
+:root[data-fx="loud"] :is(.ai-tour .ai-button, .ai-proj-more) {
+  position: relative;
+  inset: auto;
+}
+
+:root[data-fx="loud"] :is(.ai-word, .ai-button, .ai-proj-more)::after {
+  content: "";
+  position: absolute;
+  inset: 0 -20%;
+  background: linear-gradient(105deg, transparent 42%, color-mix(in srgb, var(--fx-shine) 35%, transparent) 50%, transparent 58%);
+  translate: -120% 0;
+  pointer-events: none;
+}
+
+:root[data-fx="loud"] :is(.ai-word, .ai-button, .ai-proj-more):is(:hover, :focus-visible)::after {
+  animation: fx-shine 550ms ease-out;
+}
+
+/* The words land on the walls one after the other (loud.ts sparks each). */
+:root[data-fx="loud"] .ai-word.is-shown {
+  animation: fx-slam 460ms var(--fx-slam) both;
+}
+
+:root[data-fx="loud"] .ai-word--right.is-shown { animation-delay: 110ms; }
+:root[data-fx="loud"] .ai-word--floor.is-shown { animation-delay: 220ms; }
+
+:root[data-fx="loud"] .ai-word.is-open:is(:hover, :focus-visible) {
+  transform: translate(-50%, -50%) rotate(1deg) scale(1.12);
+  box-shadow: 0 0 1.1rem 0.15rem var(--fx-soft), var(--fx-cast, 0 0 0 transparent);
+}
+
+/* PRESS just appears, and stands still. */
+:root[data-fx="loud"] .ai-stage > .ai-button {
+  animation: fx-fade 500ms ease both;
+}
+
+:root[data-fx="loud"] .ai-button:is(:hover, :focus-visible) {
+  box-shadow: 0 0 1.1rem 0.15rem var(--fx-soft);
+}
+
+/* The banners drop in from their edge. */
+:root[data-fx="loud"] .ai-banner {
+  animation: fx-drop-up 480ms ease-out both;
+}
+
+:root[data-fx="loud"] .ai-banner--top {
+  animation-name: fx-drop-down;
+}
+
+/* ── the pages ── */
+/* A heading slamming in is wider than the page for a moment. */
+:root[data-fx="loud"] .ai-page {
+  overflow-x: hidden;
+}
+
+:root[data-fx="loud"] .ai-page--projects .ai-page-tool {
+  box-shadow: 0 0 1.2rem var(--fx-soft);
+}
+
+:root[data-fx="loud"] .ai-page-tool.fx-kick {
+  animation: fx-kick 380ms var(--fx-slam);
+}
+
+:root[data-fx="loud"] .ai-proj.fx-in h2 {
+  animation: fx-slam 460ms var(--fx-slam) both;
+  transform-origin: left center;
+}
+
+:root[data-fx="loud"] .ai-proj.fx-in :is(.ai-page-facts, li, .ai-proj-more) {
+  animation: fx-rise 420ms ease-out both;
+}
+
+:root[data-fx="loud"] .ai-proj.fx-in .ai-page-facts { animation-delay: 140ms; }
+:root[data-fx="loud"] .ai-proj.fx-in li:nth-child(1) { animation-delay: 200ms; }
+:root[data-fx="loud"] .ai-proj.fx-in li:nth-child(2) { animation-delay: 270ms; }
+:root[data-fx="loud"] .ai-proj.fx-in li:nth-child(3) { animation-delay: 340ms; }
+:root[data-fx="loud"] .ai-proj.fx-in li:nth-child(n + 4) { animation-delay: 410ms; }
+:root[data-fx="loud"] .ai-proj.fx-in .ai-proj-more { animation-delay: 480ms; }
+
+:root[data-fx="loud"] .ai-more:not([hidden]) {
+  animation: fx-pop 320ms var(--fx-slam);
+}
+
+/* Contact (pinata-burst.ts): each link's name on a sign over its thing, in the
+   room's button look, so it reads as something to press. Over it, not under:
+   under a thing on the floor is the floor's line, and on a phone the heading. */
+:root[data-fx="loud"] .ai-drop {
+  align-items: flex-start;
+  text-decoration: none;
+}
+
+:root[data-fx="loud"] .ai-drop span {
+  flex: none;
+  translate: 0 calc(-100% - 0.35rem);
+  padding: 0.15rem 0.7rem 0.25rem;
+  border: 3px solid var(--ai-ink);
+  border-radius: 225px 12px 255px 10px / 12px 225px 10px 255px;
+  background: var(--ai-bg);
+  color: var(--ai-accent);
+  font: 400 1.35rem / 1.2 "Urban Sign", sans-serif;
+  letter-spacing: 0.04em;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+:root[data-fx="loud"] .ai-drop:is(:hover, :focus-visible) span {
+  background: var(--ai-accent);
+  color: var(--ai-bg);
+}
+
+/* The end: the skull a little brighter. */
+:root[data-fx="loud"] .ai-ended .ai-skull {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ai-ink) 60%, transparent)) drop-shadow(0 0 22px var(--fx-glow)) brightness(1.05);
+}
+
+/* Desktop only: a thin halo around the paint on the walls, and a floor that
+   isn't a mirror (the picture in it is a little soft). A blur over a
+   full-screen canvas that changes every frame is too much for a phone. */
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+  :root[data-fx="loud"] .ai-paint {
+    filter: drop-shadow(0 0 5px var(--fx-soft));
+  }
+
+  .fx-reflect {
+    filter: blur(1.5px);
+  }
+}
+
+/* Phones (data-fx-light, set by loud.ts): nothing that filters a full-screen
+   layer. A filter on the skull's canvas is redone for every frame it draws,
+   which is what stalled phones when the blade hit. The room's light is one
+   painted canvas there (.fx-flat, room-light.ts) instead of a stack of layers. */
+:root[data-fx-light] .ai-skull,
+:root[data-fx-light] .ai-ended .ai-skull {
+  filter: none;
+}
+
+/* The blow's own flare fades the picture in (room-light.ts): a transition on
+   the room around it would be a second full-screen fade on top of that one. */
+:root[data-fx-light] .fx-room {
+  transition: none;
+}
+
+:root[data-fx-light] :is(.ai-word.is-shown, .ai-proj.fx-in h2) {
+  animation-name: fx-slam-light;
+}
+
+@keyframes fx-chroma {
+  from { filter: drop-shadow(5px 0 0 #ff2a4f) drop-shadow(-5px 0 0 #2ad4ff) brightness(1.35); }
+}
+
+@keyframes fx-shine {
+  from { translate: -120% 0; }
+  to { translate: 120% 0; }
+}
+
+@keyframes fx-slam {
+  0% { opacity: 0; scale: 1.8; filter: blur(6px); }
+  55% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; scale: 1; filter: blur(0); }
+}
+
+@keyframes fx-slam-light {
+  0% { opacity: 0; scale: 1.8; }
+  55% { opacity: 1; }
+  100% { opacity: 1; scale: 1; }
+}
+
+@keyframes fx-fade {
+  from { opacity: 0; }
+}
+
+@keyframes fx-drop-down {
+  from { translate: 0 -100%; }
+}
+
+@keyframes fx-drop-up {
+  from { translate: 0 100%; }
+}
+
+@keyframes fx-kick {
+  from { scale: 1.04; box-shadow: 0 0 2rem 0.3rem var(--fx-glow); }
+}
+
+@keyframes fx-rise {
+  from { opacity: 0; translate: 0 1.5rem; }
+}
+
+@keyframes fx-pop {
+  from { opacity: 0; scale: 0.94; }
+}

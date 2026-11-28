@@ -1,0 +1,715 @@
+/* LAB: the projects page's demo section (demos.ts). Builds on show.css's
+   parts (.lab-display, .lab-sec-h, .lab-pill, .lab-chrome, .lab-kind,
+   .lab-claim, .lab-points); everything of its own is under .lab-dx.
+   /adhdLab doesn't load style.css, so the terminal's 16 colours and the
+   renderer's 16 depth shades are set here. */
+
+.lab-dx {
+  --pc: var(--ai-accent);
+  --c: var(--ai-accent);
+  --dx-dark: #07080d; /* the running things are always dark, like the main page's widgets */
+  --dx-dark-text: #f5f5f6;
+  --term-0: #3b3f4a; --term-1: #ff5c6c; --term-2: #55ff88; --term-3: #ffd866;
+  --term-4: #5c9dff; --term-5: #c792ea; --term-6: #4dd6e4; --term-7: #d8dae0;
+  --term-8: #6b7080; --term-9: #ff8592; --term-10: #8affaa; --term-11: #ffe38f;
+  --term-12: #8ab8ff; --term-13: #dbb2f5; --term-14: #86e6ef; --term-15: #ffffff;
+  --shade-0: #89bff5; --shade-1: #76b5f4; --shade-2: #63abf2; --shade-3: #50a1f1;
+  --shade-4: #3e96ef; --shade-5: #2b8cee; --shade-6: #1882ec; --shade-7: #1278de;
+  --shade-8: #106ecb; --shade-9: #0f63b8; --shade-10: #0d59a5; --shade-11: #0c4f92;
+  --shade-12: #0a457f; --shade-13: #093b6d; --shade-14: #07305a; --shade-15: #062647;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+.lab-dx .lab-sec-h {
+  margin-bottom: 0;
+}
+
+/* ── a window ── */
+.dx-win {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ai-grid-line);
+  border-radius: 14px;
+  background: var(--ai-panel);
+  box-shadow: 0 24px 70px -40px var(--c);
+}
+.dx-win .lab-chrome {
+  flex: none;
+}
+.dx-win .lab-chrome > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dx-live {
+  flex: none;
+  font: 600 0.75rem ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff5c6c;
+  animation: dx-pulse 1.6s ease-in-out infinite;
+}
+@keyframes dx-pulse {
+  50% { opacity: 0.35; }
+}
+
+/* ── the stage: tabs on the left, one panel on the right ── */
+.dx-play {
+  display: grid;
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  height: clamp(560px, calc(100vh - 7rem), 860px);
+}
+.dx-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.lab-dx .dx-tab {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 0.7rem;
+  align-items: baseline;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--ai-grid-line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ai-panel) 60%, transparent);
+  color: var(--ai-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.lab-dx .dx-tab:hover,
+.lab-dx .dx-tab:focus-visible {
+  border-color: var(--c);
+  transform: translateX(3px);
+}
+.lab-dx .dx-tab[aria-selected="true"] {
+  border-color: var(--c);
+  background: var(--ai-panel);
+  box-shadow: inset 4px 0 0 var(--c);
+}
+.dx-tab-n {
+  font: 0.8rem ui-monospace, monospace;
+  opacity: 0.55;
+}
+.dx-tab strong {
+  font: 400 1.6rem / 1 "Urban Sign", sans-serif;
+  text-transform: uppercase;
+}
+.dx-tab[aria-selected="true"] strong {
+  color: var(--c);
+}
+.dx-tab-line {
+  grid-column: 2;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+.dx-panels {
+  min-width: 0;
+  min-height: 0;
+}
+.dx-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  height: 100%;
+  min-height: 0;
+}
+.dx-panel[hidden] {
+  display: none;
+}
+.dx-panel > .dx-win {
+  height: 100%;
+}
+.dx-panel .dx-stage {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+.dx-panel > .dx-text {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.4rem;
+}
+.ai-page .lab-dx .dx-panel h3 {
+  font-size: clamp(2rem, 3.2vw, 3.2rem);
+}
+.ai-page .lab-dx .dx-panel .lab-claim {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.dx-panel .dx-game-line,
+.dx-panel .dx-game-how {
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.lab-dx .lab-points li {
+  margin: 0;
+}
+.dx-text {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+.ai-page .lab-dx h3 {
+  margin: 0;
+  color: var(--c);
+  font: 400 clamp(2.4rem, 4.4vw, 4.2rem) / 0.95 "Urban Sign", sans-serif;
+  text-transform: uppercase;
+}
+.ai-page .lab-dx h4 {
+  margin: 0.4rem 0 -0.4rem;
+  font: 600 0.8rem ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.ai-page .lab-dx .dx-text p {
+  margin: 0;
+}
+.dx-note {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.dx-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+.dx-chain span {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--ai-grid-line);
+  border-radius: 6px;
+}
+
+/* ── the stages the live things mount into ── */
+.dx-stage {
+  position: relative;
+  height: clamp(340px, 62vh, 600px);
+  background: var(--dx-dark);
+  color: var(--dx-dark-text);
+}
+.dx-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+}
+.dx-cube {
+  width: 9rem;
+  height: 9rem;
+  animation: dx-spin 10s linear infinite;
+}
+.dx-cube * {
+  fill: none;
+  stroke: var(--shade-0);
+  stroke-width: 1;
+}
+@keyframes dx-spin {
+  to { transform: rotateY(360deg); }
+}
+
+/* the renderer (demo-renderer.ts) */
+.dxr {
+  font: 0.85rem ui-monospace, "JetBrains Mono", monospace;
+  background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--shade-0) 12%, transparent), transparent 60%), var(--dx-dark);
+}
+.dxr::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border: 2px solid transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.dxr.is-engaged::after {
+  border-color: var(--shade-0);
+  box-shadow: inset 0 0 40px color-mix(in srgb, var(--shade-0) 35%, transparent);
+}
+.dxr-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.dxr-canvas:active {
+  cursor: grabbing;
+}
+.dxr-canvas:focus-visible {
+  outline: none;
+}
+.dxr-tabs,
+.dxr-bar {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+.dxr-tabs {
+  top: 0.75rem;
+}
+.dxr-bar {
+  bottom: 0.75rem;
+}
+.dxr-tabs > *,
+.dxr-bar > * {
+  pointer-events: auto;
+}
+.lab-dx .dxr button,
+.lab-dx .dxj-btn,
+.lab-dx .dxj-keys button,
+.lab-dx .dx-frost-thumbs button {
+  font: inherit;
+  cursor: pointer;
+}
+.dxr button {
+  min-height: 2.2rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--shade-0) 40%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--dx-dark) 75%, transparent);
+  color: var(--dx-dark-text);
+}
+.dxr button:hover,
+.dxr button:focus-visible,
+.dxr button[aria-pressed="true"] {
+  border-color: var(--shade-0);
+  background: var(--shade-0);
+  color: var(--dx-dark);
+}
+.dxr-cut {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--shade-0) 40%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--dx-dark) 75%, transparent);
+}
+.dxr-cut input {
+  width: 7rem;
+  accent-color: var(--shade-0);
+}
+.dxr-stats {
+  margin-left: auto;
+  opacity: 0.7;
+}
+.ai-page .dxr .dxr-status,
+.ai-page .dxr .dxr-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+}
+.ai-page .dxr .dxr-status {
+  top: 50%;
+}
+.ai-page .dxr .dxr-hint {
+  top: 3.7rem;
+  font-size: 0.78rem;
+  opacity: 0.6;
+}
+
+/* FaceDots */
+.dx-stage--dots canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dx-dotface {
+  width: 12rem;
+  height: 14rem;
+  background-image: radial-gradient(circle, var(--shade-0) 1.6px, transparent 2px);
+  background-size: 11px 11px;
+  mask: radial-gradient(ellipse 45% 48% at 50% 50%, #000 70%, transparent 72%);
+}
+
+/* ── Frost Grind ── */
+.dx-frost-main {
+  aspect-ratio: 16 / 10;
+  background: var(--dx-dark);
+}
+.dx-frost-main img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ai-page .lab-dx .dx-frost-cap {
+  margin: 0;
+  padding: 0.6rem 1rem 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+.dx-frost-thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.75rem 1rem 1rem;
+}
+.dx-frost-thumbs button {
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--dx-dark);
+  opacity: 0.6;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.dx-frost-thumbs button:hover,
+.dx-frost-thumbs button:focus-visible,
+.dx-frost-thumbs button[aria-pressed="true"] {
+  border-color: var(--c);
+  opacity: 1;
+}
+.dx-frost-thumbs img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ai-page .lab-dx .dx-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.dx-badges span {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--c);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── the mini games ── */
+.dx-games {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+.lab-dx .dx-game {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "n name go" "line line line" "how how how";
+  gap: 0.35rem 0.6rem;
+  align-items: baseline;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--ai-grid-line);
+  border-radius: 12px;
+  background: var(--ai-panel);
+  color: var(--ai-text);
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.lab-dx .dx-game:hover,
+.lab-dx .dx-game:focus-visible {
+  transform: translateX(-3px);
+  border-color: var(--c);
+  box-shadow: 0 18px 50px -26px var(--c);
+}
+.lab-dx .dx-game[aria-pressed="true"] {
+  border-color: var(--c);
+  box-shadow: inset 0 -4px 0 var(--c);
+}
+.dx-game-n {
+  grid-area: n;
+  opacity: 0.55;
+}
+.dx-game strong {
+  grid-area: name;
+  font: 400 1.4rem / 1 "Urban Sign", sans-serif;
+  text-transform: uppercase;
+}
+.dx-game-go {
+  grid-area: go;
+  justify-self: end;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--ai-bg);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dx-game-line {
+  grid-area: line;
+  align-self: start;
+}
+.dx-game-how {
+  grid-area: how;
+}
+.dx-game-line,
+.dx-game-how {
+  line-height: 1.45;
+  opacity: 0.85;
+}
+.dx-game-how kbd {
+  font: inherit;
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+.dx-game-how kbd::before {
+  content: "⌨ ";
+}
+
+/* the console */
+.dx-console {
+  --c: #55ff88;
+  background: var(--dx-dark);
+  color: var(--dx-dark-text);
+}
+.dx-console .lab-chrome {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.dx-console .lab-chrome i {
+  background: rgba(255, 255, 255, 0.2);
+}
+.dx-console .lab-chrome > span {
+  background: rgba(255, 255, 255, 0.06);
+}
+.dxj-btn {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font-size: 0.8rem !important;
+}
+.dxj-btn:disabled {
+  opacity: 0.35;
+  cursor: default !important;
+}
+.dxj-btn:not(:disabled):hover {
+  border-color: var(--c);
+  color: var(--c);
+}
+.dxj-screen {
+  position: relative;
+  flex: 1;
+  min-height: 18rem;
+}
+.dxj-out {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow: auto;
+  font: 0.85rem / 1.35 ui-monospace, "JetBrains Mono", Menlo, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #d8dae0;
+  overscroll-behavior: contain;
+}
+.dxj-out:focus-visible {
+  outline: 1px solid var(--c);
+  outline-offset: -1px;
+}
+.dxj-idle,
+.dxj-consent {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  color: var(--c);
+}
+.dxj-idle b {
+  animation: dx-blink 1s steps(1) infinite;
+}
+@keyframes dx-blink {
+  50% { opacity: 0; }
+}
+.dx-console:not([data-state="idle"]) .dxj-idle {
+  display: none;
+}
+.dxj-consent[hidden] {
+  display: none;
+}
+.ai-page .lab-dx .dxj-consent p {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--dx-dark-text);
+  font-size: 0.9rem;
+}
+.dxj-consent {
+  background: var(--dx-dark);
+}
+.dx-console .lab-pill {
+  border-color: var(--c);
+  color: var(--dx-dark-text);
+}
+.dx-console .lab-pill--solid {
+  background: var(--c);
+  color: var(--dx-dark);
+}
+.dxj-in label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--c);
+}
+.dxj-in input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--dx-dark-text);
+  font: 0.95rem ui-monospace, monospace;
+}
+.dxj-in input:disabled {
+  opacity: 0.4;
+}
+.dxj-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0 1rem 0.6rem;
+}
+.dxj-keys[hidden] {
+  display: none;
+}
+.dxj-keys .gk {
+  min-width: 2.1rem;
+  min-height: 2.1rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--dx-dark-text);
+  font: 0.85rem ui-monospace, monospace;
+}
+.dxj-keys .gk:not(:disabled):hover {
+  border-color: var(--c);
+}
+.dxj-keys .gk:disabled {
+  opacity: 0.35;
+}
+.dxj-keys .gk--enter {
+  background: var(--c);
+  border-color: var(--c);
+  color: var(--dx-dark);
+  font-weight: 700;
+}
+.ai-page .lab-dx .dxj-status,
+.ai-page .lab-dx .dxj-credit {
+  margin: 0;
+  padding: 0 1rem 0.6rem;
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+.ai-page .lab-dx .dxj-status:empty {
+  display: none;
+}
+.ai-page .lab-dx .dxj-status {
+  color: var(--c);
+  opacity: 1;
+}
+
+/* in the stage the screenshot takes the window's free height */
+.dx-panel .dx-frost-main {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+/* the white theme: its accent is the dark red, the dark windows stay dark */
+:root[data-ai-theme="white"] .lab-dx .dx-game-go {
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .dx-play {
+    display: block;
+    height: auto;
+  }
+  .dx-tabs {
+    flex-direction: row;
+    margin: 0 -1rem 1rem;
+    padding: 0 1rem 0.3rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .lab-dx .dx-tab {
+    flex: none;
+    padding: 0.6rem 0.8rem;
+  }
+  .lab-dx .dx-tab:hover,
+  .lab-dx .dx-tab:focus-visible {
+    transform: none;
+  }
+  .lab-dx .dx-tab[aria-selected="true"] {
+    box-shadow: inset 0 -3px 0 var(--c);
+  }
+  .dx-tab strong {
+    font-size: 1.25rem;
+  }
+  .dx-tab-line {
+    display: none;
+  }
+  .dx-panel {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+  .dx-panel > .dx-win {
+    height: auto;
+  }
+  .dx-panel > .dx-text {
+    overflow: visible;
+  }
+  .dx-arcade > .dx-text {
+    order: -1;
+  }
+  .dx-panel .dx-frost-main {
+    flex: none;
+    aspect-ratio: 16 / 10;
+  }
+  .dx-panel .dx-stage {
+    flex: none;
+    height: min(70vh, 26rem);
+  }
+  .dx-frost-thumbs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dx-console {
+    min-height: 26rem;
+  }
+  .dxr-hint {
+    display: none;
+  }
+}
