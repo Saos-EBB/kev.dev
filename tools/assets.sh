@@ -15,9 +15,6 @@ mask() { # mask <image> → assets/raw/masks/<name>.png  (CLASS=12 for a dog)
   echo "$out"
 }
 
-# hero: me, front (the photo FaceDots uses too)
-[ -f "$RAW/me-front.webp" ] || cp public/face-dots/face-front.webp "$RAW/me-front.webp"
-tools/stylize.sh "$RAW/me-front.webp"
 
 # my son thrown up in the air: he's seen from the side under his hood, no face.
 # Cropped to the two of us, scaled up (the source is a video still).

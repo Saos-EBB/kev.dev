@@ -44,6 +44,6 @@
 }
 
 /* on paper a glow reads as a smudge: keep it tight */
-:root:not([data-look]) .holo-glyph, :root[data-look="sumi"] .holo-glyph {
+:root[data-look="paper"] .holo-glyph {
   text-shadow: 0 0 0.02em var(--glow), 0 0 0.05em color-mix(in srgb, var(--glow) 35%, transparent);
 }

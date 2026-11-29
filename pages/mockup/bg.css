@@ -1,0 +1,48 @@
+/* /mockup background (bg.ts). Flat color bands with hard edges, white foam and
+   lines, one dominant color plus its counterpart: the moodboard prints. */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--bg); }
+.bg-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* looping layers are two tiles wide and slide one tile left */
+.bg-clouds, .bg-waves { width: 200%; }
+
+/* sky: posterized bands from the ground color towards the accent */
+.sky-band { fill: var(--bg); }
+.sky-1 { fill: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+.sky-2 { fill: color-mix(in srgb, var(--accent) 24%, var(--bg)); }
+.sky-3 { fill: color-mix(in srgb, var(--accent) 38%, var(--bg)); }
+
+/* sun / halo */
+.sun-disc { fill: var(--accent); }
+.sun-ring { fill: none; stroke: var(--bg); stroke-width: 3; opacity: 0.5; }
+.sun-ray { stroke: var(--accent); stroke-width: 4; opacity: 0.35; }
+.bg-sun g { transform-box: fill-box; }
+
+/* clouds: ground-colored banks, contour lines in the text color */
+.cloud-body { fill: color-mix(in srgb, var(--text) 14%, var(--bg)); stroke: var(--text); stroke-width: 3; }
+.cloud-line { fill: none; stroke: var(--text); stroke-width: 2; opacity: 0.45; }
+.cloud-curl { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
+.bg-clouds { animation: bg-drift 140s linear infinite; }
+
+/* smoke: two inks, thick soft strokes that sway */
+.smoke { fill: none; stroke-width: var(--w); stroke-linecap: round; opacity: 0.55; transform-box: fill-box; transform-origin: 50% 100%; animation: bg-sway var(--d) ease-in-out infinite alternate; }
+.smoke-a { stroke: var(--smoke-a); }
+.smoke-b { stroke: var(--smoke-b); }
+
+/* waves: three bands, back to front darker to lighter, foam in the surface color */
+.wave-0 .wave-body { fill: color-mix(in srgb, var(--smoke-b) 55%, var(--bg)); }
+.wave-1 .wave-body { fill: color-mix(in srgb, var(--smoke-a) 60%, var(--bg)); }
+.wave-2 .wave-body { fill: color-mix(in srgb, var(--accent) 70%, var(--bg)); }
+.wave-lines path { fill: none; stroke: var(--surface); stroke-width: 2; opacity: 0.35; }
+.wave-foam { fill: none; stroke: var(--surface); stroke-width: 9; stroke-linejoin: round; }
+.wave-claws { fill: var(--surface); }
+.bg-waves .wave { animation: bg-drift 60s linear infinite; }
+.bg-waves .wave-1 { animation-duration: 42s; }
+.bg-waves .wave-2 { animation-duration: 30s; }
+
+@keyframes bg-drift { to { transform: translateX(-50%); } }
+@keyframes bg-sway { from { transform: rotate(-4deg) scale(1, 0.95); } to { transform: rotate(5deg) scale(1.05, 1.05); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-clouds, .bg-waves .wave, .smoke { animation: none; }
+}
+
