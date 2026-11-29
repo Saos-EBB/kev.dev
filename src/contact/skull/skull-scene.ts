@@ -13,7 +13,7 @@
 // GPU from that same time), so reduced motion just jumps to the end.
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { LITE } from "../../viewport";
+import { LITE } from "../../core/viewport";
 import { BLADE_R, bladeGeometry, depthSteps, loadSkullGeometry, wireMesh } from "./parts";
 import { createBlood, type Blood } from "./blood";
 

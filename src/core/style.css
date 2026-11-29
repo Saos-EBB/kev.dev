@@ -1,0 +1,1866 @@
+@font-face {
+  font-family: "Urban Sign";
+  src: url("/fonts/urban-sign.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------- */
+/* Design tokens — the page's actual color source of truth. Changing a */
+/* color here changes it everywhere CSS renders it, live, automatically*/
+/* — src/colors.ts is only a JS-readable mirror of these same values   */
+/* (for cloth.ts's canvas mesh), not a second source; if you change a  */
+/* color here, mirror the same value there too.                       */
+/* All colors are hex, listed in the order they first appear on the  */
+/* page. Alpha variants are built with color-mix() from these.        */
+/* ---------------------------------------------------------------- */
+:root {
+  --color-bg: #08070a; /* page + header background */
+  --color-text: #f5f5f6; /* primary text */
+  --color-line: #cd57ff; /* grid / cloth / rule lines, hover color */
+  --color-text-muted: #8a8a93; /* secondary text */
+  --color-accent: #cd57a6; /* focus outlines, highlights */
+  --text-accent: var(--color-accent); /* accent as text: header, footer, about highlights */
+  --hero-bg: #08070a; /* hero section backdrop */
+  --grid-color: #cd57ff; /* shared grid line color, all scenes */
+  --about-bg: #08070a; /* about section backdrop */
+  --color-room-line: #cd57aa; /* about: room/desk/monitor/plant outlines + grid (was "antiquewhite") */
+  --color-room-accent: #faebd7; /* about: monitor frame + LED (was "mediumpurple") */
+  --projects-bg: #08070a; /* projects section backdrop */
+  --color-shadow: #000000; /* projects: card, text + terminal shadows */
+  --color-canvas-bg: #000000; /* projects: 3D renderer canvas */
+  --color-terminal-bg: #050507; /* projects: Java terminal */
+
+  /* Display-title look (hero name on the cloth + "PROJEKTE"): no colors
+     of their own, only references to the page colors above, so they
+     follow any change there. main.ts reads these same tokens for the
+     cloth's canvas texture. */
+  --title-grad-from: var(--color-accent);
+  --title-grad-mid: var(--color-line);
+  --title-grad-to: var(--note-3);
+  --title-glow: var(--color-line);
+  --title-shine-period: 6s;
+
+  /* projects: Bootcamp project note colors + terminal tint (one per note) */
+  --note-1: #57ff8f;
+  --note-2: #57fff1;
+  --note-3: #57b9ff;
+  --note-4: #5765ff;
+  --note-5: #9d57ff;
+  --note-6: #f157ff;
+  --note-7: #a8ff57;
+  --note-8: #57ffc8;
+  --note-9: #cd57ff;
+
+  /* projects: Java terminal ANSI palette (codes 30-37 then 90-97) */
+  --term-0: #3b3f4a;
+  --term-1: #ff5c6c;
+  --term-2: #55ff88;
+  --term-3: #ffd866;
+  --term-4: #5c9dff;
+  --term-5: #c792ea;
+  --term-6: #4dd6e4;
+  --term-7: #d8dae0;
+  --term-8: #6b7080;
+  --term-9: #ff8592;
+  --term-10: #8affaa;
+  --term-11: #ffe38f;
+  --term-12: #8ab8ff;
+  --term-13: #dbb2f5;
+  --term-14: #86e6ef;
+  --term-15: #ffffff;
+
+  --contact-bg: #08070a; /* contact section backdrop */
+
+  /* projects: 3D renderer wireframe blues, near (bright) to far (dark) */
+  --shade-0: #89bff5;
+  --shade-1: #76b5f4;
+  --shade-2: #63abf2;
+  --shade-3: #50a1f1;
+  --shade-4: #3e96ef;
+  --shade-5: #2b8cee;
+  --shade-6: #1882ec;
+  --shade-7: #1278de;
+  --shade-8: #106ecb;
+  --shade-9: #0f63b8;
+  --shade-10: #0d59a5;
+  --shade-11: #0c4f92;
+  --shade-12: #0a457f;
+  --shade-13: #093b6d;
+  --shade-14: #07305a;
+  --shade-15: #062647;
+
+  /* Per-section background overrides — set in the color list above. Lets a single
+     section's backdrop be switched on its own instead of every section
+     moving together. Grid color/size is deliberately NOT per-section —
+     see the grid system block below: every scene's grid is meant to read
+     as the same space, not four different ones. */
+
+  /* Grid system — the one shared visual language behind every scene: the
+     elevator's tilted walls, the carousel's flat background grid, the
+     contact dissolve lines, and the hero cloth mesh's line color (its
+     own node *spacing* stays a physics-tuned constant in cloth.ts, not
+     tied to --grid-cell — that's simulation density, not a decorative
+     pattern) all read from these three, nowhere hardcodes its own cell
+     size or color. Change --grid-cell once and every grid on the page
+     resizes together; change --grid-color once and they all recolor
+     together. Each usage still picks its own opacity via
+     rgba(var(--grid-color), alpha) — a foreground wall and a subtle
+     background texture calling for different contrast isn't "scene-
+     specific hardcoding", the color and cell size they share are. */
+  --grid-cell: 48px; /* fixed px, not vw — density should look the same everywhere regardless of viewport width ("real space"), not scale with it; see the mobile override below for the one place that changes */
+  /* The flat grid's line ink — one value for every place that has to
+     match line-for-line (elevator floor, monitor screen, projects grid,
+     contact lines, the lite page grid). Was 12%; at 18% the grid reads
+     as a crisp structure instead of a haze. */
+  --grid-ink: color-mix(in srgb, var(--grid-color) 18%, transparent);
+  --grid-line: 1px; /* one *device* pixel, not one CSS pixel: main.ts overrides this with 1 / devicePixelRatio (e.g. 0.667px at 150%) so hairlines land on whole device pixels instead of blurring/shimmering across two; 1px is just the fallback before that runs */
+
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-display: "Urban Sign", var(--font-sans);
+
+  --hero-pad-inline: clamp(1.25rem, 5vw, 3rem);
+
+  /* Timing tokens — the CSS-side half of the page's animation timing.
+     src/timings.ts holds the other half (everything GSAP/ScrollTrigger-
+     driven — hero drag feel, the about/projects/contact scroll scenes).
+     Hand-adjust durations in exactly one of these two places, never by
+     editing a selector below directly. */
+  --transition-hover: 0.2s ease; /* every plain color/border hover-state fade on the page (nav links/icons, card borders, footer/legal links, the scrollbar thumb) shares this one duration */
+  --edge-nav-fade: 0.25s ease; /* how long .site-header / .footer--floating take to fade in/out at the top/bottom 10% of scroll — see scroll/edge-nav.ts's EDGE threshold in timings.ts */
+
+  /* Elevator shaft geometry — tune depth/perspective together until the
+     wall angles look right, everything else derives from these.
+     Depth is kept an exact multiple of --grid-cell (both here and in the
+     mobile override below: 1440 / 48 = 30, 1440 / 32 = 45) so the grid
+     lands on a clean cell boundary right at the back wall on every side
+     — otherwise each wall's pattern meets it at a different fractional
+     phase, which is what read as a messy/unaligned seam there. */
+  --elevator-depth: 1440px;
+  --elevator-perspective: 1200px;
+  /* CSS can't divide two length custom properties, so this is
+     perspective / (perspective + depth) computed by hand — how big the
+     back wall (and so the flat text overlay pinned to it) appears
+     on-screen. Keep it in sync if depth/perspective change. */
+  --elevator-overlay-scale: 0.4545;
+}
+
+/* The one mobile adjustment point for the whole grid system (see
+   --grid-cell above) — smaller cells read as the same density on a
+   narrower viewport. Still divides --elevator-depth evenly (1440 / 32 =
+   45), so the elevator's back-wall seam stays clean at this size too. */
+@media (max-width: 640px) {
+  :root {
+    --grid-cell: 32px;
+  }
+}
+
+/* Light mode — toggled via .theme-toggle (src/theme/theme.ts), which sets
+   data-theme on <html> and remembers the choice in localStorage. First
+   pass: swap the base page chrome (backgrounds/text) and
+   keep the room screen/LED readable. This theme is white on dark cherry; the self-contained dark widgets (3D renderer canvas, Java
+   terminal) are left as they are. */
+:root[data-theme="light"] {
+  --color-bg: #5c0f1f;
+  --color-text: #ffffff;
+  --color-text-muted: #f2d5dc;
+  --hero-bg: #5c0f1f;
+  --about-bg: #5c0f1f;
+  --projects-bg: #5c0f1f;
+  --contact-bg: #5c0f1f;
+  --color-room-accent: #ffffff;
+  --color-line: #ffffff;
+  --grid-color: #ffffff;
+  --color-accent: #ffffff;
+  --color-room-line: #ffffff;
+  --title-grad-from: #ffffff;
+  --title-grad-mid: #ffffff;
+  --title-grad-to: #f2d5dc;
+  /* Baby blue: reads on dark cherry as text and lines; on a fill of it, the
+     text is dark cherry (white would be too faint). */
+  --accent-fill: #89cff0;
+  --note-3: #89cff0;
+  --text-accent: var(--note-3);
+  --note-5: #f2d5dc;
+  --note-6: #ffffff;
+  --note-9: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  /* Native scrollbar hidden in favor of .scrollbar (see below) — purely
+     cosmetic, wheel/trackpad/touch/keyboard scroll are untouched. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* Site header — the only nav bar now (the hero used to carry its own */
+/* .hero-nav; removed, this fixed bar is it). edge-nav.ts toggles     */
+/* .is-visible from scroll progress, only shown near the top of the   */
+/* page — hidden the rest of the way through the scroll-driven scenes.*/
+/* ---------------------------------------------------------------- */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 150;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-line) 16%, transparent);
+  background: var(--color-bg);
+  padding: clamp(1.15rem, 2.6vw, 1.6rem) var(--hero-pad-inline);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--edge-nav-fade),
+    visibility 0s linear var(--edge-nav-fade);
+}
+
+.site-header.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity var(--edge-nav-fade),
+    visibility 0s linear;
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.site-header-brand {
+  color: var(--text-accent);
+  transition: color var(--transition-hover);
+}
+
+.site-header-brand:hover,
+.site-header-brand:focus-visible {
+  color: var(--color-text);
+}
+
+.brand-accent {
+  color: var(--text-accent);
+}
+
+.site-header-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.site-header-links a {
+  color: var(--text-accent);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: color var(--transition-hover);
+}
+
+.site-header-links a:hover,
+.site-header-links a:focus-visible {
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.force-motion) .site-header {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Hero                                                              */
+/* ---------------------------------------------------------------- */
+
+.hero {
+  width: 100%;
+  height: 100svh;
+  /* Vertical swipes scroll the page; sideways ones (and a long press)
+     are the cloth's to grab — see the touch notes in cloth.ts. */
+  touch-action: pan-y pinch-zoom;
+  padding: clamp(0.5rem, 1.5vw, 1rem);
+  background: var(--hero-bg);
+}
+
+/* Bordered "card" holding the whole hero — cloth box, name. The cloth
+   mesh is the only grid now; a second CSS background grid behind it
+   used to double up and look messy. */
+.hero-frame {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid color-mix(in srgb, var(--color-line) 16%, transparent);
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: var(--hero-bg);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Cloth body: fills all remaining space between the two .hero-rule
+   lines below — its own bounded section. Its size/position is read via
+   getBoundingClientRect in cloth.ts to build the resting grid. The
+   name/subtitle sit at its bottom edge, flush against the lower rule.
+   The canvas itself is bigger still — see #cloth-canvas below — so a
+   dragged node can bleed out past it instead of clipping here. */
+.cloth-body {
+  flex: 1 1 auto;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Thick rule above and below the cloth, marking it as its own section —
+   the name/subtitle sit directly on top of the lower one. */
+.hero-rule {
+  flex: 0 0 auto;
+  height: 5px;
+  background: color-mix(in srgb, var(--color-line) 70%, transparent);
+}
+
+/* Sized to the whole card (not just .cloth-container), so the mesh
+   stays visible for as long as it's dragged, clipped only at the
+   card's own edge. */
+#cloth-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* The canvas spans the whole card so the mesh can bleed out past
+     .cloth-body — pointer-events stay off so content underneath stays
+     clickable, and cloth.ts grabs nodes via a window-level listener +
+     setPointerCapture instead of relying on this element being
+     hit-testable. */
+  pointer-events: none;
+  touch-action: pan-y;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.1rem, 0.5vw, 0.35rem);
+  padding: clamp(0.75rem, 2vw, 1.5rem) var(--hero-pad-inline) 0;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  /* Fallback until main.ts measures and sets an exact fit; JS keeps this
+     spanning the full container width for any text/font/viewport combo. */
+  font-size: clamp(2.75rem, 11vw, 8rem);
+  line-height: 1;
+  /* name-typewriter.ts briefly sets this element's text to "" between
+     names. With zero child nodes (not even an empty text node), a block
+     box's auto height collapses to 0 regardless of line-height — which
+     shrinks .hero-content's total height for that instant. main.ts's
+     updateNameTexture() re-measures that box live on every keystroke to
+     size the cloth's name texture, so the momentary collapse produced a
+     smaller texture that the (fixed-size) warp mesh then stretched to
+     fill — reading as the subtitle suddenly growing. Reserving the line's
+     height even when empty keeps .hero-content's height constant. */
+  min-height: 1em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  /* The cloth warps this text onto the mesh instead (see cloth.ts /
+     setTextTexture) — kept in the DOM at full size for layout, SEO and
+     screen readers, just not painted here. */
+  opacity: 0;
+}
+
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.6vw, 1.75rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  /* Warped onto the cloth alongside the name — see updateNameTexture()
+     in main.ts — kept in the DOM for layout, SEO and screen readers. */
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* About — static CSS-3D corridor (one fixed vanishing point)        */
+/* No scroll-driven motion at all here — it's a tall graphic that    */
+/* simply scrolls past with the rest of the page, ceiling up top and */
+/* floor down below, like any other section.                        */
+/* ---------------------------------------------------------------- */
+
+.about {
+  position: relative;
+  /* No fixed height: the section is exactly as tall as .about-overlay
+     (the text column + its padding below), so the black shaft before and
+     after the text no longer depends on how the prose happens to wrap at
+     a given width. ScrollTrigger measures it on refresh like any other
+     height. */
+  background: var(--about-bg);
+  overflow: hidden;
+}
+
+/* The zoom wrapper: sits OUTSIDE .elevator's perspective context, so
+   transition.ts can scale the already-projected image with one plain 2D
+   transform (origin 0 0 — the translate is tweened together with the scale). */
+.about-zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+/* transition.ts: the monitor's screen fills the viewport (see there). */
+.about-zoom.is-covered .elevator {
+  visibility: hidden;
+}
+
+.elevator {
+  position: absolute;
+  inset: 0;
+  perspective: var(--elevator-perspective);
+  perspective-origin: 50% 50%;
+  overflow: hidden;
+  background: var(--about-bg);
+}
+
+.elevator-shaft {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Static grid pattern painted directly on each wall — nothing streams,
+   nothing animates, so there's no need for a separate tiled layer. */
+.elevator-wall {
+  position: absolute;
+  overflow: hidden;
+  /* Cuts down on shimmer in the repeating-gradient lines while a wall is
+     rotated near edge-on to the camera (worst on the floor, which spends
+     time close to that angle even at rest thanks to the perspective
+     sweep in trackElevatorPerspective) — standard mitigation for thin
+     patterns on steeply foreshortened 3D CSS planes. */
+  backface-visibility: hidden;
+  /* Raster once, at the scale they first appear at. Without this every
+     frame of transition.ts's monitor zoom re-rasterized all four walls
+     (each as tall as the whole About section) at the new scale — most of
+     the zoom's cost. They're out of view after the first doubling or so,
+     so the stretched bitmap is never seen up close. */
+  will-change: transform;
+  background-color: var(--about-bg);
+  /* Left/right/ceiling only (the floor keeps --grid-cell — it has to stay
+     phase-locked with .projects-bg-grid, see its own rule below). These
+     three recede into the perspective the most, so the plain --grid-cell
+     tile read as a dense, converging tangle of near-parallel lines instead
+     of a clean checker; a bigger local cell keeps it a calm square grid. */
+  --wall-cell: calc(var(--grid-cell) * 3);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--grid-color) 28%, transparent) 0 var(--grid-line),
+      transparent var(--grid-line) var(--wall-cell)
+    ),
+    repeating-linear-gradient(
+      to right,
+      color-mix(in srgb, var(--grid-color) 28%, transparent) 0 var(--grid-line),
+      transparent var(--grid-line) var(--wall-cell)
+    );
+}
+
+/* Each side wall is sized to the shaft depth and rotated 90deg around
+   the edge it shares with the front (viewport) plane — its far edge
+   then lands exactly on the back wall, no manual convergence math. */
+.elevator-wall--left {
+  top: 0;
+  left: 0;
+  width: var(--elevator-depth);
+  height: 100%;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  /* The "clean karo" problem isn't cell size, it's perspective: a flat
+     square grid on a plane raked this steeply compresses toward the
+     vanishing point until dozens of cells land in a few screen pixels —
+     no CSS gradient renders that as anything but a shimmering triangle
+     mess, whatever the cell size. Masking the pattern out before it gets
+     there (keeping the near, still-square-looking stretch and fading the
+     rest to the plain background) is the actual fix. Direction follows
+     each wall's own local depth axis — see the transform-origin/hinge on
+     each variant for which edge is "near" (opaque) vs "far" (faded). */
+  -webkit-mask-image: linear-gradient(to right, black 0%, black 30%, transparent 75%);
+  mask-image: linear-gradient(to right, black 0%, black 30%, transparent 75%);
+}
+
+.elevator-wall--right {
+  top: 0;
+  right: 0;
+  width: var(--elevator-depth);
+  height: 100%;
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+  /* Hinge (near/opaque edge) is this wall's own right edge, not its left. */
+  -webkit-mask-image: linear-gradient(to left, black 0%, black 30%, transparent 75%);
+  mask-image: linear-gradient(to left, black 0%, black 30%, transparent 75%);
+}
+
+.elevator-wall--ceiling {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--elevator-depth);
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 30%, transparent 75%);
+  mask-image: linear-gradient(to bottom, black 0%, black 30%, transparent 75%);
+}
+
+.elevator-wall--floor {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--elevator-depth);
+  transform-origin: bottom center;
+  transform: rotateX(90deg);
+  /* Same tile as .projects-bg-grid (same alpha, same cell, line on the
+     tile's top/left, origin at the floor's own top-left): when
+     transition.ts tips the shaft over the floor's near edge and the
+     floor stands frontal, its lines are the projects grid's lines —
+     depth is a whole number of cells, so the phase matches across the
+     seam. Keep the alpha in sync with .projects-bg-grid. */
+  background-image:
+    linear-gradient(
+      to bottom,
+      var(--grid-ink) 0 var(--grid-line),
+      transparent var(--grid-line)
+    ),
+    linear-gradient(
+      to right,
+      var(--grid-ink) 0 var(--grid-line),
+      transparent var(--grid-line)
+    );
+  background-size: var(--grid-cell) var(--grid-cell);
+}
+
+/* The floor's extra brightness (it reads as the more prominent surface
+   while it's still a floor) — a second copy of the same tile on top,
+   whose opacity transition.ts fades to 0 during the rotation so the
+   finished wall lands on exactly the projects grid's alpha. Opacity
+   instead of animating the gradient's alpha: nothing repaints. */
+.elevator-floor-glow {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--grid-color) 50%, transparent) 0 var(--grid-line),
+      transparent var(--grid-line)
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--grid-color) 50%, transparent) 0 var(--grid-line),
+      transparent var(--grid-line)
+    );
+  background-size: var(--grid-cell) var(--grid-cell);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.force-motion) .office {
+    display: none;
+  }
+}
+
+/* The office at the shaft's bottom: desk, monitor and plant baked into
+   src/assets/room.svg (scripts/bake-room.mjs) with the shaft's own
+   perspective at the end of the ride, for a 1440x900 reference viewport —
+   so it scales with vh. A flat 2D layer above the 3D scene (never inside
+   .elevator's perspective), anchored to the section's bottom edge so it
+   rises into view from below with the last stretch of the ride and, once
+   #about pins, stands where it was baked. --room-* are the bake script's
+   output; narrow viewports shrink it to fit the width instead. */
+.office {
+  --room-width: 50.08vh;
+  --room-aspect: 450.68 / 229.84;
+  --room-bottom: 23.24vh;
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  bottom: var(--room-bottom);
+  width: min(var(--room-width), 96vw);
+  aspect-ratio: var(--room-aspect);
+  pointer-events: none;
+}
+
+.office svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The monitor's screen: a live HTML box, placed by transition.ts over the
+   bounding box of the SVG's #screen rect. The grid sits on ::before: the same
+   tile as .projects-bg-grid at full size, scaled down by the zoom's end scale
+   (--screen-scale), so at full zoom it renders 1:1 and its lines fall on the
+   projects grid's lines. --screen-ox/-oy set by transition.ts phase it. */
+.office-screen {
+  position: absolute;
+  overflow: hidden;
+  background-color: var(--about-bg);
+}
+
+.office-screen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% * var(--screen-scale, 8));
+  height: calc(100% * var(--screen-scale, 8));
+  transform: scale(calc(1 / var(--screen-scale, 8)));
+  transform-origin: 0 0;
+  background-image:
+    linear-gradient(
+      to bottom,
+      var(--grid-ink) 0 var(--grid-line),
+      transparent var(--grid-line)
+    ),
+    linear-gradient(
+      to right,
+      var(--grid-ink) 0 var(--grid-line),
+      transparent var(--grid-line)
+    );
+  background-size: var(--grid-cell) var(--grid-cell);
+  background-position: var(--screen-ox, 0) var(--screen-oy, 0);
+}
+
+/* The far end of the shaft — a real wall, not the grid just thinning out
+   to nothing at the vanishing point: same tile as the side walls plus a
+   border, so the corridor reads as ending in a fixed box instead of
+   fading into the dark. Both are part of the same translateZ'd element,
+   so they get the exact same perspective foreshortening as everything
+   else in the shot — no separate scale math to keep in sync. */
+.elevator-backwall {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(-1 * var(--elevator-depth)));
+  will-change: transform; /* see .elevator-wall */
+  background-color: var(--about-bg);
+  /* Same bigger local cell as the side walls (.elevator-wall) — one
+     consistent tile across the walls that actually meet at this box. */
+  --wall-cell: calc(var(--grid-cell) * 3);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--grid-color) 28%, transparent) 0 var(--grid-line),
+      transparent var(--grid-line) var(--wall-cell)
+    ),
+    repeating-linear-gradient(
+      to right,
+      color-mix(in srgb, var(--grid-color) 28%, transparent) 0 var(--grid-line),
+      transparent var(--grid-line) var(--wall-cell)
+    );
+  border: calc(2 * var(--grid-line)) solid color-mix(in srgb, var(--grid-color) 60%, transparent);
+}
+
+/* Fades the shaft to black at the top/bottom edges — sells the "shaft"
+   read instead of the walls just stopping at a hard viewport edge. */
+.elevator-vignette {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 20%;
+  pointer-events: none;
+  z-index: 2;
+  /* A soft gradient — stretching its bitmap during the monitor zoom looks
+     the same as re-rasterizing it at every scale, and costs nothing. */
+  will-change: transform;
+}
+
+.elevator-vignette--top {
+  /* Fixed vh, not the base 20% — .elevator is as tall as the whole
+     multi-viewport shaft, so 20% of it would fade the ceiling to black
+     for nearly the first full scroll into the section instead of just
+     softening the hero/about seam. */
+  top: 0;
+  height: 20vh;
+  background: linear-gradient(to bottom, var(--about-bg), transparent);
+}
+
+.elevator-vignette--bottom {
+  bottom: 0;
+  background: linear-gradient(to top, var(--about-bg), transparent);
+}
+
+/* About text: a flat 2D layer, not part of the preserve-3d scene, so it
+   never tilts/distorts with the box — sized/centered to match how big
+   the back wall reads on screen, so it looks like it sits on it. */
+.about-overlay {
+  /* In flow — this is what gives .about's height. Almost no empty shaft
+     before the text; after it, enough ride for the office to rise into
+     view with the last stretch before #about pins (vh, not svh: see
+     src/viewport.ts). */
+  position: relative;
+  z-index: 3;
+  padding-top: 8vh;
+  padding-bottom: 120vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4em;
+  pointer-events: none;
+}
+
+/* On a narrow screen the "PROJEKTE" headline sits at the top of the
+   section's last viewport — keep that viewport free of overlay text too. */
+@media (max-width: 640px) {
+  .about-overlay {
+    padding-bottom: 165vh;
+  }
+}
+
+/* CV facts, after the About blocks (about-blocks.css) — same width/centering, own
+   heading + list treatment since this is data (role/org/dates), not prose. */
+.about-cv-section {
+  width: calc(var(--elevator-overlay-scale) * 100%);
+  max-width: 46rem;
+}
+
+.about-cv-heading {
+  margin-bottom: 0.7em;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.about-cv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+/* ---------------------------------------------------------------- */
+/* Projects — scroll-driven 3D carousel (GSAP + ScrollTrigger pin)   */
+/* Cards travel through perspective space; carousel.ts sets each     */
+/* card's transform/opacity per frame from scroll progress — nothing */
+/* here positions them, this file only styles the card itself and    */
+/* the reduced-motion fallback layout.                                */
+/* ---------------------------------------------------------------- */
+
+.projects {
+  position: relative;
+  background: var(--projects-bg);
+}
+
+/* Flat, frontal reference grid behind the cylinder. Always opacity 1 —
+   nothing (not even transition.ts) ever touches this. #projects only
+   ever enters the viewport from the bottom, so as soon as any of it is
+   on screen its grid is already there; no fade-in to time against the
+   elevator box's own approach (see transition.ts for that side).
+   Shares --grid-cell/--grid-line/--grid-color with every other scene's
+   grid (see the grid system block in :root) — not just for the general
+   "one coherent system" reason, but specifically because the elevator
+   floor sits right above this section, and --elevator-depth is an exact
+   multiple of --grid-cell, so the floor's own grid lines land on a cell
+   boundary exactly at the seam: sharing the same cell size is what makes
+   this grid continue that pattern line-for-line instead of drifting out
+   of phase with it. */
+.projects-bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 1;
+  pointer-events: none;
+  /* One cell-sized tile (line on its top/left edge, same phase as the
+     repeating gradient this replaces), repeated by the browser — the
+     tile is rasterized once and reused, instead of a viewport-sized
+     hard-stop gradient being re-rasterized whenever the section is
+     repositioned (pin start/end). Pixel-aligned origin, never animated. */
+  background-image:
+    linear-gradient(
+      to bottom,
+      var(--grid-ink) 0 var(--grid-line),
+      transparent var(--grid-line)
+    ),
+    linear-gradient(
+      to right,
+      var(--grid-ink) 0 var(--grid-line),
+      transparent var(--grid-line)
+    );
+  background-size: var(--grid-cell) var(--grid-cell);
+  background-position: 0 0;
+  /* Own GPU layer, so scrolling/pinning moves the finished bitmap
+     instead of repainting the lines — the usual cure for hairline
+     shimmer. */
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* The real, semantic heading. With motion the headline you see is
+   .projects-headline below, so this one is only for screen readers;
+   under reduced motion it IS the static headline at the top of the
+   section (media block below). */
+.projects-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  padding: var(--hero-pad-inline);
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 11vw, 8rem); /* fallback until main.ts fits it */
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+  clip-path: inset(50%); /* visually hidden, still announced */
+}
+
+/* The SAOS wordmark's reduced-motion fallback: with motion it lives on
+   the floor and is no longer wired up there; this is a separate,
+   always-static copy shown above .projects-title instead — see the media
+   block below. Hidden by default; motion never touches it. */
+.projects-saos {
+  display: none;
+}
+
+/* The headline of the projects (with motion only). Fixed to the viewport's
+   top from the moment transition.ts's pin ends until the last project has
+   scrolled out; the project cards move on beneath it. Deliberately NOT inside
+   #projects: ScrollTrigger's pin puts a transform on that section, which
+   would turn `fixed` into "fixed to the section". Hidden by opacity 0
+   (an instant swap in transition.ts, never a fade) until then; it fades
+   out with the last project's exit (carousel.ts). */
+.projects-headline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: var(--hero-pad-inline);
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 11vw, 8rem);
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+  text-transform: uppercase;
+  /* --handover (0→1) is tweened in transition.ts's timeline, --fade (1→0) by carousel.ts */
+  opacity: calc(var(--handover, 0) * var(--fade, 1));
+  pointer-events: none;
+}
+
+/* The project categories' words (project-cards.ts's GROUP_LABELS), smaller
+   than the heading and set slightly askew. Desktop: each has its own fixed
+   spot around the fixed headline, in units of its height (--projects-title-h,
+   published by main.ts), and pops in while its projects are on screen
+   (carousel.ts). Phones: all share one spot in the sticky title's corner,
+   so they cost no extra room (project-wheel.ts sets the title's data-group). */
+.projects-group {
+  position: absolute;
+  font-family: var(--font-display);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-text);
+  filter: drop-shadow(0 0 0.15em color-mix(in srgb, var(--title-glow) 60%, transparent));
+  opacity: 0;
+}
+
+.projects-groups--spots {
+  --h: var(--projects-title-h, 8rem);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--h);
+  z-index: 51;
+  pointer-events: none;
+}
+
+.projects-groups--spots .projects-group {
+  font-size: calc(var(--h) * 0.22);
+}
+
+/* Left of the word, right of it, and under it — clamped to the viewport.
+   The em values are roughly each word's own width. */
+.projects-groups--spots [data-group="big"] {
+  left: max(1rem, calc(50% - var(--projects-word-w, 30vw) / 2 - 4.3em));
+  top: calc(var(--h) * 0.5);
+  rotate: -8deg;
+  color: var(--title-grad-from);
+}
+
+.projects-groups--spots [data-group="tools"] {
+  left: min(calc(100% - 3.2em), calc(50% + var(--projects-word-w, 30vw) / 2 + 0.3em));
+  top: calc(var(--h) * 0.4);
+  rotate: 6deg;
+  color: var(--title-grad-to);
+}
+
+.projects-groups--spots [data-group="along"] {
+  left: calc(50% - var(--projects-word-w, 30vw) * 0.1);
+  top: calc(var(--h) * 0.8);
+  rotate: -3deg;
+  color: var(--title-grad-mid);
+}
+
+.projects-groups--spot {
+  position: absolute;
+  right: 16px;
+  bottom: 0.15rem;
+  font-size: 1.05rem;
+}
+
+.projects-groups--spot .projects-group {
+  right: 0;
+  bottom: 0;
+  rotate: -4deg;
+  translate: 0 0.4em;
+  transition: opacity 0.3s ease, translate 0.3s ease;
+}
+
+.projects-title[data-group="big"] .projects-group[data-group="big"],
+.projects-title[data-group="tools"] .projects-group[data-group="tools"],
+.projects-title[data-group="along"] .projects-group[data-group="along"] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Shared look of both "PROJEKTE" headings (the cloth's hero name gets
+   the same look painted into its canvas texture, see main.ts's
+   paintNameTexture): the --title-* gradient clipped to the glyphs, a
+   bright band sweeping across it now and then, and a soft glow. The glow
+   is a drop-shadow filter, not text-shadow — with the fill transparent,
+   text-shadow would show through the letters.
+   Markup (main.ts's titleFx): .title-fill is the gradient text, .title-shine
+   a second copy of the text in white, seen through a soft band. The band
+   used to be an animated background-position on the text itself, which
+   repainted the whole full-width heading and its glow on every frame of
+   the sweep — the biggest raster cost on the projects scroll. Now the band
+   is a window (.title-shine, masked to a soft stripe) sliding across with
+   transform while the text inside it slides back by the same amount, so it
+   stays put: two compositor-only animations, nothing repaints. */
+.projects-title,
+.projects-headline {
+  overflow: clip; /* the shine window travels past the edges */
+}
+
+.title-fill {
+  display: block;
+  background-image: linear-gradient(
+    90deg,
+    var(--title-grad-from),
+    var(--title-grad-mid) 50%,
+    var(--title-grad-to)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(
+    0 0 0.12em color-mix(in srgb, var(--title-glow) 45%, transparent)
+  );
+}
+
+.title-shine {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(100deg, transparent 25%, #000 50%, transparent 75%);
+  mask-image: linear-gradient(100deg, transparent 25%, #000 50%, transparent 75%);
+  transform: translateX(-150%);
+  animation: title-shine-window var(--title-shine-period) ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Exactly the window's box (so the two ±150% translates are the same
+   distance), padded like the heading so the text lands on .title-fill. */
+.title-shine-text {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  color: rgb(255 255 255 / 0.75);
+  transform: translateX(150%);
+  animation: title-shine-text var(--title-shine-period) ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Rests for the first 55% of each period, then the band's centre sweeps
+   from one width left of the heading to one width right of it. */
+@keyframes title-shine-window {
+  0%,
+  55% {
+    transform: translateX(-150%);
+  }
+  100% {
+    transform: translateX(150%);
+  }
+}
+
+@keyframes title-shine-text {
+  0%,
+  55% {
+    transform: translateX(150%);
+  }
+  100% {
+    transform: translateX(-150%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.force-motion) .title-shine {
+    display: none;
+  }
+}
+
+.carousel-stage {
+  position: relative;
+  z-index: 1;
+  height: 100vh; /* vh, not svh — see .about */
+  overflow: hidden;
+}
+
+/* The unit carousel.ts's timeline actually slides — see initCarousel,
+   only ever animates this element's x. Anchored at stage center; the
+   xPercent/yPercent centering is applied once via GSAP (gsap.set), not
+   here, so this rule doesn't fight that with a conflicting transform. */
+.carousel-project {
+  position: absolute;
+  /* Centered in the space below the fixed "PROJEKTE" headline (its
+     height is published by main.ts's fitProjectsTitles). */
+  top: calc(50% + var(--projects-title-h, 0px) / 2);
+  left: 50%;
+}
+
+/* Desktop bento (breakpoint: see project-cards.css): a grid line runs
+   through the viewport's horizontal center, and the card's top edge snaps
+   to a whole cell, so the centered 24 x 13 card's edges sit on grid lines.
+   The edge, not the centre: 13 rows is an odd count, so a snapped centre
+   leaves both edges half a cell off. 6.5 = 13 / 2, keep it in sync with
+   the rows in project-cards.css. */
+@media (min-width: 1248px) {
+  .projects-bg-grid {
+    background-position: calc(50% + var(--grid-cell) / 2) 0;
+  }
+  .carousel-project {
+    --half-h: calc(6.5 * var(--grid-cell));
+    top: calc(round(calc(50% + var(--projects-title-h, 0px) / 2 - var(--half-h)), var(--grid-cell)) + var(--half-h));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No slide — a plain, fully readable stack of project blocks instead,
+     each holding its card in normal flow (see project-cards.css). Scoped to
+     :not(.force-motion) so ?motion can still preview the real carousel
+     locally despite the OS/browser setting. */
+  :root:not(.force-motion) .projects-title {
+    position: relative;
+    clip-path: none;
+  }
+  :root:not(.force-motion) .projects-headline {
+    display: none;
+  }
+  /* SAOS belongs to the heading, so it has to show up somewhere even
+     without motion — .projects-title is that heading here, so SAOS goes
+     directly above it, same shading layer as the animated version, just
+     static (no lines/mask layer, no fade — this is never mid-transition). */
+  :root:not(.force-motion) .projects-saos {
+    display: block;
+    width: 12rem;
+    max-width: 50%;
+    aspect-ratio: 5 / 3;
+    margin: 0 auto 0.5rem;
+    background-image: url("../assets/relief/saos-shade.webp");
+    background-size: 100% 100%;
+  }
+  :root:not(.force-motion) .carousel-stage {
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem var(--hero-pad-inline) 4rem;
+  }
+  :root:not(.force-motion) .carousel-project {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid color-mix(in srgb, var(--color-line) 20%, transparent);
+    border-radius: 10px;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Contact — closing section. contact.ts plays a one-shot fall-in    */
+/* when it scrolls into view; this file only styles the elements'    */
+/* resting (post-animation, and reduced-motion) layout — the same    */
+/* positions the JS timeline animates toward.                        */
+/* ---------------------------------------------------------------- */
+
+.contact {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--contact-bg);
+  padding: 4rem var(--hero-pad-inline);
+}
+
+/* Carries the projects grid across the seam instead of a hard cut —
+   contact.ts builds individual line elements in here (not a CSS
+   background-image, unlike .projects-bg-grid) so each one can dissolve
+   on its own random schedule as the section scrolls into view, landing
+   at fully black well before the pin below takes over. Same --grid-cell
+   as .projects-bg-grid (see contact.ts, which reads it) so the lines
+   land in phase right up to the seam. */
+.contact-bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* contact.ts adds one spare line past the right edge (phase shifts);
+     without the clip it made the page a pixel wider than a phone. */
+  overflow: clip;
+  pointer-events: none;
+}
+
+.grid-line {
+  position: absolute;
+  background: var(--grid-ink);
+}
+
+.grid-line--h {
+  left: 0;
+  right: 0;
+  height: var(--grid-line);
+}
+
+.grid-line--v {
+  top: 0;
+  bottom: 0;
+  width: var(--grid-line);
+}
+
+.contact-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* contact.ts skips the dissolve entirely under reduced motion (see
+     the reducedMotion guard there) — hide the grid outright instead of
+     leaving it statically opaque behind the plain text. */
+  :root:not(.force-motion) .contact-bg-grid {
+    display: none;
+  }
+}
+
+.contact-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.contact-mail {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition-hover);
+}
+
+.contact-mail:hover,
+.contact-mail:focus-visible {
+  border-color: currentColor;
+}
+
+/* contact.ts splits the headline/mail text into one <span class="letter">
+   per character, each wrapping an inner <span class="letter-inner"> — two
+   layers so the entrance fall-in (outer, scrub-driven) and the ambient
+   idle float once landed (inner, see startIdle/stopIdle in contact.ts)
+   never animate the same element's transform. Both inline-block so
+   translate/rotate apply per letter instead of to the text run as a whole. */
+.contact-headline .letter,
+.contact-mail .letter {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.contact-headline .letter-inner,
+.contact-mail .letter-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.contact-icons {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  margin-top: 0.5rem;
+}
+
+.contact-icons a {
+  display: inline-flex;
+  color: var(--color-text-muted);
+  transition: color var(--transition-hover);
+}
+
+/* Same rgb(--color-line) hover as the hero nav icons — one hover color
+   used consistently everywhere. */
+.contact-icons a:hover,
+.contact-icons a:focus-visible {
+  color: var(--color-line);
+}
+
+.contact-icons svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* GitHub contribution graph (src/contact/github-graph.ts). Levels 1–4 are
+   the accent at rising strength, so it follows light/dark like the rest. */
+.contact-graph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(100%, 680px);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.contact-graph[hidden] {
+  display: none;
+}
+
+.contact-graph-grid {
+  width: 100%;
+  height: auto;
+}
+
+.contact-graph-grid rect {
+  fill: color-mix(in srgb, var(--color-text-muted) 14%, transparent);
+}
+.contact-graph-grid rect[data-l="1"] { fill: color-mix(in srgb, var(--color-accent) 35%, transparent); }
+.contact-graph-grid rect[data-l="2"] { fill: color-mix(in srgb, var(--color-accent) 60%, transparent); }
+.contact-graph-grid rect[data-l="3"] { fill: color-mix(in srgb, var(--color-accent) 80%, transparent); }
+.contact-graph-grid rect[data-l="4"] { fill: var(--color-accent); }
+
+.contact-graph-caption {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  transition: color var(--transition-hover);
+}
+
+.contact-graph:hover .contact-graph-caption,
+.contact-graph:focus-visible .contact-graph-caption {
+  color: var(--color-line);
+}
+
+/* Raygun button (src/raygun/raygun.ts) — revealed under the headline once
+   it's been shattered (contact.ts's startBreak/returnHome toggle the
+   [hidden] attribute this pop-in keys off). */
+.contact-raygun {
+  display: flex;
+  justify-content: center;
+}
+
+/* display: flex above would otherwise beat the hidden attribute. */
+.contact-raygun[hidden] {
+  display: none;
+}
+
+.contact-raygun:not([hidden]) {
+  animation: contact-raygun-in 0.4s ease-out;
+}
+
+@keyframes contact-raygun-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.force-motion) .contact-raygun:not([hidden]) {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Custom scroll-progress bar — stands in for the (now hidden) native */
+/* scrollbar. progress.ts only ever writes a translateY to the thumb  */
+/* from lenis.progress, no transition here so it tracks scroll        */
+/* 1:1 with no extra smoothing on top of Lenis's own.                 */
+/* ---------------------------------------------------------------- */
+
+.scrollbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  width: 18px;
+  display: flex;
+  justify-content: center;
+  padding: 3px 0;
+}
+
+.scrollbar-thumb {
+  width: 3px;
+  height: 64px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-line) 55%, transparent);
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  transition: background-color var(--transition-hover);
+}
+
+.scrollbar-thumb:hover,
+.scrollbar-thumb:active {
+  background: var(--color-accent);
+  cursor: grabbing;
+}
+
+@media (max-width: 640px) {
+  /* Touch scroll stays fully native/untouched — the bar is just visual
+     clutter at this width, so it's hidden rather than shrunk. */
+  .scrollbar {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Footer — the one-pager's floating footer chrome. Impressum/        */
+/* Datenschutz used to be separate pages with their own copy of this  */
+/* markup; now they're overlay panels on this same page (see          */
+/* legal-overlay.ts) and just reuse this footer as-is.                */
+/* ---------------------------------------------------------------- */
+
+.footer {
+  border-top: 1px solid color-mix(in srgb, var(--color-line) 16%, transparent);
+  padding: clamp(1.25rem, 3vw, 2rem) var(--hero-pad-inline);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.footer-copy {
+  color: var(--text-accent);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.footer-links a {
+  color: var(--text-accent);
+  text-decoration: none;
+  transition: color var(--transition-hover);
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--color-text);
+}
+
+/* The three kev.dev sites; the one you're on is marked, not linked away. */
+.footer-sites a[aria-current="page"] {
+  color: var(--color-text);
+}
+
+/* Only on the main SPA page (see main.ts) — edge-nav.ts toggles
+   .is-visible from scroll progress, only shown near the very bottom of
+   the page. The legal pages keep the plain, always-in-flow .footer
+   above untouched, since they have no such JS wired up. */
+.footer--floating {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 150;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--edge-nav-fade),
+    visibility 0s linear var(--edge-nav-fade);
+}
+
+.footer--floating.is-visible {
+  opacity: 1;
+  visibility: visible;
+  /* Click-through: the bar itself doesn't block what's behind it, only
+     the links inside catch clicks. */
+  pointer-events: none;
+  transition:
+    opacity var(--edge-nav-fade),
+    visibility 0s linear;
+}
+
+.footer--floating.is-visible .footer-links a {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.force-motion) .footer--floating {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Impressum/Datenschutz — hidden overlay panels on the one-pager     */
+/* (see legal-overlay.ts), not separate page loads: that's what lets  */
+/* the header's music player and theme keep running untouched while   */
+/* one is open. Sits below the fixed .site-header/.footer--floating   */
+/* (z-index 150) so that chrome stays usable on top of it, and         */
+/* `.legal-open` on <html> (toggled by the same script) forces the    */
+/* header visible even if edge-nav had it faded out from scroll        */
+/* position, and locks the page's own scroll while a panel is open.   */
+/* ---------------------------------------------------------------- */
+
+.legal-open,
+.legal-open body {
+  overflow: hidden;
+}
+
+.legal-open .site-header {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.legal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: var(--color-bg);
+}
+
+.legal-overlay.is-open {
+  display: block;
+}
+
+.legal-main {
+  /* Top padding clears the fixed .site-header (not in normal flow here,
+     unlike a sticky header, so it never pushes this content down on its
+     own); bottom padding just gives the last line room to breathe. */
+  padding-top: clamp(4.5rem, 11vw, 6rem);
+}
+
+.legal-back {
+  display: inline-block;
+  margin-top: 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--transition-hover);
+}
+
+.legal-back:hover,
+.legal-back:focus-visible {
+  color: var(--color-line);
+}
+
+.legal {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2.5rem) var(--hero-pad-inline) clamp(3rem, 8vw, 5rem);
+}
+
+.legal-title {
+  font-family: var(--font-display);
+  /* vw-led on phones: "DATENSCHUTZERKLÄRUNG" / "КОНФИДЕНЦИАЛЬНОСТИ" are
+     single long words and ran past a 390px screen at 2rem. Hyphenation (lang="de" on the wrapper) is the
+     safety net for anything narrower. */
+  font-size: clamp(1.4rem, 6vw, 3rem);
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 2rem;
+}
+
+.legal h2 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  color: var(--color-text);
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.legal p {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+
+.legal a {
+  color: var(--color-accent);
+}
+
+.legal-note {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* "Nothing is sold here" — the one loud thing on the legal pages. Its own
+   colour, the complement of the site accent, so it can't be missed: a solid
+   box, a frame that blinks a few times (then stays, WCAG 2.2.2) and an arrow
+   poking at it. */
+.nosale {
+  --ns: #3cf58a; /* complement of --color-accent (#cd57a6) */ position: relative; margin: 1.5rem 0 2.5rem; padding-left: 68px; }
+.nosale-box { position: relative; background: var(--ns); color: #0b0c0e; padding: 18px 22px; border-radius: 8px; outline: 4px solid var(--ns); outline-offset: 6px; animation: nosale-blink 1s steps(1, end) 8; }
+.nosale-box strong { display: block; font-size: clamp(1.35rem, 4vw, 1.75rem); line-height: 1.15; letter-spacing: -.01em; color: #0b0c0e; margin: 0 0 .45rem; }
+.nosale-box p { margin: 0; color: #0b0c0e; opacity: 1; font-size: 1rem; line-height: 1.5; }
+.nosale-arrow { position: absolute; left: 0; top: 50%; width: 54px; height: 54px; margin-top: -27px; color: var(--ns); animation: nosale-poke .7s ease-in-out infinite alternate; }
+@keyframes nosale-blink { 50% { outline-color: transparent; } }
+@keyframes nosale-poke { to { transform: translateX(10px); } }
+@media (max-width: 560px) {
+  .nosale { padding-left: 0; padding-top: 62px; }
+  .nosale-arrow { left: 28px; top: 0; margin-top: 0; rotate: 90deg; animation-name: nosale-poke-down; }
+  @keyframes nosale-poke-down { to { transform: translateX(8px); } }
+}
+
+/* "Withdraw consent" rows in the privacy policy (legal-overlay.ts). */
+.legal-consents {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.legal-consent-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--color-line) 30%, transparent);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.legal-consent-row b {
+  color: var(--color-text);
+}
+
+.legal-consent-row button {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-accent);
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.legal-consent-row button:disabled {
+  border-color: color-mix(in srgb, var(--color-line) 30%, transparent);
+  color: var(--color-text-muted);
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---------------------------------------------------------------- */
+/* Lite page (html.lite — phones / narrow tablets, see LITE in        */
+/* viewport.ts). No elevator ride, no monitor zoom, no pinned          */
+/* carousel: About, Projekte and Kontakt scroll natively over ONE grid */
+/* painted on the page itself, so it runs through every section       */
+/* without a seam. Hero and contact keep their own scenes.            */
+/* ---------------------------------------------------------------- */
+/* The grid is painted on <body> only, which is as tall as the content —
+   <html> stays plain, so rubber-band overscroll and anything past the end
+   of the page are dark, not grid. */
+.lite,
+.lite body {
+  height: auto;
+}
+
+.lite {
+  background: var(--color-bg);
+}
+
+.lite body {
+  min-height: 100%;
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(to bottom, var(--grid-ink) 0 var(--grid-line), transparent var(--grid-line)),
+    linear-gradient(to right, var(--grid-ink) 0 var(--grid-line), transparent var(--grid-line));
+  background-size: var(--grid-cell) var(--grid-cell);
+}
+
+.lite .about,
+.lite .projects {
+  background: transparent;
+}
+
+/* Kontakt hides the page grid for good. vh, not svh: on a phone the
+   pinned section otherwise falls short of the viewport once the address
+   bar slides away, and the grid behind its pin spacer shows through the
+   strip at the bottom. The spacer itself is made solid for the same reason. */
+.lite .contact {
+  min-height: 100vh;
+}
+
+.lite .pin-spacer:has(> .contact) {
+  background: var(--contact-bg);
+}
+
+.lite .about-zoom,
+.lite .projects-bg-grid,
+.lite .projects-headline {
+  display: none;
+}
+
+.lite .about-overlay {
+  padding: 5.5rem 16px 4rem;
+  gap: 1rem;
+}
+
+.lite .about-block,
+.lite .about-cv-section {
+  width: 100%;
+  max-width: 40rem;
+  background: color-mix(in srgb, var(--about-bg) 86%, transparent);
+}
+
+.lite .about-block {
+  font-size: 0.95rem;
+}
+
+/* The real heading is the visible one here (as under reduced motion).
+   It stays put while the project list rolls past underneath, and leaves
+   with the section's end, just before the last entry is gone. */
+.lite .projects-title {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  clip-path: none;
+  /* Entries rolling away underneath fade out behind it instead of
+     running through the letters. */
+  background: linear-gradient(to bottom, var(--color-bg) 75%, transparent);
+  pointer-events: none;
+  padding: 1rem 16px 0.5rem;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- */
+/* Header on phones: brand shortened to the mark, links tightened so   */
+/* the bar stays one line at 360px.                                   */
+/* ---------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .site-header {
+    padding: 0.9rem 16px;
+  }
+  .site-header-inner {
+    font-size: 0.68rem;
+  }
+  .site-header-brand-name {
+    display: none;
+  }
+  .site-header-links {
+    gap: 0.7rem;
+  }
+  .site-header-links a {
+    letter-spacing: 0.04em;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Lite header + footer: slim, one line each, frosted, and they slide  */
+/* in/out with the scroll direction (edge-nav.ts initDirectionalNav)   */
+/* instead of fading at the page edges.                               */
+/* ---------------------------------------------------------------- */
+.lite .site-header,
+.lite .footer--floating {
+  padding: 0.55rem 16px;
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+  transition:
+    transform 0.38s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.38s ease,
+    visibility 0s linear 0.38s;
+}
+
+.lite .site-header {
+  transform: translateY(-100%);
+}
+
+.lite .footer--floating {
+  transform: translateY(100%);
+  border-top: 1px solid color-mix(in srgb, var(--color-line) 16%, transparent);
+}
+
+.lite .site-header.is-visible,
+.lite .footer--floating.is-visible {
+  transform: none;
+  transition:
+    transform 0.38s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.38s ease,
+    visibility 0s linear;
+}
+
+.lite .site-header-inner,
+.lite .footer-inner {
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  font-size: 0.66rem;
+}
+
+.lite .footer-links {
+  gap: 0.75rem;
+}
+
+/* The AI-translation note (ru/ja): the short form on phones, where the
+   sentence would push the links out of the footer. */
+.footer-ai-short {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .footer-copy-name {
+    display: none;
+  }
+
+  .footer-ai-long {
+    display: none;
+  }
+
+  .footer-ai-short {
+    display: inline;
+  }
+
+  /* phones: the current site needs no link to itself */
+  .footer-sites a[aria-current="page"] {
+    display: none;
+  }
+
+  /* Long link labels (Russian) take a second line instead of running out
+     of the screen; the others still fit on one. */
+  .lite .footer-inner {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.force-motion).lite .site-header,
+  :root:not(.force-motion).lite .footer--floating {
+    transition: none;
+  }
+}
+
+/* Non-German visitors: the legal texts are translated; this note above
+   them says the German original prevails (legal-content.ts). */
+.legal-lang-note {
+  margin-bottom: 2rem;
+  padding: 0.8rem 1rem;
+  border-inline-start: 2px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-line) 8%, transparent);
+  color: var(--color-text) !important;
+}
+
+/* Narrow phones: the decorative dancer makes room for the language
+   button; the play button stays. */
+@media (max-width: 480px) {
+  .lite .dancer-link {
+    display: none;
+  }
+  .lite .site-header-links {
+    gap: 0.55rem;
+  }
+  .lite .music-controls {
+    gap: 0.35rem;
+  }
+}
+
+/* 320px phones (iPhone SE): the nav was still ~8px wider than the bar. */
+@media (max-width: 360px) {
+  .lite .site-header-links {
+    gap: 0.4rem;
+  }
+  .lite .site-header-links a {
+    letter-spacing: 0;
+  }
+}
