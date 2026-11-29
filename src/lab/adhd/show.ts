@@ -370,8 +370,23 @@ export function mountShow(page: HTMLElement, scrollTo: (y: number) => void) {
   // Where the page has to stand for card i (the middle of its ride).
   const topFor = (i: number) => show.offsetTop + ((i + 0.5) / n) * (show.offsetHeight - page.clientHeight);
   rail.forEach((b) => b.addEventListener("click", () => scrollTo(topFor(Number(b.dataset.go)))));
+
+  // Tab into a card that's waiting off to the side: the browser would scroll the
+  // clipped track sideways to show it, and the cards land on top of each other.
+  // Keep the track still and ride the page to that card instead.
+  const track = show.querySelector<HTMLElement>(".lab-track")!;
+  const pin = show.querySelector<HTMLElement>(".lab-pin")!;
+  const unslide = () => { track.scrollLeft = 0; pin.scrollLeft = 0; };
+  track.addEventListener("scroll", unslide, { passive: true });
+  pin.addEventListener("scroll", unslide, { passive: true });
+  const onFocus = (e: FocusEvent) => {
+    const k = slides.indexOf((e.target as HTMLElement).closest<HTMLElement>(".lab-slide")!);
+    unslide();
+    if (k >= 0 && k !== current) scrollTo(topFor(k));
+  };
+  show.addEventListener("focusin", onFocus);
   return {
-    stop: () => page.removeEventListener("scroll", onScroll),
+    stop: () => { page.removeEventListener("scroll", onScroll); show.removeEventListener("focusin", onFocus); },
     // For the tour and deep links: the page position of a big project, if it's one.
     goTo: (id: string) => (BIG.includes(id) ? topFor(BIG.indexOf(id)) : false),
   };

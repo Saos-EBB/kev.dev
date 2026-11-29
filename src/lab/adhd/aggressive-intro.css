@@ -318,6 +318,15 @@ body.ai {
 .ai-page.is-open {
   visibility: visible;
 }
+.ai-page:focus {
+  outline: none; /* focused only so the keys scroll it */
+}
+/* LAB: behind an open (opaque) page the room's canvases aren't seen, only composited */
+.ai-covered .ai-skull,
+.ai-covered .ai-paint,
+.ai-covered .fx-reflect {
+  visibility: hidden;
+}
 
 .ai-page h1 {
   margin: 1rem 0;
@@ -983,7 +992,10 @@ body.ai {
 
   .ai-bar a,
   .ai-bar button {
-    padding: 0.55rem 0.1rem; /* a finger's worth */
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px; /* a finger's worth (LAB: was ~28 px) */
+    padding: 0 0.1rem;
   }
 
   .ai-bars-away .ai-bar--top {

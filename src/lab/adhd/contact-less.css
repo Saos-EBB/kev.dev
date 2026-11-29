@@ -161,6 +161,9 @@ html[lang="ja"] .ai-page.ai-page--contact .contact-headline {
 
 .ai-page.ai-page--contact .contact-icons a {
   display: inline-flex;
+  /* LAB: 44 px to tap, the icon stays 22 */
+  padding: 11px;
+  margin: -11px;
   color: var(--color-text-muted);
   transition: color var(--transition-hover);
 }
