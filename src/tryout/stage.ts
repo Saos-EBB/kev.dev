@@ -120,8 +120,16 @@ export function createStage(host: HTMLElement) {
       loader.load(url, (tx) => { tx.generateMipmaps = false; tx.minFilter = THREE.LinearFilter; ok(tx); }, undefined, () => ok(null)),
     );
 
+  const fromCanvas = (c: HTMLCanvasElement) => {
+    const tx = new THREE.CanvasTexture(c);
+    tx.generateMipmaps = false;
+    tx.minFilter = THREE.LinearFilter;
+    return tx;
+  };
+
   return {
     load,
+    fromCanvas,
     draw(o: { t: number; burst: number; drift: number; reveal: number; tex: THREE.Texture | null; at: Placement | null }) {
       uniforms.t.value = o.t;
       uniforms.burst.value = o.burst;

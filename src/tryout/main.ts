@@ -7,6 +7,7 @@ import "@fontsource/dela-gothic-one/index.css";
 import "./tryout.css";
 import type * as THREE from "three";
 import { createStage, type Placement } from "./stage";
+import { renderRoom, type Room } from "./rooms";
 import { LOOK, LOOK_NAME, LOOK_NAMES } from "./looks";
 
 document.documentElement.dataset.look = LOOK_NAME;
@@ -16,19 +17,20 @@ const PLAYLIST = "https://www.youtube.com/playlist?list=PLZO2GLmkfiMg";
 
 // One card per scene. Each gets a big kanji (real
 // words, translated in the side column), a red seal with the scene's number
-// and a paper label with the German copy. `photo` is drawn in ink (stage.ts);
-// missing photos just leave the paper empty.
+// and a paper label with the German copy. `photo` is drawn in ink (stage.ts):
+// a real photo (me, my son, the dog), or "room:…", rebuilt (rooms.ts) so no
+// photo of home goes online. Missing photos just leave the paper empty.
 type Card = { side: "l" | "r"; kanji: string; read: string; seal: string; html: string; photo?: string };
 const CARDS: Card[] = [
   { side: "l", kanji: "執念", photo: "/face-dots/face-front.webp", read: "shūnen · Verbissenheit", seal: "序", html: `<h2>Kevin Schaberl</h2><p>Ich arbeite verbissen. Scroll, ich zeig dir wo, wann und warum.</p>` },
-  { side: "l", kanji: "作業場", photo: "/tryout/arbeitsplatz.jpg", read: "sagyōba · Werkstatt", seal: "一", html: `<h2>Ein m²</h2><p>Zwischen Riesenbett und Kleiderstangen, auf knapp einem Quadratmeter Tisch: Collegeblock, ein paar Stifte, ein Monitor, der Laptop auf seinem Halter, Maus und Tastatur.</p>` },
+  { side: "l", kanji: "作業場", photo: "room:bude", read: "sagyōba · Werkstatt", seal: "一", html: `<h2>Ein m²</h2><p>Zwischen Riesenbett und Kleiderstangen, auf knapp einem Quadratmeter Tisch: Collegeblock, ein paar Stifte, ein Monitor, der Laptop auf seinem Halter, Maus und Tastatur.</p>` },
   { side: "r", kanji: "時間", read: "jikan · Zeit", seal: "二", html: `<h2>Rund um die Uhr</h2><p data-hours>Meine Commits nach Uhrzeit werden geladen …</p>` },
-  { side: "l", kanji: "一服", photo: "/tryout/balkon.jpg", read: "ippuku · eine rauchen", seal: "三", html: `<h2>Am Balkon</h2><p>Laptop, Red Bull, Zigarette.</p>` },
-  { side: "r", kanji: "音楽", photo: "/tryout/musik.jpg", read: "ongaku · Musik", seal: "四", html: `<h2>Beim Bauen</h2><p>Was läuft, während ich baue:</p><p><a href="${PLAYLIST}" target="_blank" rel="noopener">Playlist auf YouTube öffnen ↗</a></p>${import.meta.env.DEV ? `<p class="tr-open">[OFFEN: Genres / Artists, die hier stehen sollen]</p>` : ""}` },
-  { side: "l", kanji: "休息", photo: "/tryout/couch.jpg", read: "kyūsoku · Pause", seal: "五", html: `<h2>Auf der Couch</h2><p>Füße am Couchtisch, der Pitbull neben mir.</p>` },
+  { side: "l", kanji: "一服", photo: "room:balkon", read: "ippuku · eine rauchen", seal: "三", html: `<h2>Am Balkon</h2><p>Laptop, Red Bull, Zigarette.</p>` },
+  { side: "r", kanji: "音楽", read: "ongaku · Musik", seal: "四", html: `<h2>Beim Bauen</h2><p>Was läuft, während ich baue:</p><p><a href="${PLAYLIST}" target="_blank" rel="noopener">Playlist auf YouTube öffnen ↗</a></p>${import.meta.env.DEV ? `<p class="tr-open">[OFFEN: Genres / Artists, die hier stehen sollen]</p>` : ""}` },
+  { side: "l", kanji: "休息", photo: "/tryout/hund.jpg", read: "kyūsoku · Pause", seal: "五", html: `<h2>Auf der Couch</h2><p>Füße am Couchtisch, der Pitbull neben mir.</p>` },
   {
     side: "r",
-    kanji: "創造", photo: "/tryout/projekte.jpg",
+    kanji: "創造",
     read: "sōzō · erschaffen",
     seal: "六",
     html: `<h2>Was ich baue</h2><p>Alles entsteht aus einem von zwei Gründen: Entweder brauche ich es selbst, oder ich will dabei etwas lernen.</p><ul>
@@ -101,7 +103,12 @@ fetch("/api/hours")
 // --- stage ---------------------------------------------------------------------
 const stage = createStage(stageEl);
 const textures: (THREE.Texture | null)[] = CARDS.map(() => null);
-CARDS.forEach((c, i) => c.photo && stage.load(c.photo).then((tx) => (textures[i] = tx)));
+CARDS.forEach((c, i) => {
+  if (!c.photo) return;
+  // "room:…" is rebuilt and rendered (rooms.ts), anything else is a photo
+  if (c.photo.startsWith("room:")) textures[i] = stage.fromCanvas(renderRoom(c.photo.slice(5) as Room));
+  else stage.load(c.photo).then((tx) => (textures[i] = tx));
+});
 
 // Where the drawing goes: beside the label, away from the kanji; on a phone
 // between the kanji and the label.
