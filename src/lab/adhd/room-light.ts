@@ -227,7 +227,9 @@ export function createRoomLight(stage: HTMLElement, wall: Wall, skull: HTMLCanva
     if (light.moving) requestAnimationFrame(follow);
   }
   addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse" || !on) return;
+    // LAB: behind an open page (body.ai-covered) nobody sees it; every write
+    // repainted three full-screen gradients there, the scroll hitches.
+    if (e.pointerType !== "mouse" || !on || document.body.classList.contains("ai-covered")) return;
     light.tx = (e.clientX / innerWidth) * 100;
     light.ty = (e.clientY / innerHeight) * 100;
     if (!light.moving) { light.moving = true; requestAnimationFrame(follow); }

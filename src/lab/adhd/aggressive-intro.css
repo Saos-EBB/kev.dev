@@ -324,7 +324,7 @@ body.ai {
 /* LAB: behind an open (opaque) page the room's canvases aren't seen, only composited */
 .ai-covered .ai-skull,
 .ai-covered .ai-paint,
-.ai-covered .fx-reflect {
+.ai-covered .fx-room {
   visibility: hidden;
 }
 
@@ -984,7 +984,7 @@ body.ai {
     justify-content: space-between;
     gap: 0;
     padding: 0 0.5rem;
-    font-size: clamp(0.6rem, 2.75vw, 0.85rem); /* one line, down to 320 px */
+    font-size: clamp(0.6rem, 3vw, 0.9rem); /* one line, down to 320 px (LAB: was 2.75vw, 10-11 px on common phones) */
     white-space: nowrap;
     opacity: 1;
     transition: transform 240ms ease;
@@ -1087,8 +1087,17 @@ body.ai {
     display: none;
   }
 
+  /* LAB: away with the bars while reading down, it covered the text (most of
+     all at 320 px); back scrolling up, and at the page's end where it's needed. */
+  .ai-tour.is-split {
+    transition: bottom 240ms ease, transform 240ms ease, opacity 240ms ease;
+  }
+
   .ai-bars-away .ai-tour.is-split {
     bottom: 0.75rem;
+    transform: translateY(calc(100% + 1.5rem));
+    opacity: 0;
+    pointer-events: none;
   }
 
   /* No tour on a phone (see PHONE in the script): one "next" button, bottom

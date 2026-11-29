@@ -617,8 +617,10 @@ const moreScroll = smooth(more, more);
 let barsY = 0;
 function barsFollow(el: HTMLElement) {
   const y = el.scrollTop, dy = y - barsY;
-  if (Math.abs(dy) < 6 && y > 40) return;
-  stage.classList.toggle("ai-bars-away", dy > 0 && y > 40);
+  // LAB: at the end everything comes back, "next" is what's wanted there
+  const atEnd = y + el.clientHeight >= el.scrollHeight - 8;
+  if (Math.abs(dy) < 6 && y > 40 && !atEnd) return;
+  stage.classList.toggle("ai-bars-away", dy > 0 && y > 40 && !atEnd);
   barsY = y;
 }
 const barsBack = () => {
