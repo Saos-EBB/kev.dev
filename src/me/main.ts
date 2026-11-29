@@ -1,10 +1,11 @@
 // The new kev.dev: a one-page scroll about me. Sections arrive step by step
-// (hero next); for now the skeleton: tokens, smooth scroll, footer.
+// (see the handoff): hero so far, plus tokens, smooth scroll and the footer.
 import "./base.css";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { initLookSwitch } from "./look";
+import { mountHero } from "./hero";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,4 +17,5 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   gsap.ticker.lagSmoothing(0);
 }
 
+mountHero(document.getElementById("me")!);
 initLookSwitch(document.querySelector(".me-looks"));
