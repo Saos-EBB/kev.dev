@@ -22,6 +22,8 @@ EDGES=${EDGES:-8%+22%}  # canny thresholds: higher = only strong edges
 KEY=${KEY:-}            # "green": leaves and grass turn into plain paper (outdoor shots)
 MASK=${MASK:-}          # person mask from tools/cutout.mjs: background becomes paper, people get a bold outline
 OUTLINE=${OUTLINE:-3}   # outline width around the mask
+FLAT=${FLAT:-}          # polygon "x,y x,y …" in % of the image (needs MASK): people inside become a
+                        # flat silhouette, no lines or dots inside, nothing to recognize (my son)
 
 mkdir -p "$OUT"
 files=("$@")
@@ -46,8 +48,11 @@ for f in "${files[@]}"; do
   # person mask: everything else becomes paper, the people get a contour
   if [ -n "$MASK" ]; then
     size=$(identify -format %wx%h "$tmp/gray.png")
-    # small islands (false hits) out, edges smoothed
-    convert "$MASK" -colorspace Gray -resize "$size!" -threshold 50% -morphology Open Disk:8 -blur 0x1.5 -threshold 50% "$tmp/mask.png"
+    # small islands (false hits) out, holes closed, edges smoothed
+    convert "$MASK" -colorspace Gray -resize "$size!" -threshold 50% -morphology Open Disk:8 -morphology Close Disk:12 -blur 0x1.5 -threshold 50% "$tmp/mask.png"
+    # fill enclosed holes: whatever background the image border can't reach becomes person
+    convert "$tmp/mask.png" -bordercolor black -border 1 -fill white -draw "color 0,0 floodfill" -shave 1x1 -negate "$tmp/holes.png"
+    convert "$tmp/mask.png" "$tmp/holes.png" -compose lighten -composite "$tmp/mask.png"
     convert "$tmp/gray.png" \( "$tmp/mask.png" -negate \) -compose lighten -composite "$tmp/gray.png"
     convert "$tmp/mask.png" -morphology EdgeOut "Disk:$OUTLINE" "$tmp/outline.png"
   fi
@@ -64,6 +69,18 @@ for f in "${files[@]}"; do
   # white = ink → alpha; color black
   convert "$tmp/lines.png" "$tmp/solid.png" -compose lighten -composite "$tmp/ink.png"
   [ -n "$MASK" ] && convert "$tmp/ink.png" "$tmp/outline.png" -compose lighten -composite "$tmp/ink.png"
+
+  # silhouette: inside the FLAT polygon ∩ person, no ink at all, the tone layer filled solid
+  if [ -n "$FLAT" ] && [ -n "$MASK" ]; then
+    W=$(identify -format %w "$tmp/gray.png"); H=$(identify -format %h "$tmp/gray.png")
+    pts=$(for p in $FLAT; do echo -n "$((W*${p%,*}/100)),$((H*${p#*,}/100)) "; done)
+    convert -size "${W}x${H}" xc:black -fill white -draw "polygon $pts" "$tmp/rect.png"
+    convert "$tmp/rect.png" "$tmp/mask.png" -compose darken -composite "$tmp/flat.png"
+    convert "$tmp/ink.png" \( "$tmp/flat.png" -negate \) -compose darken -composite "$tmp/ink.png"
+    convert "$tmp/flat.png" -morphology EdgeIn "Disk:$OUTLINE" "$tmp/flat-edge.png"
+    convert "$tmp/ink.png" "$tmp/flat-edge.png" -compose lighten -composite "$tmp/ink.png"
+    convert "$tmp/dots.png" "$tmp/flat.png" -compose lighten -composite "$tmp/dots.png"
+  fi
   for part in ink dots; do
     convert "$tmp/$part.png" -alpha copy -channel RGB -evaluate set 0 +channel \
       -define webp:lossless=false -quality 80 -define webp:alpha-quality=60 "$tmp/$part.webp"
