@@ -1,0 +1,47 @@
+/* --- layout --------------------------------------------------------------- */
+.hero {
+  position: relative; min-height: 100svh; display: grid; align-items: center;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: var(--s5);
+  padding: var(--s6) var(--gutter); overflow: hidden;
+}
+.hero-kicker { font-size: var(--fs-small); letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin: 0 0 var(--s3); }
+.hero-name { font: 400 clamp(44px, 7.2vw, 150px)/0.86 var(--font-display); text-transform: uppercase; margin: 0; letter-spacing: -0.02em; }
+.hero-name span { color: var(--accent); }
+.hero-role { margin: var(--s4) 0 var(--s5); color: var(--text-soft); }
+.hero-cv {
+  display: inline-block; font: 400 20px/1 var(--font-display); text-decoration: none; text-transform: uppercase;
+  background: var(--accent); color: var(--on-accent); padding: var(--s3) var(--s4);
+  box-shadow: 6px 6px 0 var(--text); transition: transform 0.15s, box-shadow 0.15s;
+}
+.hero-cv:hover { color: var(--on-accent); transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--text); }
+.hero-cv:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--text); }
+.hero-scroll { position: absolute; left: var(--gutter); bottom: var(--s4); margin: 0; font-size: var(--fs-small); letter-spacing: 0.2em; color: var(--text-soft); }
+
+/* --- the manga panel: my photo as two masks, colored by the look ------------ */
+.hero-art { position: relative; justify-self: center; width: min(100%, 520px); perspective: 1000px; }
+.hero-panel {
+  position: relative; aspect-ratio: 900 / 1068; background: var(--surface);
+  border: 4px solid var(--on-surface); box-shadow: 10px 10px 0 var(--accent); transform: rotate(1.5deg);
+}
+/* speed lines behind the drawing */
+.hero-lines {
+  position: absolute; inset: 0; opacity: 0.18;
+  background: repeating-conic-gradient(from 0deg at 50% 38%, var(--on-surface) 0 0.6deg, transparent 0.6deg 7deg);
+  -webkit-mask: radial-gradient(circle at 50% 38%, transparent 30%, #000 70%);
+  mask: radial-gradient(circle at 50% 38%, transparent 30%, #000 70%);
+}
+.hero-tone, .hero-ink { position: absolute; inset: 0; -webkit-mask-size: cover; mask-size: cover; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.hero-tone { background: var(--accent); -webkit-mask-image: url("../../assets/styled/me-front-tone.webp"); mask-image: url("../../assets/styled/me-front-tone.webp"); }
+.hero-ink { background: var(--on-surface); -webkit-mask-image: url("../../assets/styled/me-front-ink.webp"); mask-image: url("../../assets/styled/me-front-ink.webp"); }
+
+/* the hologram sits in front of the panel's top-left corner, tilted into the room */
+.hero .holo { position: absolute; left: -26%; top: -2%; width: 58%; transform: rotateX(10deg) rotateY(-24deg) translateZ(80px); }
+
+/* --- phone: art on top, name below ----------------------------------------- */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: var(--s6); padding-top: var(--s7); align-content: start; }
+  .hero-art { order: -1; width: min(70vw, 330px); margin-left: 18vw; }
+  .hero-name { font-size: clamp(36px, 12.4vw, 64px); }
+  .hero .holo { --holo-size: 96px; }
+  .hero-scroll { display: none; }
+}
