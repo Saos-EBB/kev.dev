@@ -9,7 +9,7 @@
 .holo-tilt { position: absolute; inset: 0; transform-style: preserve-3d; animation: holo-sway 7s ease-in-out infinite alternate; }
 .holo-glyph {
   position: absolute; inset: 0; display: grid; place-items: center;
-  font: 400 1em/1 var(--font-display); color: var(--glow);
+  font: 700 1em/1 var(--font-kanji); color: var(--glow);
   /* glow in em: stays sharp on a small kanji too */
   text-shadow: 0 0 0.02em var(--glow), 0 0 0.1em color-mix(in srgb, var(--glow) 55%, transparent);
   opacity: 0.92; transform-style: preserve-3d; animation: holo-flicker 5s steps(1) infinite;

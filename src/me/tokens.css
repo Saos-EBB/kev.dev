@@ -12,11 +12,16 @@
 
 @import "@fontsource/dela-gothic-one/index.css";
 @import "@fontsource-variable/jetbrains-mono/index.css";
+/* kanji: Dela Gothic One is so heavy that strokes of 話 or 遊 run together at
+   small sizes; Noto Sans JP Bold stays readable. unicode-range subsets: only
+   the few glyphs used get downloaded. */
+@import "@fontsource/noto-sans-jp/700.css";
 
 :root {
   /* type */
-  --font-display: "Dela Gothic One", "Hiragino Sans", "Yu Gothic", sans-serif; /* headlines + kanji */
+  --font-display: "Dela Gothic One", "Hiragino Sans", "Yu Gothic", sans-serif; /* headlines, the 息子 seal */
   --font-body: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-kanji: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
   --fs-body: clamp(15px, 0.9rem + 0.2vw, 17px);
   --fs-small: 12px;
   --fs-h2: clamp(32px, 5vw, 64px);
