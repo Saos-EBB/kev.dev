@@ -1,0 +1,27 @@
+@import "./tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); }
+body { margin: 0; font: var(--fs-body)/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.me-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3);
+  padding: var(--s5) var(--gutter); border-top: 2px solid var(--text); font-size: var(--fs-small);
+}
+.me-legal { display: flex; gap: var(--s4); flex-wrap: wrap; }
+.me-looks { display: flex; gap: var(--s1); }
+.me-looks button {
+  font: inherit; color: var(--text); background: none; border: 1px solid var(--text-soft);
+  padding: var(--s1) var(--s2); cursor: pointer; letter-spacing: 0.08em;
+}
+.me-looks button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+.me-legacy { max-width: 720px; margin: 0 auto; padding: var(--s7) var(--gutter); }
+.me-legacy h1 { font: 400 var(--fs-h2)/1 var(--font-display); margin: 0 0 var(--s4); }
+.me-legacy ul { list-style: none; padding: 0; margin: var(--s5) 0; }
+.me-legacy li { padding: var(--s3) 0; border-bottom: 1px solid var(--text-soft); color: var(--text-soft); }
+.me-legacy li a { font-family: var(--font-display); color: var(--text); font-size: 20px; }

@@ -36,7 +36,7 @@
 
 /* sumi: ink on paper, one blood red */
 :root,
-[data-look="sumi"] {
+:root[data-look="sumi"] {
   --bg: #ece6d6;
   --on-surface: #141414; /* text on --surface */
   --surface: #f8f4ea; /* labels, cards */
@@ -50,7 +50,7 @@
 }
 
 /* blut: crimson monochrome, bone white */
-[data-look="blut"] {
+:root[data-look="blut"] {
   --bg: #1c0609;
   --on-surface: #1c0609; /* text on --surface */
   --surface: #e8d6cf;
@@ -64,7 +64,7 @@
 }
 
 /* welle: night sea, red sun */
-[data-look="welle"] {
+:root[data-look="welle"] {
   --bg: #0d1626;
   --on-surface: #0d1626; /* text on --surface */
   --surface: #eae3d2;
@@ -78,7 +78,7 @@
 }
 
 /* gift: black, mint, magenta */
-[data-look="gift"] {
+:root[data-look="gift"] {
   --bg: #0b0b0c;
   --on-surface: #121212; /* text on --surface */
   --surface: #ece6d6;
