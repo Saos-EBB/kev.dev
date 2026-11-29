@@ -4,6 +4,7 @@
 // hologram further and lets the panel fall behind.
 import "./hero.css";
 import gsap from "gsap";
+import { holo } from "./holo";
 
 const CV = (look: string) => `/cv/lebenslauf-kevin-schaberl-${look === "sumi" ? "light" : "dark"}.pdf`;
 
@@ -24,11 +25,7 @@ export function mountHero(root: HTMLElement) {
           <div class="hero-tone"></div>
           <div class="hero-ink"></div>
         </div>
-        <div class="holo" aria-hidden="true">
-          <div class="holo-tilt">
-            <span class="holo-glyph" data-k="我">我</span>
-          </div>
-        </div>
+        ${holo("我")}
       </div>
       <p class="hero-scroll" aria-hidden="true">scroll ↓</p>
     </section>`,

@@ -22,6 +22,8 @@ EDGES=${EDGES:-8%+22%}  # canny thresholds: higher = only strong edges
 KEY=${KEY:-}            # "green": leaves and grass turn into plain paper (outdoor shots)
 MASK=${MASK:-}          # person mask from tools/cutout.mjs: background becomes paper, people get a bold outline
 OUTLINE=${OUTLINE:-3}   # outline width around the mask
+COVER=${COVER:-}        # "x,y,w,h" in whole % of the image: erased from both masks, so a face there is in
+                        # no file at all; the page puts a seal over the hole (my son's face)
 FLAT=${FLAT:-}          # polygon "x,y x,y …" in % of the image (needs MASK): people inside become a
                         # flat silhouette, no lines or dots inside, nothing to recognize (my son)
 
@@ -48,8 +50,11 @@ for f in "${files[@]}"; do
   # person mask: everything else becomes paper, the people get a contour
   if [ -n "$MASK" ]; then
     size=$(identify -format %wx%h "$tmp/gray.png")
-    # small islands (false hits) out, holes closed, edges smoothed
-    convert "$MASK" -colorspace Gray -resize "$size!" -threshold 50% -morphology Open Disk:8 -morphology Close Disk:12 -blur 0x1.5 -threshold 50% "$tmp/mask.png"
+    # islands under 1/300 of the picture (false hits) out, holes closed, edges smoothed
+    convert "$MASK" -colorspace Gray -resize "$size!" -threshold 50% \
+      -define connected-components:area-threshold=$(( $(identify -format "%w*%h" "$tmp/gray.png") / 300 )) \
+      -define connected-components:mean-color=true -connected-components 8 \
+      -morphology Close Disk:12 -blur 0x1.5 -threshold 50% "$tmp/mask.png"
     # fill enclosed holes: whatever background the image border can't reach becomes person
     convert "$tmp/mask.png" -bordercolor black -border 1 -fill white -draw "color 0,0 floodfill" -shave 1x1 -negate "$tmp/holes.png"
     convert "$tmp/mask.png" "$tmp/holes.png" -compose lighten -composite "$tmp/mask.png"
@@ -66,7 +71,7 @@ for f in "${files[@]}"; do
   # halftone for the mid tones (light areas stay paper)
   convert "$tmp/gray.png" -level 18%,88% -ordered-dither "$DOT" -negate "$tmp/dots.png"
 
-  # white = ink → alpha; color black
+  # ink layer: lines + solid blacks (+ the outline)
   convert "$tmp/lines.png" "$tmp/solid.png" -compose lighten -composite "$tmp/ink.png"
   [ -n "$MASK" ] && convert "$tmp/ink.png" "$tmp/outline.png" -compose lighten -composite "$tmp/ink.png"
 
@@ -81,6 +86,15 @@ for f in "${files[@]}"; do
     convert "$tmp/ink.png" "$tmp/flat-edge.png" -compose lighten -composite "$tmp/ink.png"
     convert "$tmp/dots.png" "$tmp/flat.png" -compose lighten -composite "$tmp/dots.png"
   fi
+  # cover: nothing of this rectangle survives, in either mask
+  if [ -n "$COVER" ]; then
+    IFS=, read -r cx cy cw ch <<< "$COVER"
+    W=$(identify -format %w "$tmp/gray.png"); H=$(identify -format %h "$tmp/gray.png")
+    box="rectangle $((W*cx/100)),$((H*cy/100)) $((W*(cx+cw)/100)),$((H*(cy+ch)/100))"
+    for part in ink dots; do convert "$tmp/$part.png" -fill black -draw "$box" "$tmp/$part.png"; done
+  fi
+
+  # white = ink → alpha; color black
   for part in ink dots; do
     convert "$tmp/$part.png" -alpha copy -channel RGB -evaluate set 0 +channel \
       -define webp:lossless=false -quality 80 -define webp:alpha-quality=60 "$tmp/$part.webp"

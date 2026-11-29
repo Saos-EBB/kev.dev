@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { initLookSwitch } from "./look";
 import { mountHero } from "./hero";
+import { mountScenes } from "./scenes";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,5 +18,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   gsap.ticker.lagSmoothing(0);
 }
 
-mountHero(document.getElementById("me")!);
+const page = document.getElementById("me")!;
+mountHero(page);
+mountScenes(page);
 initLookSwitch(document.querySelector(".me-looks"));
