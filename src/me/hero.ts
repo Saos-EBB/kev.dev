@@ -1,7 +1,5 @@
-// Section 1: me, bold. Name and role on one side; on the other a manga panel
-// (my photo through tools/stylize.sh) with the kanji 我 ("I") hovering in
-// front of it as a hologram, pure CSS 3D (hero.css). Scrolling tilts the
-// hologram further and lets the panel fall behind.
+// Section 1: me, bold. Name, role and CV on one side; on the other the kanji
+// 我 ("I") as a big hologram, pure CSS 3D (holo.css). Scrolling turns it away.
 import "./hero.css";
 import gsap from "gsap";
 import { holo } from "./holo";
@@ -20,11 +18,6 @@ export function mountHero(root: HTMLElement) {
         <a class="hero-cv" href="${CV(look)}" target="_blank" rel="noopener">Lebenslauf (PDF)</a>
       </div>
       <div class="hero-art">
-        <div class="hero-panel" role="img" aria-label="Ich, als Manga-Zeichnung">
-          <div class="hero-lines" aria-hidden="true"></div>
-          <div class="hero-tone"></div>
-          <div class="hero-ink"></div>
-        </div>
         ${holo("我")}
       </div>
       <p class="hero-scroll" aria-hidden="true">scroll ↓</p>
@@ -43,6 +36,5 @@ export function mountHero(root: HTMLElement) {
   // leaving the hero: hologram turns away and rises, the panel sinks back
   const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
   tl.to(hero.querySelector(".holo"), { rotateY: 40, rotateX: 18, y: -120, ease: "none" }, 0)
-    .to(hero.querySelector(".hero-panel"), { y: 80, scale: 0.94, ease: "none" }, 0)
     .to(hero.querySelector(".hero-text"), { y: -60, opacity: 0, ease: "none" }, 0);
 }
