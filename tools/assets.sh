@@ -26,7 +26,7 @@ MASK=$(TILE=0.5 mask "$RAW/prep/sohn-wurf.png") CALM=1.2 EDGES=10%+26% tools/sty
 
 # selfie with my son and the dog, drawn by an image model (ChatGPT) from my
 # photo. His face went out as a blank square already (the 息子 seal from
-# src/me/scenes.ts burnt in), so it never reached the service. The model
+# pages/me/scenes.ts burnt in), so it never reached the service. The model
 # painted a fake transparency checkerboard: flood it white from the border,
 # then a grayscale drawing (multiplied on the page) + a wash mask for the figures.
 src="$RAW/ai-selfie-hund.png"

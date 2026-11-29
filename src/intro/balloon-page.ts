@@ -1,5 +1,5 @@
 // /saos#dev#ballon: the balloon loader on its own while it's being worked on.
-// saos.html has none of the site's CSS, so the font and the one token the
+// The saos page (pages/saos/) has none of the site's CSS, so the font and the one token the
 // loader reads come along here. A made-up load drives the pump.
 import { mountBalloonLoader } from "./balloon-loader";
 
