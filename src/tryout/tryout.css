@@ -1,49 +1,83 @@
-@font-face { font-family: "Urban Sign"; src: url("/fonts/urban-sign.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Space Grotesk"; src: url("/fonts/ui/SpaceGrotesk-300-latin.woff2") format("woff2"); font-weight: 300; font-display: swap; }
-
-:root { --bg: #5c0f1f; --ink: #fff; --accent: #89cff0; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); }
-body { font: 300 17px/1.55 "Space Grotesk", system-ui, sans-serif; overflow-x: hidden; }
+/* Poster look: black ground, mint and magenta smoke (smoke.ts), a huge kanji,
+   a red seal, a paper label for the words, print grain over everything. */
+:root {
+  --bg: #0b0b0c; --paper: #ece6d6; --ink: #121212;
+  --mint: #3be8b0; --magenta: #c43bd6; --seal: #e8553f;
+  --jp: "Dela Gothic One", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", monospace;
+}
+html, body { margin: 0; background: var(--bg); color: var(--paper); }
+body { font: 15px/1.5 var(--mono); overflow-x: hidden; }
 
 .tr-stage { position: fixed; inset: 0; z-index: 0; }
-.tr-stage canvas { display: block; width: 100%; height: 100%; }
-/* cozy: a soft lamp in the middle, darker corners, a little grain */
-.tr-stage::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(20, 0, 6, 0.55) 100%);
-}
-.tr-flash {
-  position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
-  background: repeating-linear-gradient(var(--tilt, 8deg), var(--bg) 0 18px, var(--accent) 18px 20px, var(--bg) 20px 46px, var(--ink) 46px 47px);
-  mix-blend-mode: screen;
+.tr-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* print grain: noise, multiplied in */
+.tr-grain {
+  position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: 0.35; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .tr-scroll { position: relative; z-index: 1; pointer-events: none; }
 .tr-cards { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
-.tr-card {
-  position: absolute; max-width: min(420px, calc(100vw - 32px)); padding: 0 16px;
-  opacity: 0; transform: translateY(24px); transition: opacity 0.35s, transform 0.35s;
-}
-.tr-card.on { opacity: 1; transform: none; pointer-events: auto; }
-.tr-card[data-side="l"] { left: 6vw; bottom: 12vh; }
-.tr-card[data-side="r"] { right: 6vw; top: 14vh; text-align: right; }
-.tr-card[data-side="c"] { left: 50%; top: 50%; transform: translate(-50%, -40%); text-align: center; max-width: min(640px, calc(100vw - 32px)); }
-.tr-card[data-side="c"].on { transform: translate(-50%, -50%); }
-.tr-card h2 { font: 400 clamp(38px, 7vw, 84px)/0.95 "Urban Sign", sans-serif; margin: 0 0 12px; letter-spacing: 0.01em; }
-.tr-card h2 em { font-style: normal; color: var(--accent); }
-.tr-card p { margin: 0 0 10px; text-shadow: 0 1px 12px rgba(20, 0, 6, 0.8); }
-.tr-card .tr-kicker { font: 12px/1 ui-monospace, "JetBrains Mono", monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-.tr-card a { color: var(--accent); }
-.tr-card ul { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; }
-.tr-card li { margin: 0 0 8px; }
-.tr-card li b { font-weight: 400; color: var(--accent); }
-.tr-open { color: #ffd34d; font-family: ui-monospace, monospace; font-size: 12px; }
+.tr-card { position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s; }
+.tr-card.on { opacity: 1; }
+.tr-card > * { transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1.2); }
+.tr-card:not(.on) .tr-kanji { transform: translateY(-40px) scale(1.08); }
+.tr-card:not(.on) .tr-label { transform: translateY(40px) rotate(-4deg); }
 
-.tr-progress { position: fixed; left: 16px; right: 16px; bottom: 12px; height: 1px; background: rgba(255, 255, 255, 0.15); z-index: 4; }
-.tr-progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+/* the kanji: huge, vertical, mint, top corner */
+.tr-kanji {
+  position: absolute; top: 3vh; writing-mode: vertical-rl;
+  font: 400 clamp(84px, 15vw, 220px)/0.92 var(--jp); color: var(--mint);
+  letter-spacing: -0.04em; text-shadow: 4px 4px 0 var(--bg);
+}
+.tr-card[data-side="l"] .tr-kanji { right: 4vw; }
+.tr-card[data-side="r"] .tr-kanji { left: 4vw; }
+
+/* red seal with the scene's number */
+.tr-seal {
+  position: absolute; top: 4vh; padding: 10px 8px; background: var(--seal); color: var(--ink);
+  font: 400 30px/1 var(--jp); writing-mode: vertical-rl; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--seal);
+}
+.tr-card[data-side="l"] .tr-seal { left: 4vw; }
+.tr-card[data-side="r"] .tr-seal { right: 4vw; }
+
+/* reading + translation, like the poster's little side print */
+.tr-read {
+  position: absolute; top: calc(4vh + 80px); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--mint); border-top: 1px solid var(--mint); border-bottom: 1px solid var(--mint); padding: 4px 0;
+}
+.tr-card[data-side="l"] .tr-read { left: 4vw; }
+.tr-card[data-side="r"] .tr-read { right: 4vw; }
+
+/* the paper label */
+.tr-label {
+  position: absolute; bottom: 8vh; width: min(440px, calc(100vw - 32px)); box-sizing: border-box;
+  padding: 22px 22px 16px; background: var(--paper); color: var(--ink); pointer-events: auto;
+  outline: 2px solid var(--ink); outline-offset: -8px; rotate: -1.2deg;
+  box-shadow: 8px 8px 0 var(--bg);
+  /* worn edges */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.6' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.tr-card[data-side="l"] .tr-label { left: 4vw; }
+.tr-card[data-side="r"] .tr-label { right: 4vw; rotate: 1.2deg; }
+.tr-label h2 { font: 400 clamp(30px, 4.4vw, 52px)/1 var(--jp); margin: 0 0 12px; letter-spacing: -0.02em; text-transform: uppercase; }
+.tr-label p { margin: 0 0 8px; }
+.tr-label a { color: var(--ink); text-decoration-color: var(--seal); text-decoration-thickness: 2px; }
+.tr-label ul { list-style: none; margin: 8px 0 0; padding: 0; font-size: 12px; }
+.tr-label li { margin: 0 0 6px; }
+.tr-label li b { background: var(--ink); color: var(--mint); padding: 0 4px; font-weight: 400; }
+.tr-open { color: var(--seal); font-size: 11px; }
+
+.tr-progress { position: fixed; left: 16px; right: 16px; bottom: 12px; height: 2px; background: rgba(236, 230, 214, 0.15); z-index: 4; }
+.tr-progress i { display: block; height: 100%; width: 0; background: var(--mint); }
 
 @media (max-width: 700px) {
-  body { font-size: 15px; }
-  .tr-card[data-side="l"], .tr-card[data-side="r"] { left: 0; right: 0; bottom: 6vh; top: auto; text-align: left; margin: 0 auto; }
-  .tr-card ul { font-size: 13px; }
+  body { font-size: 13px; }
+  .tr-kanji { font-size: 72px; top: 2vh; }
+  .tr-label { left: 16px !important; right: 16px !important; width: auto; bottom: 5vh; padding: 16px 16px 12px; }
+  .tr-label ul { font-size: 11px; }
+  .tr-read { top: calc(2vh + 70px); }
+  .tr-seal { top: 2vh; font-size: 24px; }
 }

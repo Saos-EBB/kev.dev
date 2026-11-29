@@ -1,12 +1,12 @@
-// The wireframe look from /adhdActivated (aggressive/wire-kit.ts), fixed to the
-// cherry palette: a fill in the background color hides what's behind, fine
+// The wireframe look from /adhdActivated (aggressive/wire-kit.ts), inked for
+// the poster palette: a black fill hides the smoke behind, fine
 // lines sit on top. Every part remembers where it belongs, so a scene can fly
 // apart and back together (see assemble()).
 import * as THREE from "three";
 
-export const BG = 0x5c0f1f;
-export const INK = 0xffffff;
-export const ACCENT = 0x89cff0;
+export const BG = 0x0b0b0c;
+export const INK = 0xe9e4d6;
+export const ACCENT = 0x3be8b0;
 
 export type Look = { color?: number; opacity?: number; sketch?: boolean };
 
