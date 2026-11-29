@@ -1,0 +1,92 @@
+/* Design tokens of the new personal page (src/me/). Four colorways from the
+   /tryout session; <html data-look="…"> picks one (default sumi). Components
+   only ever use the semantic names below, never a hex value.
+
+   Contrast on --bg (WCAG):
+              text   soft   accent  glow
+     sumi     14.8   7.6    6.2     6.2
+     blut     13.9   7.5    4.7     6.4
+     welle    14.2   8.6    5.0     7.3
+     gift     15.5   7.8    5.4     12.5
+   accent ≥ 4.5 everywhere, so it may carry text too. */
+
+@import "@fontsource/dela-gothic-one/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+
+:root {
+  /* type */
+  --font-display: "Dela Gothic One", "Hiragino Sans", "Yu Gothic", sans-serif; /* headlines + kanji */
+  --font-body: "JetBrains Mono Variable", ui-monospace, monospace;
+  --fs-body: clamp(15px, 0.9rem + 0.2vw, 17px);
+  --fs-small: 12px;
+  --fs-h2: clamp(32px, 5vw, 64px);
+  --fs-h1: clamp(56px, 11vw, 160px);
+  --fs-kanji: clamp(120px, 22vw, 320px);
+
+  /* space */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 16px;
+  --s4: 24px;
+  --s5: 40px;
+  --s6: 64px;
+  --s7: 104px;
+  --gutter: max(16px, 4vw);
+}
+
+/* sumi: ink on paper, one blood red */
+:root,
+[data-look="sumi"] {
+  --bg: #ece6d6;
+  --on-surface: #141414; /* text on --surface */
+  --surface: #f8f4ea; /* labels, cards */
+  --text: #141414;
+  --text-soft: #4a4540;
+  --accent: #a3192b; /* seal, CTA, highlights */
+  --glow: #a3192b; /* kanji hologram */
+  --smoke-a: #161616;
+  --smoke-b: #8c8782;
+  --on-accent: #f8f4ea;
+}
+
+/* blut: crimson monochrome, bone white */
+[data-look="blut"] {
+  --bg: #1c0609;
+  --on-surface: #1c0609; /* text on --surface */
+  --surface: #e8d6cf;
+  --text: #e8d6cf;
+  --text-soft: #b89a93;
+  --accent: #e0405a;
+  --glow: #ff5a72;
+  --smoke-a: #6e1324;
+  --smoke-b: #b8475a;
+  --on-accent: #1c0609;
+}
+
+/* welle: night sea, red sun */
+[data-look="welle"] {
+  --bg: #0d1626;
+  --on-surface: #0d1626; /* text on --surface */
+  --surface: #eae3d2;
+  --text: #eae3d2;
+  --text-soft: #a9b4c2;
+  --accent: #e8553f;
+  --glow: #5aa8ff;
+  --smoke-a: #2f6db5;
+  --smoke-b: #9b2c3f;
+  --on-accent: #0d1626;
+}
+
+/* gift: black, mint, magenta */
+[data-look="gift"] {
+  --bg: #0b0b0c;
+  --on-surface: #121212; /* text on --surface */
+  --surface: #ece6d6;
+  --text: #e9e4d6;
+  --text-soft: #a8a396;
+  --accent: #e8553f;
+  --glow: #3be8b0;
+  --smoke-a: #3be8b0;
+  --smoke-b: #c43bd6;
+  --on-accent: #0b0b0c;
+}
