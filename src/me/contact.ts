@@ -7,11 +7,11 @@ import { holo } from "./holo";
 import commits from "virtual:git-log";
 
 const MAIL = "kevin.schaberl.work@gmail.com";
-const CV = (look: string) => `/cv/lebenslauf-kevin-schaberl-${look === "sumi" ? "light" : "dark"}.pdf`;
+const CV = (look: string) => `/cv/lebenslauf-kevin-schaberl-${look === "paper" ? "light" : "dark"}.pdf`;
 const date = (iso: string) => new Date(iso).toLocaleDateString("de-AT", { day: "2-digit", month: "2-digit", year: "numeric" });
 
 export function mountContact(root: HTMLElement) {
-  const look = document.documentElement.dataset.look ?? "sumi";
+  const look = document.documentElement.dataset.look ?? "gift";
   root.insertAdjacentHTML(
     "beforeend",
     `<section class="sec contact" aria-labelledby="contact-title">
@@ -46,7 +46,7 @@ export function mountContact(root: HTMLElement) {
     </section>`,
   );
   const cv = root.querySelector<HTMLAnchorElement>(".contact-cv")!;
-  new MutationObserver(() => (cv.href = CV(document.documentElement.dataset.look ?? "sumi"))).observe(document.documentElement, {
+  new MutationObserver(() => (cv.href = CV(document.documentElement.dataset.look ?? "gift"))).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-look"],
   });

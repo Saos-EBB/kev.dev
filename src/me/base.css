@@ -25,3 +25,18 @@ img { max-width: 100%; display: block; }
 .me-legacy ul { list-style: none; padding: 0; margin: var(--s5) 0; }
 .me-legacy li { padding: var(--s3) 0; border-bottom: 1px solid var(--text-soft); color: var(--text-soft); }
 .me-legacy li a { font-family: var(--font-display); color: var(--text); font-size: 20px; }
+
+/* content on top of a busy background: every block sits on a plate */
+.plates .hero-text, .plates .sec-head > div:not(.holo), .plates .journey-line, .plates .proj-text, .plates .why-lines,
+.plates .contact-actions {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border: 3px solid var(--text); box-shadow: 8px 8px 0 var(--accent); padding: var(--s4);
+}
+.plates .journey-line { padding-left: calc(var(--s5) + var(--s4)); }
+.plates .journey-line::before, .plates .journey-line::after { left: calc(var(--s4) + 8px); }
+.plates .journey-step::before { left: calc(-1 * var(--s5) + 2px); }
+.plates .me-footer { background: var(--bg); }
+
+/* the smoke canvas (smoke.ts) */
+.smoke-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.smoke-bg canvas { width: 100%; height: 100%; display: block; }

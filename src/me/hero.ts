@@ -4,10 +4,10 @@ import "./hero.css";
 import gsap from "gsap";
 import { holo } from "./holo";
 
-const CV = (look: string) => `/cv/lebenslauf-kevin-schaberl-${look === "sumi" ? "light" : "dark"}.pdf`;
+const CV = (look: string) => `/cv/lebenslauf-kevin-schaberl-${look === "paper" ? "light" : "dark"}.pdf`;
 
 export function mountHero(root: HTMLElement) {
-  const look = document.documentElement.dataset.look ?? "sumi";
+  const look = document.documentElement.dataset.look ?? "gift";
   root.insertAdjacentHTML(
     "beforeend",
     `<section class="hero" aria-label="Kevin Schaberl">
@@ -27,7 +27,7 @@ export function mountHero(root: HTMLElement) {
 
   // the CV matches the colorway (light PDF on paper, dark PDF on the dark looks)
   const cv = hero.querySelector<HTMLAnchorElement>(".hero-cv")!;
-  new MutationObserver(() => (cv.href = CV(document.documentElement.dataset.look ?? "sumi"))).observe(document.documentElement, {
+  new MutationObserver(() => (cv.href = CV(document.documentElement.dataset.look ?? "gift"))).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-look"],
   });
