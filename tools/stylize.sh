@@ -7,15 +7,21 @@
 # The palette is not baked in: one asset works for all four looks.
 #
 # usage: tools/stylize.sh [file …]   (no args: everything in assets/raw/)
-# needs: ImageMagick 6 (convert)
+#   settings as env vars, e.g. CALM=2.5 EDGES=15%+35% tools/stylize.sh assets/raw/x.jpg
+# needs: ImageMagick 6 (convert); for MASK: node tools/cutout.mjs <photo> <mask.png>
 set -euo pipefail
 
 RAW=assets/raw
 OUT=assets/styled
-MAX=1600        # longest side in px
-LINE=1.6        # line weight: dilation radius of the edges
-DOT=h6x6a       # halftone pattern (ImageMagick ordered-dither map)
-SHADOW=16%      # darker than this becomes solid ink
+MAX=${MAX:-1600}        # longest side in px
+LINE=${LINE:-1.6}       # line weight: dilation radius of the edges
+DOT=${DOT:-h6x6a}       # halftone pattern (ImageMagick ordered-dither map)
+SHADOW=${SHADOW:-16%}   # darker than this becomes solid ink
+CALM=${CALM:-0.8}       # blur before the edges: higher = fewer lines in busy backgrounds (leaves, grass)
+EDGES=${EDGES:-8%+22%}  # canny thresholds: higher = only strong edges
+KEY=${KEY:-}            # "green": leaves and grass turn into plain paper (outdoor shots)
+MASK=${MASK:-}          # person mask from tools/cutout.mjs: background becomes paper, people get a bold outline
+OUTLINE=${OUTLINE:-3}   # outline width around the mask
 
 mkdir -p "$OUT"
 files=("$@")
@@ -28,10 +34,26 @@ for f in "${files[@]}"; do
 
   # gray, contrast stretched, transparency counts as white paper, light blur against sensor noise
   convert "$f" -auto-orient -resize "${MAX}x${MAX}>" -background white -alpha remove \
-    -colorspace Gray -auto-level -blur 0x0.8 "$tmp/gray.png"
+    -colorspace Gray -auto-level "$tmp/gray.png"
+
+  # green key: saturated green areas become white paper before anything is drawn
+  if [ "$KEY" = green ]; then
+    convert "$f" -auto-orient -resize "${MAX}x${MAX}>" -fx "(hue>0.1 && hue<0.55 && saturation>0.07) ? 1 : 0" \
+      -colorspace Gray -morphology Open Disk:2 -morphology Close Disk:6 -blur 0x2 -threshold 50% "$tmp/key.png"
+    convert "$tmp/gray.png" "$tmp/key.png" -compose lighten -composite "$tmp/gray.png"
+  fi
+
+  # person mask: everything else becomes paper, the people get a contour
+  if [ -n "$MASK" ]; then
+    size=$(identify -format %wx%h "$tmp/gray.png")
+    # small islands (false hits) out, edges smoothed
+    convert "$MASK" -colorspace Gray -resize "$size!" -threshold 50% -morphology Open Disk:8 -blur 0x1.5 -threshold 50% "$tmp/mask.png"
+    convert "$tmp/gray.png" \( "$tmp/mask.png" -negate \) -compose lighten -composite "$tmp/gray.png"
+    convert "$tmp/mask.png" -morphology EdgeOut "Disk:$OUTLINE" "$tmp/outline.png"
+  fi
 
   # lines: canny edges, thickened so they read inked, not traced
-  convert "$tmp/gray.png" -canny 0x1.2+8%+22% -morphology Dilate "Disk:$LINE" "$tmp/lines.png"
+  convert "$tmp/gray.png" -blur "0x$CALM" -canny "0x1.2+$EDGES" -morphology Dilate "Disk:$LINE" "$tmp/lines.png"
 
   # solid blacks
   convert "$tmp/gray.png" -threshold "$SHADOW" -negate "$tmp/solid.png"
@@ -41,6 +63,7 @@ for f in "${files[@]}"; do
 
   # white = ink → alpha; color black
   convert "$tmp/lines.png" "$tmp/solid.png" -compose lighten -composite "$tmp/ink.png"
+  [ -n "$MASK" ] && convert "$tmp/ink.png" "$tmp/outline.png" -compose lighten -composite "$tmp/ink.png"
   for part in ink dots; do
     convert "$tmp/$part.png" -alpha copy -channel RGB -evaluate set 0 +channel \
       -define webp:lossless=false -quality 80 -define webp:alpha-quality=60 "$tmp/$part.webp"
