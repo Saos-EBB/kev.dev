@@ -3,6 +3,7 @@
 // look); missing material shows as a [KEVIN: …] placeholder. My son is never
 // recognizable: seen from the side, or his face erased in the files and the
 // 息子 seal on top (tools/assets.sh).
+import "./sections.css";
 import "./scenes.css";
 import gsap from "gsap";
 import { holo } from "./holo";
@@ -61,11 +62,11 @@ const artHtml = (a: Art) => `
 export function mountScenes(root: HTMLElement) {
   root.insertAdjacentHTML(
     "beforeend",
-    `<section class="scenes" aria-labelledby="scenes-title">
-      <header class="scenes-head">
+    `<section class="sec scenes" aria-labelledby="scenes-title">
+      <header class="sec-head">
         ${holo("遊")}
         <div>
-          <p class="scenes-kicker">遊 · asobi · spielen</p>
+          <p class="sec-kicker">遊 · asobi · spielen</p>
           <h2 id="scenes-title">Das bin ich</h2>
         </div>
       </header>

@@ -1,8 +1,3 @@
-.scenes { padding: var(--s7) var(--gutter); }
-.scenes-head { display: flex; align-items: center; gap: var(--s4); margin-bottom: var(--s6); }
-.scenes-head .holo { width: clamp(110px, 16vw, 200px); --holo-size: clamp(80px, 11vw, 150px); transform: rotateY(18deg) rotateX(8deg); flex: none; }
-.scenes-kicker { font-size: var(--fs-small); letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin: 0 0 var(--s2); }
-.scenes h2 { font: 400 var(--fs-h2)/0.95 var(--font-display); text-transform: uppercase; margin: 0; }
 
 /* the manga page: six columns, panels span some of them */
 .scenes-page { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s4); align-items: stretch; }

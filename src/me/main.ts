@@ -1,5 +1,6 @@
 // The new kev.dev: a one-page scroll about me. Sections arrive step by step
-// (see the handoff): hero so far, plus tokens, smooth scroll and the footer.
+// (see the handoff): hero, scenes, journey, projects, why, contact; plus
+// tokens, smooth scroll and the footer.
 import "./base.css";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -7,6 +8,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { initLookSwitch } from "./look";
 import { mountHero } from "./hero";
 import { mountScenes } from "./scenes";
+import { mountJourney } from "./journey";
+import { mountProjects } from "./projects";
+import { mountWhy } from "./why";
+import { mountContact } from "./contact";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,4 +26,8 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 const page = document.getElementById("me")!;
 mountHero(page);
 mountScenes(page);
+mountJourney(page);
+mountProjects(page);
+mountWhy(page);
+mountContact(page);
 initLookSwitch(document.querySelector(".me-looks"));
