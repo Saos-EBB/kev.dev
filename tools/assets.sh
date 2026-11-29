@@ -24,13 +24,20 @@ tools/stylize.sh "$RAW/me-front.webp"
 convert "$RAW/wurf.jpg" -crop 320x840+165+150 +repage -resize 250% "$RAW/prep/sohn-wurf.png"
 MASK=$(TILE=0.5 mask "$RAW/prep/sohn-wurf.png") CALM=1.2 EDGES=10%+26% tools/stylize.sh "$RAW/prep/sohn-wurf.png"
 
-# selfie, tongues out: his face is erased from both masks (COVER), the page
-# puts the 息子 seal over the hole (see SEALS in src/me/scenes.ts)
-cp "$RAW/selfie-sohn.jpg" "$RAW/prep/sohn-selfie.jpg"
-MASK=$(TILE=0.5 mask "$RAW/prep/sohn-selfie.jpg") OUTLINE=4 COVER=46,23,40,31 tools/stylize.sh "$RAW/prep/sohn-selfie.jpg"
-
-# the dog, cut out of the patterned bedding (DeepLab class 12), tones spread
-# so the dark brindle fur shows; more detail than the people (finer edges)
-convert "$RAW/hund.jpg" -resize 1400x "$RAW/prep/hund.png"
-MASK=$(CLASS=12 TILE=0.6 mask "$RAW/prep/hund.png") GROW=4 LEVEL=0%,65% OUTLINE=4 CALM=0.6 EDGES=6%+18% LINE=1.2 SHADOW=10% \
-  tools/stylize.sh "$RAW/prep/hund.png"
+# selfie with my son and the dog, drawn by an image model (ChatGPT) from my
+# photo. His face went out as a blank square already (the 息子 seal from
+# src/me/scenes.ts burnt in), so it never reached the service. The model
+# painted a fake transparency checkerboard: flood it white from the border,
+# then a grayscale drawing (multiplied on the page) + a wash mask for the figures.
+src="$RAW/ai-selfie-hund.png"
+seeds=(5,5 1080,5 700,40 540,150 1000,150 1060,700 900,30 5,150 5,300 5,450 30,30 60,10 15,100)
+fill=(); for p in "${seeds[@]}"; do fill+=(-draw "color $p floodfill"); done
+convert "$src" -colorspace Gray -fuzz 18% -fill white "${fill[@]}" -level 15%,92% "$RAW/prep/drawn.png"
+for w in 600 1086; do
+  ffmpeg -v error -y -i "$RAW/prep/drawn.png" -vf "scale=$w:-2:flags=lanczos" -c:v libaom-av1 -crf 32 -still-picture 1 -pix_fmt yuv420p "assets/styled/selfie-hund-$w.avif"
+  ffmpeg -v error -y -i "$RAW/prep/drawn.png" -vf "scale=$w:-2:flags=lanczos" -c:v libwebp -quality 60 "assets/styled/selfie-hund-$w.webp"
+done
+convert "$src" -colorspace Gray -fuzz 18% -fill "#ff0000" "${fill[@]}" -fill black +opaque "#ff0000" -fill white -opaque "#ff0000" \
+  -negate -morphology Open Disk:3 -blur 0x2 -evaluate multiply 0.35 \
+  -alpha copy -channel RGB -evaluate set 0 +channel -quality 82 assets/styled/selfie-hund-tone.webp
+echo "ai-selfie-hund → assets/styled/selfie-hund-{600,1086}.{avif,webp}, selfie-hund-tone.webp"

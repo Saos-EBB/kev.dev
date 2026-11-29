@@ -8,33 +8,54 @@ import gsap from "gsap";
 import { holo } from "./holo";
 import wurfInk from "../../assets/styled/sohn-wurf-ink.webp";
 import wurfTone from "../../assets/styled/sohn-wurf-tone.webp";
-import selfieInk from "../../assets/styled/sohn-selfie-ink.webp";
-import selfieTone from "../../assets/styled/sohn-selfie-tone.webp";
-import hundInk from "../../assets/styled/hund-ink.webp";
-import hundTone from "../../assets/styled/hund-tone.webp";
+// drawn by an image model from my photo (his face sent as a blank square, tools/assets.sh)
+import drawnTone from "../../assets/styled/selfie-hund-tone.webp";
+import drawnAvifS from "../../assets/styled/selfie-hund-600.avif";
+import drawnAvifL from "../../assets/styled/selfie-hund-1086.avif";
+import drawnWebpS from "../../assets/styled/selfie-hund-600.webp";
+import drawnWebpL from "../../assets/styled/selfie-hund-1086.webp";
 
-type Art = { ink: string; tone: string; w: number; h: number; label: string; seal?: { x: number; y: number; size: number } };
-type Panel = { caption: string; span: number; art?: Art; todo?: string };
+type Seal = { x: number; y: number; size: number };
+// filter output: two masks colored by the look
+type Art = { ink: string; tone: string; w: number; h: number; label: string; seal?: Seal };
+// a finished drawing: grayscale, multiplied onto paper + an accent wash
+type Drawn = { avif: [string, string]; webp: [string, string]; tone: string; w: number; h: number; label: string; seal?: Seal };
+type Panel = { caption: string; span: number; art?: Art; drawn?: Drawn; todo?: string };
 
 const PANELS: Panel[] = [
   { caption: "Skate-Trick", span: 4, todo: "Skate-Video (wird zur Bildsequenz beim Scrollen)" },
   { caption: "beim Zocken", span: 2, todo: "Foto beim Zocken" },
-  { caption: "mein Hund", span: 3, art: { ink: hundInk, tone: hundTone, w: 1400, h: 1050, label: "Mein Hund, eingekuschelt" } },
   {
-    caption: "mit meinem Sohn",
-    span: 3,
-    // seal in % of the picture: centered on the erased rectangle (COVER in tools/assets.sh), a bit bigger
-    art: { ink: selfieInk, tone: selfieTone, w: 1200, h: 1600, label: "Ich und mein Sohn, Zunge raus", seal: { x: 66, y: 38.5, size: 48 } },
+    caption: "mit meinem Sohn und dem Hund",
+    span: 4,
+    drawn: {
+      avif: [drawnAvifS, drawnAvifL], webp: [drawnWebpS, drawnWebpL], tone: drawnTone, w: 1086, h: 1448,
+      label: "Ich mit rausgestreckter Zunge, mein Hund und mein Sohn, gezeichnet",
+      seal: { x: 71, y: 36, size: 47 }, // over the blank square where his face was
+    },
   },
   { caption: "Spielen", span: 2, art: { ink: wurfInk, tone: wurfTone, w: 800, h: 2100, label: "Ich werfe meinen Sohn in die Luft" } },
-  { caption: "Kochen: Fleisch im Teig (Lasagne, Dim Sum, Gyoza, Schnitzel)", span: 4, todo: "Foto beim Kochen" },
+  { caption: "Kochen: Fleisch im Teig (Lasagne, Dim Sum, Gyoza, Schnitzel)", span: 6, todo: "Foto beim Kochen" },
 ];
+
+const sealHtml = (s?: Seal) =>
+  s ? `<div class="art-seal" style="left:${s.x}%;top:${s.y}%;width:${s.size}%" aria-hidden="true"><span lang="ja">息子</span></div>` : "";
+
+const drawnHtml = (d: Drawn) => `
+  <div class="art art-drawn" style="aspect-ratio:${d.w}/${d.h};--m:url(${d.tone})">
+    <picture>
+      <source type="image/avif" srcset="${d.avif[0]} 600w, ${d.avif[1]} ${d.w}w" sizes="(max-width: 760px) 92vw, 60vw">
+      <img src="${d.webp[1]}" srcset="${d.webp[0]} 600w, ${d.webp[1]} ${d.w}w" sizes="(max-width: 760px) 92vw, 60vw"
+        width="${d.w}" height="${d.h}" loading="lazy" decoding="async" alt="${d.label}">
+    </picture>
+    ${sealHtml(d.seal)}
+  </div>`;
 
 const artHtml = (a: Art) => `
   <div class="art" role="img" aria-label="${a.label}" style="aspect-ratio:${a.w}/${a.h}">
     <div class="art-tone" style="--m:url(${a.tone})"></div>
     <div class="art-ink" style="--m:url(${a.ink})"></div>
-    ${a.seal ? `<div class="art-seal" style="left:${a.seal.x}%;top:${a.seal.y}%;width:${a.seal.size}%" aria-hidden="true"><span lang="ja">息子</span></div>` : ""}
+    ${sealHtml(a.seal)}
   </div>`;
 
 export function mountScenes(root: HTMLElement) {
@@ -50,8 +71,8 @@ export function mountScenes(root: HTMLElement) {
       </header>
       <div class="scenes-page">
         ${PANELS.map(
-          (p) => `<figure class="panel${p.art ? "" : " panel-todo"}" style="--span:${p.span}">
-            ${p.art ? artHtml(p.art) : `<div class="panel-placeholder">[KEVIN: ${p.todo}]</div>`}
+          (p) => `<figure class="panel${p.art || p.drawn ? "" : " panel-todo"}" style="--span:${p.span}">
+            ${p.drawn ? drawnHtml(p.drawn) : p.art ? artHtml(p.art) : `<div class="panel-placeholder">[KEVIN: ${p.todo}]</div>`}
             <figcaption>${p.caption}</figcaption>
           </figure>`,
         ).join("")}
