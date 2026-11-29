@@ -10,6 +10,8 @@ import wurfInk from "../../assets/styled/sohn-wurf-ink.webp";
 import wurfTone from "../../assets/styled/sohn-wurf-tone.webp";
 import selfieInk from "../../assets/styled/sohn-selfie-ink.webp";
 import selfieTone from "../../assets/styled/sohn-selfie-tone.webp";
+import hundInk from "../../assets/styled/hund-ink.webp";
+import hundTone from "../../assets/styled/hund-tone.webp";
 
 type Art = { ink: string; tone: string; w: number; h: number; label: string; seal?: { x: number; y: number; size: number } };
 type Panel = { caption: string; span: number; art?: Art; todo?: string };
@@ -17,7 +19,7 @@ type Panel = { caption: string; span: number; art?: Art; todo?: string };
 const PANELS: Panel[] = [
   { caption: "Skate-Trick", span: 4, todo: "Skate-Video (wird zur Bildsequenz beim Scrollen)" },
   { caption: "beim Zocken", span: 2, todo: "Foto beim Zocken" },
-  { caption: "Couch, Laptop, Hund daneben", span: 3, todo: "Foto Couch mit Hund" },
+  { caption: "mein Hund", span: 3, art: { ink: hundInk, tone: hundTone, w: 1400, h: 1050, label: "Mein Hund, eingekuschelt" } },
   {
     caption: "mit meinem Sohn",
     span: 3,

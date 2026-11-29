@@ -20,8 +20,12 @@ SHADOW=${SHADOW:-16%}   # darker than this becomes solid ink
 CALM=${CALM:-0.8}       # blur before the edges: higher = fewer lines in busy backgrounds (leaves, grass)
 EDGES=${EDGES:-8%+22%}  # canny thresholds: higher = only strong edges
 KEY=${KEY:-}            # "green": leaves and grass turn into plain paper (outdoor shots)
+KEYCLOSE=${KEYCLOSE:-6} # how much the green key swallows: lower keeps thin things (a skateboard)
+PROTECT=${PROTECT:-}    # person mask the green key must not touch
 MASK=${MASK:-}          # person mask from tools/cutout.mjs: background becomes paper, people get a bold outline
 OUTLINE=${OUTLINE:-3}   # outline width around the mask
+GROW=${GROW:-0}         # grow the mask by this many px (the model cuts ears and fingers short)
+LEVEL=${LEVEL:-}        # e.g. "0%,70%": re-spread the tones inside the mask (dark fur, backlight)
 COVER=${COVER:-}        # "x,y,w,h" in whole % of the image: erased from both masks, so a face there is in
                         # no file at all; the page puts a seal over the hole (my son's face)
 FLAT=${FLAT:-}          # polygon "x,y x,y …" in % of the image (needs MASK): people inside become a
@@ -43,7 +47,12 @@ for f in "${files[@]}"; do
   # green key: saturated green areas become white paper before anything is drawn
   if [ "$KEY" = green ]; then
     convert "$f" -auto-orient -resize "${MAX}x${MAX}>" -fx "(hue>0.1 && hue<0.55 && saturation>0.07) ? 1 : 0" \
-      -colorspace Gray -morphology Open Disk:2 -morphology Close Disk:6 -blur 0x2 -threshold 50% "$tmp/key.png"
+      -colorspace Gray -morphology Open Disk:2 -morphology Close "Disk:$KEYCLOSE" -blur 0x2 -threshold 50% "$tmp/key.png"
+    if [ -n "$PROTECT" ]; then
+      convert "$PROTECT" -colorspace Gray -resize "$(identify -format %wx%h "$tmp/key.png")!" -threshold 50% \
+        -morphology Dilate Disk:4 -negate "$tmp/protect.png"
+      convert "$tmp/key.png" "$tmp/protect.png" -compose darken -composite "$tmp/key.png"
+    fi
     convert "$tmp/gray.png" "$tmp/key.png" -compose lighten -composite "$tmp/gray.png"
   fi
 
@@ -58,6 +67,8 @@ for f in "${files[@]}"; do
     # fill enclosed holes: whatever background the image border can't reach becomes person
     convert "$tmp/mask.png" -bordercolor black -border 1 -fill white -draw "color 0,0 floodfill" -shave 1x1 -negate "$tmp/holes.png"
     convert "$tmp/mask.png" "$tmp/holes.png" -compose lighten -composite "$tmp/mask.png"
+    [ "$GROW" != 0 ] && convert "$tmp/mask.png" -morphology Dilate "Disk:$GROW" "$tmp/mask.png"
+    [ -n "$LEVEL" ] && convert "$tmp/gray.png" -level "$LEVEL" "$tmp/gray.png"
     convert "$tmp/gray.png" \( "$tmp/mask.png" -negate \) -compose lighten -composite "$tmp/gray.png"
     convert "$tmp/mask.png" -morphology EdgeOut "Disk:$OUTLINE" "$tmp/outline.png"
   fi

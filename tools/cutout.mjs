@@ -20,7 +20,8 @@ if (!photo || !out) throw new Error("usage: node tools/cutout.mjs <photo> <out.p
 
 const MODEL_URL = "https://storage.googleapis.com/mediapipe-models/image_segmenter/deeplab_v3/float32/1/deeplab_v3.tflite";
 const MODEL = resolve("tools/.cache/deeplab_v3.tflite");
-const PERSON = 15; // DeepLab (Pascal VOC) class index
+// DeepLab (Pascal VOC) class: 15 person (default), 12 dog
+const PERSON = Number(process.env.CLASS ?? 15);
 const TILE = Number(process.env.TILE ?? 0.5); // square size as a share of the short side
 await access(MODEL).catch(async () => {
   await mkdir(resolve("tools/.cache"), { recursive: true });

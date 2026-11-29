@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 RAW=assets/raw
 mkdir -p "$RAW/masks" "$RAW/prep"
 
-mask() { # mask <image> → assets/raw/masks/<name>.png
+mask() { # mask <image> → assets/raw/masks/<name>.png  (CLASS=12 for a dog)
   local out="$RAW/masks/$(basename "${1%.*}").png"
   [ -f "$out" ] || node tools/cutout.mjs "$1" "$out" >/dev/null
   echo "$out"
@@ -28,3 +28,9 @@ MASK=$(TILE=0.5 mask "$RAW/prep/sohn-wurf.png") CALM=1.2 EDGES=10%+26% tools/sty
 # puts the 息子 seal over the hole (see SEALS in src/me/scenes.ts)
 cp "$RAW/selfie-sohn.jpg" "$RAW/prep/sohn-selfie.jpg"
 MASK=$(TILE=0.5 mask "$RAW/prep/sohn-selfie.jpg") OUTLINE=4 COVER=46,23,40,31 tools/stylize.sh "$RAW/prep/sohn-selfie.jpg"
+
+# the dog, cut out of the patterned bedding (DeepLab class 12), tones spread
+# so the dark brindle fur shows; more detail than the people (finer edges)
+convert "$RAW/hund.jpg" -resize 1400x "$RAW/prep/hund.png"
+MASK=$(CLASS=12 TILE=0.6 mask "$RAW/prep/hund.png") GROW=4 LEVEL=0%,65% OUTLINE=4 CALM=0.6 EDGES=6%+18% LINE=1.2 SHADOW=10% \
+  tools/stylize.sh "$RAW/prep/hund.png"
