@@ -3,10 +3,11 @@
 // lines sit on top. Every part remembers where it belongs, so a scene can fly
 // apart and back together (see assemble()).
 import * as THREE from "three";
+import { LOOK } from "./looks";
 
-export const BG = 0x0b0b0c;
-export const INK = 0xe9e4d6;
-export const ACCENT = 0x3be8b0;
+export const BG = LOOK.bg;
+export const INK = LOOK.line;
+export const ACCENT = LOOK.accent;
 
 export type Look = { color?: number; opacity?: number; sketch?: boolean };
 

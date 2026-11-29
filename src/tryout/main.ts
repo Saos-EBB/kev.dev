@@ -9,6 +9,10 @@ import * as THREE from "three";
 import { BG, clamp, ease, prepare } from "./kit";
 import { buildScenes, type Hours } from "./scenes";
 import { createSmoke } from "./smoke";
+import { LOOK, LOOK_NAME, LOOK_NAMES } from "./looks";
+
+document.documentElement.dataset.look = LOOK_NAME;
+for (const [k, val] of Object.entries(LOOK.css)) document.documentElement.style.setProperty(k, val);
 
 const PLAYLIST = "https://www.youtube.com/playlist?list=PLZO2GLmkfiMg";
 
@@ -55,7 +59,11 @@ progress.innerHTML = "<i></i>";
 const spacer = document.createElement("div");
 spacer.className = "tr-scroll";
 spacer.style.height = `${CARDS.length * 160}vh`;
-document.body.append(stage, grain, cardsEl, progress, spacer);
+// look switcher, only while we're choosing
+const switcher = document.createElement("nav");
+switcher.className = "tr-looks";
+switcher.innerHTML = LOOK_NAMES.map((n) => `<a href="?look=${n}"${n === LOOK_NAME ? ' aria-current="true"' : ""}>${n}</a>`).join("");
+document.body.append(stage, grain, cardsEl, progress, spacer, switcher);
 const smoke = createSmoke(stage);
 const cards = CARDS.map((c) => {
   const el = document.createElement("section");
