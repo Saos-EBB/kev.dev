@@ -2,7 +2,7 @@
 // section (markup from main.ts, behaviour from src/contact/contact.ts, styles
 // from style.css — copied into contact-less.css, scoped to .ai-page--contact).
 //
-// Same parts, same timings (TIMINGS.contact): the grid dissolves, a short
+// Same parts, same timings (TIMINGS.contact), minus less's grid of lines: a short
 // hold, headline and mail tumble in letter by letter in random order, the
 // icons fan out, the GitHub graph fades in last, then every letter floats.
 // A click on the headline (or empty space) shakes and shatters everything
@@ -34,7 +34,6 @@ const MAIL = "kevin.schaberl.work@gmail.com";
 export function contactHtml(): string {
   return `
   <section class="contact contact--pending" id="contact">
-    <div class="contact-bg-grid" aria-hidden="true"></div>
     <div class="contact-inner">
       <h2 class="contact-headline">${UI.contactHeadline}</h2>
       <div class="contact-raygun" hidden></div>
@@ -206,7 +205,9 @@ export function mountContact(page: HTMLElement): { stop(): void } {
       .to(hLines, { scaleX: 0, duration: TIMING.grid.duration, stagger: { each: TIMING.grid.staggerEach, from: "random" } }, "<")
       .to(vLines, { scaleY: 0, duration: TIMING.grid.duration, stagger: { each: TIMING.grid.staggerEach, from: "random" } }, "<");
   }
-  tl.to({}, { duration: Math.max(0, TIMING.hold - (bgGrid ? TIMING.grid.duration : 0)) })
+  // LAB: no grid here (Kevin: the lines are too much as an intro), so no
+  // hold for it either: the letters start right away.
+  tl.to({}, { duration: bgGrid ? Math.max(0, TIMING.hold - TIMING.grid.duration) : 0.15 })
     .to(headlineLetters.outer, {
       y: 0,
       x: 0,

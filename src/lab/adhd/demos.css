@@ -137,6 +137,16 @@
   overscroll-behavior: contain;
   padding-right: 0.4rem;
 }
+/* the inner scrollers: thin and in the accent, not the OS's grey bar */
+.dx-panel > .dx-text,
+.dxj-out {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--c) 70%, transparent) transparent;
+}
+/* more below (demos.ts sets it): fade the bottom edge so it reads as "scroll" */
+.dx-panel > .dx-text.has-more {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+}
 .ai-page .lab-dx .dx-panel h3 {
   font-size: clamp(2rem, 3.2vw, 3.2rem);
 }

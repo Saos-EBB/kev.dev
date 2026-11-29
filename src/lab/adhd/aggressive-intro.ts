@@ -19,7 +19,7 @@
 // The skull, blade and flying blood are the contact section's scene; only the
 // paint on the walls is new.
 import gsap from "gsap";
-import { createSkullScene } from "../../contact/skull/skull-scene";
+import { createSkullScene, type SkullScene } from "../../contact/skull/skull-scene";
 import { ABOUT } from "../../about/about-content";
 import { initEngineering } from "../../engineering";
 import { projectCards, relocalizeCards } from "../../projects/projects-data";
@@ -82,7 +82,7 @@ document.body.innerHTML = `
     <div class="ai-glow" aria-hidden="true"></div>
     <canvas class="ai-glass" aria-hidden="true" hidden></canvas>
     <canvas class="ai-freeze" aria-hidden="true" hidden></canvas>
-    <article class="ai-page" hidden></article>
+    <article class="ai-page" tabindex="-1" hidden></article>
     <article class="ai-more" hidden></article>
     <div class="ai-tour" hidden>
       <button class="ai-button ai-tour-start" type="button"></button>
@@ -617,8 +617,10 @@ const moreScroll = smooth(more, more);
 let barsY = 0;
 function barsFollow(el: HTMLElement) {
   const y = el.scrollTop, dy = y - barsY;
-  if (Math.abs(dy) < 6 && y > 40) return;
-  stage.classList.toggle("ai-bars-away", dy > 0 && y > 40);
+  // LAB: at the end everything comes back, "next" is what's wanted there
+  const atEnd = y + el.clientHeight >= el.scrollHeight - 8;
+  if (Math.abs(dy) < 6 && y > 40 && !atEnd) return;
+  stage.classList.toggle("ai-bars-away", dy > 0 && y > 40 && !atEnd);
   barsY = y;
 }
 const barsBack = () => {
@@ -636,7 +638,8 @@ const scrollPageTo = (y: number) => {
 
 function mountScene(name: string) {
   if (name === "about") {
-    pageScene = createToolScene(page.querySelector<HTMLCanvasElement>(".ai-page-tool")!);
+    // LAB: without WebGL the hammer is left out, the page itself still opens.
+    try { pageScene = createToolScene(page.querySelector<HTMLCanvasElement>(".ai-page-tool")!); } catch { pageScene = null; }
   } else if (name === "projects") {
     const mounted = mountShow(page, scrollPageTo);
     const demos = mountDemos(page, scrollPageTo);
@@ -705,6 +708,12 @@ async function openPage(name: string, saw = false) {
     }
     stopGlass = runDrops(ctx, glassDrops(...woundAt), () => {
       page.classList.add("is-open"); // the same picture, now real text and links
+      // LAB: the page is opaque, so the room's canvases behind it are only cost
+      // (contact's floating letters made the browser composite them every frame).
+      document.body.classList.add("ai-covered");
+      // LAB: the page scrolls, not the document: without focus in it PageDown,
+      // Space and the arrows went nowhere.
+      if (!page.contains(document.activeElement)) page.focus({ preventScroll: true });
       pageScroll.resize();
       if (more.hidden) pageScroll.start();
       freeze.hidden = true;
@@ -723,6 +732,7 @@ async function openPage(name: string, saw = false) {
 function closePage(then?: () => void) {
   if (throwing || !currentPage) return;
   throwing = true;
+  document.body.classList.remove("ai-covered"); // the room shows through the holes again
   stopGlass();
   const image = pageImage(page);
   glass.hidden = false;
@@ -759,7 +769,9 @@ page.addEventListener("click", (e) => {
 const openProject = (id: string) => openMore(() => { more.innerHTML = storyHtml(id); }, `${BASE}/projects/${id}`);
 // `fill` writes the overlay; kept, so a language switch can write it again.
 let fillMore = () => {};
+let moreOpener: HTMLElement | null = null; // LAB: focus goes back there on close
 function openMore(fill: () => void, path: string) {
+  if (more.hidden) moreOpener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   moreOpenAt = path;
   setUrl(path);
   fillMore = fill;
@@ -833,6 +845,11 @@ const closeMore = (url = true) => {
   moreScroll.stop();
   if (currentPage) pageScroll.start();
   scrollbar.render();
+  // LAB: back to where the story was opened from (or the page, so the keys
+  // still scroll it), not to the hidden close button.
+  const back = moreOpener?.isConnected && page.contains(moreOpener) ? moreOpener : currentPage ? page : null;
+  back?.focus({ preventScroll: true });
+  moreOpener = null;
 };
 const scrollbar = createPageScrollbar(q<HTMLElement>(".ai-scrollbar"), () =>
   !more.hidden ? more : page.classList.contains("is-open") ? page : null);
@@ -1132,6 +1149,12 @@ async function run() {
     scene.setRise(0.99); // in place, but the blade only starts at 1
     loaded = true;
     return scene;
+  }).catch((): SkullScene => {
+    // LAB: no WebGL (switched off, old or blocked GPU): without this the page
+    // hung on the grid forever. A stand-in skull that does nothing keeps the
+    // button, the room menu and every page working.
+    loaded = true;
+    return { setRise() {}, hitsLeft: () => 0, moreHit: async () => {}, clean() {}, wound: () => [0, 0.3] as const, spin() {}, swing: () => 0 };
   });
 
   // The grid is the progress bar: creeps towards 90 % until the scene is there.

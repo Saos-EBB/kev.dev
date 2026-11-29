@@ -315,6 +315,12 @@ export function mountDemos(page: HTMLElement, scrollTo: (y: number) => void): { 
   let current: Tab = "renderer";
   const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-tab]")];
   const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")];
+  // A text column that doesn't fit fades out at the bottom until scrolled to its end.
+  const texts = [...root.querySelectorAll<HTMLElement>(".dx-panel > .dx-text")];
+  const markMore = () => texts.forEach((t) => t.classList.toggle("has-more", t.scrollHeight - t.scrollTop - t.clientHeight > 4));
+  texts.forEach((t) => t.addEventListener("scroll", markMore, { passive: true }));
+  const fit = new ResizeObserver(markMore);
+  texts.forEach((t) => fit.observe(t));
   const open = (id: Tab, focus = false) => {
     current = id;
     tabs.forEach((t) => {
@@ -325,6 +331,7 @@ export function mountDemos(page: HTMLElement, scrollTo: (y: number) => void): { 
       if (on && phone) t.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
     panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+    markMore();
     renderer?.visible(rSeen && id === "renderer");
     // Desktop: FaceDots mounts the first time its tab is opened.
     if (id === "dots" && !phone) startDots();
@@ -443,6 +450,7 @@ export function mountDemos(page: HTMLElement, scrollTo: (y: number) => void): { 
     stop() {
       stopped = true;
       page.removeEventListener("click", onTry);
+      fit.disconnect();
       observers.forEach((o) => o.disconnect());
       renderer?.stop();
       dots?.destroy();
