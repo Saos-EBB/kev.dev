@@ -130,33 +130,12 @@ a:focus-visible {
   color: var(--muted);
 }
 
-.links-group {
-  margin: 6rem 0 0.5rem;
-  font-family: "Urban Sign", sans-serif;
-  font-size: clamp(2.75rem, 9vw, 5.5rem);
-  font-weight: 400;
-  line-height: 1;
-}
-
 .site-closed {
   display: inline-block;
   padding: 0.6rem 1rem;
   border: 1px dashed var(--line);
   border-radius: 0.3rem;
   color: var(--muted);
-}
-
-.site {
-  margin-top: 4rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--line);
-}
-
-.site h2 {
-  font-family: "Urban Sign", sans-serif;
-  font-size: clamp(2rem, 6vw, 3.25rem);
-  font-weight: 400;
-  line-height: 1.1;
 }
 
 .site-text {
@@ -220,7 +199,252 @@ a:focus-visible {
   color: var(--muted);
 }
 
+/* The tree. Lines and nodes share one coordinate space (links.ts). */
+.tree-hint {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: 3rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--label);
+}
+
+.tree-points {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.tree {
+  position: relative;
+  margin-top: 1rem;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--text) 10%, transparent), transparent 55%);
+}
+
+.tree-stars i {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--text);
+  opacity: var(--o);
+}
+
+.tree-edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Every line draws itself out from /me, one ring after the other. */
+.tree-edges line {
+  stroke: var(--text);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  opacity: 0.35;
+  animation: draw 600ms ease-out calc(var(--depth) * 450ms - 300ms) both;
+  transition: opacity 300ms ease;
+}
+
+.tree-edges line.lit {
+  opacity: 1;
+  filter: drop-shadow(0 0 3px var(--text));
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes appear {
+  from { opacity: 0; scale: 0.2; }
+}
+
+.branch {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font: italic 400 0.9rem / 1 var(--mono);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--label);
+  pointer-events: none;
+  white-space: nowrap;
+  animation: appear 800ms ease-out 1200ms both;
+}
+
+.node {
+  --size: 56px;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 2px solid color-mix(in srgb, var(--text) 45%, transparent);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  animation: appear 500ms ease-out calc(var(--depth) * 450ms) both;
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 160ms ease;
+}
+
+.node-notable {
+  --size: 72px;
+}
+
+.node-big {
+  --size: 104px;
+}
+
+.node-root {
+  --size: 96px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--text);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font: 400 2.5rem / 1 "Urban Sign", sans-serif;
+  text-decoration: none;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--text) 45%, transparent);
+}
+
+.node img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.55);
+  transition: filter 200ms ease;
+}
+
+.node-label {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.node:hover,
+.node:focus-visible {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.node.taken {
+  border-color: var(--text);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--text) 60%, transparent);
+}
+
+.node.taken img,
+.node:hover img,
+.node:focus-visible img {
+  filter: none;
+}
+
+.node.taken .node-label {
+  color: var(--text);
+}
+
+.node:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 6px;
+}
+
+/* A node's details. */
+.detail {
+  width: min(1000px, calc(100% - 32px));
+  margin: auto;
+  max-height: calc(100% - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.detail::backdrop {
+  background: color-mix(in srgb, #000000 70%, transparent);
+}
+
+.detail-body {
+  position: relative;
+  padding: 2rem 1.5rem 1.5rem;
+}
+
+.detail h2 {
+  padding-right: 2.5rem;
+  font-family: "Urban Sign", sans-serif;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.detail-note {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.detail-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  font: 400 1.5rem / 1 var(--mono);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node,
+  .node img,
+  .branch,
+  .tree-edges line {
+    transition: none;
+    animation: none;
+  }
+}
+
 @media (max-width: 700px) {
+  .node {
+    --size: 48px;
+  }
+
+  .node-notable {
+    --size: 60px;
+  }
+
+  .node-big {
+    --size: 72px;
+  }
+
+  .node-root {
+    --size: 68px;
+    font-size: 1.9rem;
+  }
+
+  .branch {
+    display: none;
+  }
+
+  .node-label {
+    font-size: 0.7rem;
+  }
+
+
   .site-text,
   .site-screens {
     grid-template-columns: minmax(0, 1fr);

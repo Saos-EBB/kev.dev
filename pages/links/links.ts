@@ -7,10 +7,12 @@ import { UI } from "../../src/i18n/ui";
 
 const t = (de: string, en: string, ru: string, ja: string) => pick({ de, en, ru, ja });
 
-type Site = { name: string; url?: string; what: string; why: string; shots: [string, string][] };
+type Site = { id: string; label: string; name: string; url?: string; what: string; why: string; shots: [string, string][] };
 
 const SITES: Site[] = [
   {
+    id: "lessAdhd",
+    label: "lessAdhd",
     name: t("Das Portfolio: lessAdhd", "The portfolio: lessAdhd", "Портфолио: lessAdhd", "ポートフォリオ: lessAdhd"),
     url: "/lessAdhd",
     what: t(
@@ -29,6 +31,8 @@ const SITES: Site[] = [
     ],
   },
   {
+    id: "adhd",
+    label: "adhdActivated",
     name: "adhdActivated",
     url: "/adhdActivated",
     what: t(
@@ -49,6 +53,8 @@ const SITES: Site[] = [
     ],
   },
   {
+    id: "casual",
+    label: "Casual",
     name: "kev.dev Casual",
     url: "https://kevdev-casual.vercel.app",
     what: t(
@@ -69,6 +75,8 @@ const SITES: Site[] = [
     ],
   },
   {
+    id: "ct",
+    label: t("Kopf-CT", "Head CT", "КТ головы", "頭部CT"),
     name: t("Das Portfolio als Kopf-CT", "The portfolio as a head CT", "Портфолио как КТ головы", "頭部CTとしてのポートフォリオ"),
     url: "/ct-look",
     what: t(
@@ -89,6 +97,8 @@ const SITES: Site[] = [
     ],
   },
   {
+    id: "engineering",
+    label: "Engineering",
     name: "kev.dev Engineering",
     url: "https://kevdev-engineering.vercel.app",
     what: t(
@@ -108,6 +118,8 @@ const SITES: Site[] = [
     ],
   },
   {
+    id: "notHosted",
+    label: "notHosted",
     name: "notHosted",
     url: "/notHosted",
     what: t(
@@ -127,6 +139,8 @@ const SITES: Site[] = [
     ],
   },
   {
+    id: "shop",
+    label: "Maschenwerk",
     name: t("Maschenwerk: das Shop-Modul", "Maschenwerk: the shop module", "Maschenwerk: модуль магазина", "Maschenwerk: ショップモジュール"),
     url: "https://maschenwerk.vercel.app",
     what: t(
@@ -151,6 +165,8 @@ const SITES: Site[] = [
 // Prototypes rather than sites: their own section, after the sites.
 const GAMES: Site[] = [
   {
+    id: "frost",
+    label: "Frost Grind",
     name: "Frost Grind",
     url: "https://saosgonegametry02.vercel.app",
     what: t(
@@ -174,6 +190,37 @@ const GAMES: Site[] = [
   },
 ];
 
+
+// The constellations: /me in the middle, everything else grows out of it.
+// Two layouts in their own coordinate spaces, wide (W×H, around the middle)
+// and phone (MW×MH, top to bottom); the SVG lines and the node buttons both
+// use them, so they always meet.
+type Node = { parent: string | null; d: [number, number]; m: [number, number]; size: "root" | "big" | "notable" | "small" };
+const W = 1000, H = 700, MW = 400, MH = 640;
+const TREE: Record<string, Node> = {
+  root: { parent: null, d: [500, 360], m: [200, 50], size: "root" },
+  frost: { parent: "root", d: [250, 150], m: [60, 170], size: "big" },
+  lessAdhd: { parent: "root", d: [660, 290], m: [270, 240], size: "notable" },
+  adhd: { parent: "lessAdhd", d: [780, 180], m: [310, 410], size: "small" },
+  ct: { parent: "adhd", d: [910, 110], m: [290, 570], size: "small" },
+  notHosted: { parent: "root", d: [350, 470], m: [140, 270], size: "notable" },
+  shop: { parent: "notHosted", d: [200, 570], m: [90, 440], size: "small" },
+  casual: { parent: "root", d: [620, 560], m: [365, 170], size: "small" },
+  engineering: { parent: "root", d: [830, 440], m: [200, 380], size: "small" },
+};
+// The constellations' names, wide layout only.
+const BRANCHES = [
+  { text: t("Portfolio", "Portfolio", "Портфолио", "ポートフォリオ"), d: [910, 240] },
+  { text: t("Fullstack", "Full stack", "Фулстек", "フルスタック"), d: [180, 470] },
+  { text: t("Game", "Game", "Игра", "ゲーム"), d: [250, 50] },
+];
+// The night sky: scattered stars, the same on every visit (a fixed seed).
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const STARS = Array.from({ length: 90 }, () =>
+  `<i style="left: ${(rnd() * 100).toFixed(1)}%; top: ${(rnd() * 100).toFixed(1)}%; --s: ${(1 + rnd() * 2).toFixed(1)}px; --o: ${(0.2 + rnd() * 0.6).toFixed(2)}"></i>`).join("");
+const depth = (id: string): number => (TREE[id].parent ? 1 + depth(TREE[id].parent!) : 0);
+
 // The page the visitor just came from isn't offered again. Other sites of mine
 // only send their origin along, this one its whole path.
 const norm = (u: URL) => u.origin + u.pathname.replace(/(\/index)?(\.html)?\/?$/, "").replace(/^(\/adhdActivated)\/.*/, "$1");
@@ -187,26 +234,80 @@ const stored = (area: Storage, key: string) => {
   try { return area.getItem(key); } catch { return null; }
 };
 const here = location.origin;
-const source = from === `${here}/lessAdhd` ? "lessAdhd" : from === `${here}/adhdActivated` ? "adhdActivated" : null;
+const source = from === `${here}/lessAdhd` ? "lessAdhd" : from === `${here}/adhdActivated` ? "adhdActivated" : from === `${here}/me` ? "me" : null;
 if (source === "lessAdhd") document.documentElement.dataset.look = stored(sessionStorage, "theme") === "dark" ? "less-dark" : "less-light";
 if (source === "adhdActivated") document.documentElement.dataset.look = stored(localStorage, "kev-ai-theme") === "white" ? "activated-white" : "activated-red";
-const offered = (s: Site) => !s.url || norm(new URL(s.url, location.href)) !== from;
-const siteHtml = (s: Site) => `
-    <section class="site">
-      <h2>${s.name}</h2>
-      <div class="site-text">
-        <div><h3>${t("Was es ist", "What it is", "Что это", "これは何か")}</h3><p>${s.what}</p></div>
-        <div><h3>${t("Warum es so ist", "Why it is that way", "Почему так", "なぜこうなのか")}</h3><p>${s.why}</p></div>
-      </div>
-      ${s.url ? `<a class="site-open" href="${s.url}" target="_blank" rel="noopener">${t("Seite öffnen", "Open site", "Открыть сайт", "サイトを開く")} ↗</a>` : `<p class="site-closed">${t("Noch nicht öffentlich", "Not public yet", "Пока не опубликовано", "まだ公開していません")}</p>`}
-      <div class="site-screens">
-        ${s.shots.map(([file, alt]) => `<a href="/more-stuff/${file}.webp" target="_blank" rel="noopener"><img src="/more-stuff/${file}.webp" alt="${alt}" width="1280" height="800" loading="lazy" decoding="async" /></a>`).join("")}
-      </div>
-    </section>`;
+const isFrom = (s: Site) => !!s.url && norm(new URL(s.url, location.href)) === from;
+
+const ALL = [...SITES, ...GAMES];
+const byId = new Map(ALL.map((s) => [s.id, s]));
+
+// Like spending points in a game: a node and its whole path light up. The
+// page the visitor came from is already taken.
+const taken = new Set(["root"]);
+const take = (id: string | null) => {
+  for (let n = id; n; n = TREE[n].parent) taken.add(n);
+};
+ALL.filter(isFrom).forEach((s) => take(s.id));
+
+const phone = matchMedia("(max-width: 700px)");
+const pos = (n: Node) => (phone.matches ? n.m : n.d);
+
+function drawEdges() {
+  const [w, h] = phone.matches ? [MW, MH] : [W, H];
+  const tree = document.querySelector<HTMLElement>(".tree")!;
+  tree.style.aspectRatio = `${w} / ${h}`;
+  tree.querySelector(".tree-edges")!.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  for (const line of tree.querySelectorAll<SVGLineElement>("line")) {
+    const n = TREE[line.dataset.id!];
+    const [x1, y1] = pos(TREE[n.parent!]), [x2, y2] = pos(n);
+    Object.entries({ x1, y1, x2, y2 }).forEach(([k, v]) => line.setAttribute(k, String(v)));
+    line.classList.toggle("lit", taken.has(line.dataset.id!));
+  }
+  for (const el of tree.querySelectorAll<HTMLElement>(".node, .branch")) {
+    const [x, y] = el.dataset.id ? pos(TREE[el.dataset.id]) : JSON.parse(el.dataset.d!);
+    el.style.left = `${(x / w) * 100}%`;
+    el.style.top = `${(y / h) * 100}%`;
+    el.classList.toggle("taken", taken.has(el.dataset.id!));
+  }
+  document.querySelector(".tree-points")!.textContent = `${taken.size - 1} / ${ALL.length}`;
+}
+
+const nodeHtml = (id: string) => {
+  const n = TREE[id];
+  const grow = `style="--depth: ${depth(id)}"`;
+  if (id === "root") return `<a class="node node-root" data-id="root" href="/me" ${grow}>me</a>`;
+  const s = byId.get(id)!;
+  return `<button class="node node-${n.size}" data-id="${id}" type="button" aria-haspopup="dialog" ${grow}>
+      <img src="/more-stuff/${s.shots[0][0]}.webp" alt="" width="1280" height="800" decoding="async" />
+      <span class="node-label">${s.label}</span>
+    </button>`;
+};
+
+const detailHtml = (s: Site) => `
+    <button class="detail-close" type="button" aria-label="${t("Schließen", "Close", "Закрыть", "閉じる")}">×</button>
+    <h2>${s.name}</h2>
+    ${s.id === "frost" ? `<p class="detail-note">${t(
+      "Das gehört nicht zum Rest. Ehrlich gesagt baue ich es nur für mich, zum Selberspielen.",
+      "This one isn't part of the rest. Honestly, I'm only building it for me, to play myself.",
+      "Это не связано с остальным. Честно говоря, я делаю это только для себя, чтобы самому играть.",
+      "これは他とは関係ありません。正直に言うと、自分で遊ぶためだけに作っています。",)}</p>` : ""}
+    <div class="site-text">
+      <div><h3>${t("Was es ist", "What it is", "Что это", "これは何か")}</h3><p>${s.what}</p></div>
+      <div><h3>${t("Warum es so ist", "Why it is that way", "Почему так", "なぜこうなのか")}</h3><p>${s.why}</p></div>
+    </div>
+    ${isFrom(s)
+      ? `<p class="site-closed">${t("Von hier kommst du gerade", "You just came from here", "Вы только что оттуда", "今ここから来ました")}</p>`
+      : s.url ? `<a class="site-open" href="${s.url}" target="_blank" rel="noopener">${t("Seite öffnen", "Open site", "Открыть сайт", "サイトを開く")} ↗</a>`
+      : `<p class="site-closed">${t("Noch nicht öffentlich", "Not public yet", "Пока не опубликовано", "まだ公開していません")}</p>`}
+    <div class="site-screens">
+      ${s.shots.map(([file, alt]) => `<a href="/more-stuff/${file}.webp" target="_blank" rel="noopener"><img src="/more-stuff/${file}.webp" alt="${alt}" width="1280" height="800" loading="lazy" decoding="async" /></a>`).join("")}
+    </div>`;
 
 document.documentElement.lang = LANG;
-document.getElementById("links")!.className = "links";
-document.getElementById("links")!.innerHTML = `
+const root = document.getElementById("links")!;
+root.className = "links";
+root.innerHTML = `
   <a class="links-back" href="${source ? `/${source}` : "/"}">← ${source ?? "kev.dev"}</a>
   <h1 class="links-title">${UI.moreStuff}</h1>
   <p class="links-lead">${t(
@@ -214,17 +315,36 @@ document.getElementById("links")!.innerHTML = `
     "What else I built. Together it shows how I'm teaching myself full stack and how the parts play together: YourBrand as the platform, its shop module with Maschenwerk as the demo, and my own load tester for both. Plus the frontends for my portfolio, which I keep developing: style and idea first, then performance, then the mobile version.",
     "Что ещё я построил. Вместе это показывает, как я сам учу фулстек и как части работают вместе: YourBrand как платформа, из неё модуль магазина с Maschenwerk как демо, и собственный нагрузочный тестер для обоих. Плюс фронтенды для моего портфолио, которые я развиваю дальше: сначала стиль и идея, потом производительность, потом мобильная версия.",
     "他に作ったものです。全体で、私がフルスタックを独学している様子と、各部分の連携を示しています。プラットフォームとしてのYourBrand、そこから生まれたショップモジュールとデモのMaschenwerk、両方に使う自作の負荷テストツール。さらにポートフォリオのフロントエンドを、まずスタイルとアイデア、次にパフォーマンス、そしてモバイル版の順で育てています。",)}</p>
-  <h2 class="links-group">${t("Seiten", "Sites", "Сайты", "サイト")}</h2>
-  ${SITES.filter(offered).map(siteHtml).join("")}
-  <h2 class="links-group">${t("Game in Progress", "Game in progress", "Игра в разработке", "制作中のゲーム")}</h2>
-  <p class="links-lead">${t(
-    "Das gehört nicht zum Rest. Ehrlich gesagt baue ich es nur für mich, zum Selberspielen.",
-    "This one isn't part of the rest. Honestly, I'm only building it for me, to play myself.",
-    "Это не связано с остальным. Честно говоря, я делаю это только для себя, чтобы самому играть.",
-    "これは他とは関係ありません。正直に言うと、自分で遊ぶためだけに作っています。",)}</p>
-  ${GAMES.filter(offered).map(siteHtml).join("")}
+  <p class="tree-hint">${t("Klick einen Knoten an.", "Click a node.", "Нажмите на узел.", "ノードをクリックしてください。")} <span>${t("Punkte", "Points", "Очки", "ポイント")}: <b class="tree-points"></b></span></p>
+  <div class="tree">
+    <div class="tree-stars" aria-hidden="true">${STARS}</div>
+    <svg class="tree-edges" aria-hidden="true">
+      ${Object.keys(TREE).filter((id) => TREE[id].parent).map((id) => `<line data-id="${id}" pathLength="1" style="--depth: ${depth(id)}" />`).join("")}
+    </svg>
+    ${BRANCHES.map((b) => `<span class="branch" data-d="${JSON.stringify(b.d)}" aria-hidden="true">${b.text}</span>`).join("")}
+    ${Object.keys(TREE).map(nodeHtml).join("")}
+  </div>
+  <dialog class="detail"></dialog>
   <footer class="links-foot">
     <span>© 2026 Kevin Schaberl</span>
     <a href="/impressum">${UI.impressum}</a>
     <a href="/datenschutz">${UI.datenschutz}</a>
   </footer>`;
+
+const dialog = root.querySelector<HTMLDialogElement>(".detail")!;
+root.querySelector(".tree")!.addEventListener("click", (e) => {
+  const btn = (e.target as Element).closest<HTMLElement>("button.node");
+  if (!btn) return;
+  const id = btn.dataset.id!;
+  take(id);
+  drawEdges();
+  dialog.innerHTML = `<div class="detail-body">${detailHtml(byId.get(id)!)}</div>`;
+  dialog.showModal();
+  dialog.scrollTop = 0;
+});
+// Closes on × and on a click beside the panel (Esc is built in).
+dialog.addEventListener("click", (e) => {
+  if (e.target === dialog || (e.target as Element).closest(".detail-close")) dialog.close();
+});
+phone.addEventListener("change", drawEdges);
+drawEdges();
