@@ -5,6 +5,7 @@
 // Colors come from the look's tokens, so it follows the colorway switch.
 import "./bg.css";
 import gsap from "gsap";
+import { calm } from "../me/motion";
 
 const W = 1600; // one tile; layers are two tiles wide and loop by -50%
 
@@ -134,7 +135,7 @@ export function mountBackground() {
   bg.innerHTML = sky + sun + clouds + smoke + waves;
   document.body.prepend(bg);
 
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (calm) return;
   // scroll: the sun sets, clouds drift up, the sea rises towards the end
   const st = { trigger: document.documentElement, start: "top top", end: "bottom bottom", scrub: 1 };
   gsap.to(bg.querySelector(".bg-sun"), { yPercent: 30, ease: "none", scrollTrigger: st });

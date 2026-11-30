@@ -6,6 +6,7 @@
 import "./sections.css";
 import gsap from "gsap";
 import { holo } from "./holo";
+import { calm } from "./motion";
 
 type Node = { id: string; label: string; sub?: string; x: number; y: number };
 type Project = {
@@ -155,8 +156,7 @@ export function mountProjects(root: HTMLElement) {
       ).join("")}
     </section>`,
   );
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // connections light up one after another while the diagram scrolls through
+    // connections light up one after another while the diagram scrolls through
   root.querySelectorAll<SVGSVGElement>(".projects .dg").forEach((svg) => {
     const edges = svg.querySelectorAll(".dg-edge");
     const nodes = svg.querySelectorAll(".dg-node");

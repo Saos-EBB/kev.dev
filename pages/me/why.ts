@@ -2,6 +2,7 @@
 import "./sections.css";
 import gsap from "gsap";
 import { holo } from "./holo";
+import { calm } from "./motion";
 
 const LINES = [
   "Ich liebe es, wenn Entscheidungen aufeinander aufbauen und trotzdem zusammenpassen müssen.",
@@ -23,7 +24,7 @@ export function mountWhy(root: HTMLElement) {
       <div class="why-lines">${LINES.map((l) => `<p class="why-line">${l}</p>`).join("")}</div>
     </section>`,
   );
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (calm) return;
   // one sentence at a time, each one slams in bigger than the last fades
   gsap.utils.toArray<HTMLElement>(".why-line").forEach((el) =>
     gsap.from(el, { y: 60, opacity: 0, scale: 0.96, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 82%" } }),

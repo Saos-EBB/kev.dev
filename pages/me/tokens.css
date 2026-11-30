@@ -5,10 +5,14 @@
    Contrast on --bg (WCAG):
               text   soft   accent  glow
      paper    14.8   7.6    6.2     6.2
-     blood    13.9   7.5    4.7     6.4
-     welle    14.2   8.6    5.0     7.3
-     gift     15.5   7.8    5.4     12.5
-   accent ≥ 4.5 everywhere, so it may carry text too. */
+     blood    13.5   7.3    4.9     9.4
+     welle    14.2   8.6    6.4     11.2
+     gift     15.5   7.8    6.9     12.5
+   accent ≥ 4.5 everywhere, so it may carry text too.
+
+   Background (smoke.ts): --bg-scene picks smoke | waves | eclipse, colored
+   with --bg, --bg-a … --bg-d and --text (what each color is depends on the
+   scene, see smoke.ts). --smoke-a/-b are the two inks /mockup's SVG uses. */
 
 @import "@fontsource/dela-gothic-one/index.css";
 @import "@fontsource-variable/jetbrains-mono/index.css";
@@ -47,39 +51,54 @@
   --surface: #ece6d6;
   --text: #e9e4d6;
   --text-soft: #a8a396;
-  --accent: #e8553f;
+  --accent: #f25fd0; /* hot magenta: the poison's second color, brighter than the smoke */
   --glow: #3be8b0;
   --smoke-a: #3be8b0;
   --smoke-b: #c43bd6;
   --on-accent: #0b0b0c;
+  --bg-scene: smoke;
+  --bg-a: #3be8b0;
+  --bg-b: #c43bd6;
 }
 
-/* welle: night sea, red sun */
+/* welle: dusk over breaking waves, after the moodboard's wave prints */
 :root[data-look="welle"] {
   --bg: #0d1626;
   --on-surface: #0d1626; /* text on --surface */
   --surface: #eae3d2;
   --text: #eae3d2;
   --text-soft: #a9b4c2;
-  --accent: #e8553f;
-  --glow: #5aa8ff;
+  --accent: #ff6b1a;
+  --glow: #9fd0ff; /* the kanji stands in front of the orange sun */
   --smoke-a: #2f6db5;
-  --smoke-b: #9b2c3f;
+  --smoke-b: #c2362f;
   --on-accent: #0d1626;
+  --bg-scene: waves;
+  --bg-a: #1d3f86; /* deep wave */
+  --bg-b: #4a9ad6; /* light wave */
+  --bg-c: #c2362f; /* dusk red */
+  --bg-d: #ff6b1a; /* orange clouds */
+  --bg-e: #a8306e; /* magenta clouds */
+  --bg-f: #ffe08a; /* the pale sun */
 }
 
-/* blood: crimson monochrome, bone white */
+/* blood: muted crimson and dusty rose, engraved, a black sun as a seal
+   (after the moodboard's crimson print) */
 :root[data-look="blood"] {
-  --bg: #1c0609;
-  --on-surface: #1c0609; /* text on --surface */
+  --bg: #1f0a10;
+  --on-surface: #1f0a10; /* text on --surface */
   --surface: #e8d6cf;
   --text: #e8d6cf;
   --text-soft: #b89a93;
-  --accent: #e0405a;
-  --glow: #ff5a72;
+  --accent: #d9536a;
+  --glow: #f2a0ad;
   --smoke-a: #6e1324;
   --smoke-b: #b8475a;
-  --on-accent: #1c0609;
+  --on-accent: #1f0a10;
+  --bg-scene: eclipse;
+  --bg-a: #6a2234; /* sky glow around the sun */
+  --bg-b: #c98593; /* engraving */
+  --bg-c: #8a2a3e; /* glow on the rim */
 }
 
 /* paper: ink on paper, one blood red */
@@ -94,4 +113,7 @@
   --smoke-a: #161616;
   --smoke-b: #8c8782;
   --on-accent: #f8f4ea;
+  --bg-scene: smoke;
+  --bg-a: #161616; /* sumi ink */
+  --bg-b: #a3192b; /* the red */
 }

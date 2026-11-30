@@ -1,5 +1,5 @@
 // The four colorways (tokens.css). The page's <head> already applied the
-// saved one before first paint; this adds the switch in the footer.
+// saved one before first paint; this adds the switch in the header.
 const LOOKS = ["gift", "welle", "blood", "paper"] as const;
 const KEY = "kev-look";
 

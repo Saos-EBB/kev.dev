@@ -5,6 +5,7 @@
 import "./sections.css";
 import gsap from "gsap";
 import { holo } from "./holo";
+import { calm } from "./motion";
 
 type Step = { when: string; what: string; why: string };
 
@@ -69,7 +70,7 @@ export function mountJourney(root: HTMLElement) {
       </ol>
     </section>`,
   );
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (calm) return;
   const line = root.querySelector<HTMLElement>(".journey-line")!;
   // the line draws itself down while you scroll; every step pops in as it's reached
   gsap.fromTo(line, { "--progress": 0 }, { "--progress": 1, ease: "none", scrollTrigger: { trigger: line, start: "top 70%", end: "bottom 70%", scrub: true } });

@@ -43,6 +43,6 @@
 @keyframes bg-sway { from { transform: rotate(-4deg) scale(1, 0.95); } to { transform: rotate(5deg) scale(1.05, 1.05); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .bg-clouds, .bg-waves .wave, .smoke { animation: none; }
+  :root:not(.force-motion) .bg-clouds, :root:not(.force-motion) .bg-waves .wave, :root:not(.force-motion) .smoke { animation: none; }
 }
 

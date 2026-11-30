@@ -5,6 +5,7 @@ import "./sections.css";
 import gsap from "gsap";
 import { holo } from "./holo";
 import commits from "virtual:git-log";
+import { calm } from "./motion";
 
 const MAIL = "kevin.schaberl.work@gmail.com";
 const CV = (look: string) => `/cv/lebenslauf-kevin-schaberl-${look === "paper" ? "light" : "dark"}.pdf`;
@@ -50,7 +51,7 @@ export function mountContact(root: HTMLElement) {
     attributes: true,
     attributeFilter: ["data-look"],
   });
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (calm) return;
   // the log types itself out, line by line
   gsap.from(".gitlog li", { opacity: 0, x: -12, stagger: 0.06, duration: 0.25, scrollTrigger: { trigger: ".gitlog", start: "top 80%" } });
 }

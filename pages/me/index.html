@@ -12,13 +12,28 @@
     <script>try{var l=new URLSearchParams(location.search).get("look")||localStorage.getItem("kev-look");if(/^(gift|welle|blood|paper)$/.test(l))document.documentElement.dataset.look=l}catch(e){}</script>
   </head>
   <body>
+    <!-- sticky header and footer (base.css): imprint and privacy one click away from everywhere -->
+    <header class="me-bar me-bar--top">
+      <a class="me-bar-home" href="#top"><span class="me-bar-kanji">我</span> kevin schaberl</a>
+      <nav class="me-bar-mid" aria-label="Abschnitte">
+        <a href="#ich">[ich]</a>
+        <a href="#weg">[weg]</a>
+        <a href="#projekte">[projekte]</a>
+        <a href="#warum">[warum]</a>
+        <a href="#kontakt">[kontakt]</a>
+      </nav>
+      <nav class="me-looks me-bar-end" aria-label="Farbwelt"></nav>
+    </header>
     <main id="me"></main>
-    <footer class="me-footer">
-      <nav class="me-looks" aria-label="Farbwelt"></nav>
-      <nav class="me-legal">
-        <a href="/legacy">ältere Versionen</a>
-        <a href="/impressum">Impressum</a>
-        <a href="/datenschutz">Datenschutz</a>
+    <footer class="me-bar me-bar--bottom">
+      <span class="me-bar-copy">© <a href="https://github.com/saos-ebb" target="_blank" rel="noopener noreferrer">saos</a> / kevin schaberl</span>
+      <nav class="me-bar-mid" aria-label="Mehr">
+        <a href="/legacy"><span class="me-bar-long">[ältere versionen]</span><span class="me-bar-short">[alt]</span></a>
+        <a href="/links"><span class="me-bar-long">[more stuff]</span><span class="me-bar-short">[more]</span></a>
+      </nav>
+      <nav class="me-bar-end" aria-label="Rechtliches">
+        <a href="/datenschutz">[datenschutz]</a>
+        <a href="/impressum">[impressum]</a>
       </nav>
     </footer>
     <script type="module" src="/pages/me/main.ts"></script>

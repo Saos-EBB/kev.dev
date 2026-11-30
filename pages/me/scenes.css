@@ -1,48 +1,60 @@
 
-/* the manga page: six columns, panels span some of them */
-.scenes-page { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s4); align-items: stretch; }
-.panel {
-  grid-column: span var(--span); margin: 0; position: relative;
-  background: var(--surface); border: 4px solid var(--on-surface); box-shadow: 8px 8px 0 var(--accent);
+/* the manga page (scenes.ts): one composition, panels placed in page units
+   (percentages), cut along polygons. The ink border follows the cut: a
+   drop-shadow outline on the panel around its clipped inner layer. */
+.scenes { overflow-x: clip; } /* panels bleed past the page edge */
+.scenes-page { position: relative; aspect-ratio: var(--page-ar); }
+.panel { position: absolute; margin: 0; --ink: 3px; filter:
+  drop-shadow(var(--ink) 0 0 var(--on-surface)) drop-shadow(calc(-1 * var(--ink)) 0 0 var(--on-surface))
+  drop-shadow(0 var(--ink) 0 var(--on-surface)) drop-shadow(0 calc(-1 * var(--ink)) 0 var(--on-surface)); }
+.panel-in {
+  position: absolute; inset: 0; overflow: hidden; background: var(--surface);
+  clip-path: var(--cut); container-type: size;
 }
-.panel:nth-child(odd) { rotate: -0.6deg; }
-.panel:nth-child(even) { rotate: 0.8deg; }
+/* the inset lies over the others: tilted, a paper margin around its ink line, a hard shadow */
+.panel-inset { z-index: 1; rotate: 1.6deg; filter:
+  drop-shadow(var(--ink) 0 0 var(--on-surface)) drop-shadow(calc(-1 * var(--ink)) 0 0 var(--on-surface))
+  drop-shadow(0 var(--ink) 0 var(--on-surface)) drop-shadow(0 calc(-1 * var(--ink)) 0 var(--on-surface))
+  drop-shadow(6px 0 0 var(--surface)) drop-shadow(-6px 0 0 var(--surface))
+  drop-shadow(0 6px 0 var(--surface)) drop-shadow(0 -6px 0 var(--surface))
+  drop-shadow(10px 10px 0 var(--accent)); }
+/* captions as narration boxes */
 .panel figcaption {
-  position: absolute; left: -4px; bottom: -4px; max-width: 80%;
-  background: var(--on-surface); color: var(--surface); font-size: var(--fs-small); padding: var(--s1) var(--s2);
+  position: absolute; max-width: 70%; z-index: 1;
+  background: var(--surface); color: var(--on-surface); border: 2px solid var(--on-surface);
+  font-size: var(--fs-small); padding: var(--s1) var(--s2);
 }
 
-/* a stylized photo: two masks colored by the look */
-.art { position: relative; width: 100%; container-type: inline-size; }
-.panel:has(.art) { align-self: start; }
-.art-tone, .art-ink {
-  position: absolute; inset: 0;
-  -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
+/* the picture covers its panel (like object-fit: cover, at --fx/--fy), keeping
+   its own aspect so the seal and the wash mask stay on it */
+.art {
+  position: absolute; aspect-ratio: var(--ar); container-type: inline-size;
+  --w: max(100cqw, calc(100cqh * var(--ar)));
+  width: var(--w);
+  left: calc((100cqw - var(--w)) * var(--fx));
+  top: calc((100cqh - var(--w) / (var(--ar))) * var(--fy));
 }
-.art-tone { background: var(--accent); }
-.art-ink { background: var(--on-surface); }
 /* a finished drawing: accent wash under the figures, the drawing multiplied on top */
 .art-drawn::before {
   content: ""; position: absolute; inset: 0; background: var(--accent);
   -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
 }
-.art-drawn img { position: relative; display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.art img, .art video { position: relative; display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.art-clip video { filter: contrast(1.05); }
 /* the seal over my son's face (erased in the files underneath) */
 .art-seal {
   position: absolute; aspect-ratio: 1; translate: -50% -50%; rotate: -7deg;
   background: var(--accent); color: var(--on-accent); display: grid; place-items: center;
-  box-shadow: 0 0 0 1.6cqw var(--on-accent), 0 0 0 3cqw var(--accent);
+  /* everything scales with the seal's size (--seal, % of the picture's width) */
+  box-shadow: 0 0 0 calc(var(--seal) * 0.034cqw) var(--on-accent), 0 0 0 calc(var(--seal) * 0.064cqw) var(--accent);
 }
-.art-seal span { font: 400 17cqw/0.95 var(--font-display); writing-mode: vertical-rl; letter-spacing: -0.03em; }
+.art-seal span { font: 400 calc(var(--seal) * 0.362cqw)/0.95 var(--font-display); writing-mode: vertical-rl; letter-spacing: -0.03em; }
 
-/* missing material */
-.panel-placeholder {
-  height: 100%; min-height: clamp(200px, 26vw, 360px); display: grid; place-items: center; padding: var(--s4); text-align: center;
-  color: var(--on-surface); font-size: var(--fs-small);
-  background: repeating-linear-gradient(-45deg, transparent 0 10px, color-mix(in srgb, var(--on-surface) 10%, transparent) 10px 12px);
-}
-
+/* phones: the panels one under another, each in its own shape, no cuts */
 @media (max-width: 760px) {
-  .scenes-page { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .panel { grid-column: span 2; }
+  .scenes-page { aspect-ratio: auto; display: flex; flex-direction: column; gap: var(--s4); }
+  .panel { position: relative; inset: auto !important; width: auto !important; height: auto !important; aspect-ratio: var(--ar); }
+  .panel-inset { rotate: none; }
+  .panel-in { clip-path: none; }
+  .panel figcaption { left: 0 !important; top: auto !important; bottom: 0; }
 }

@@ -1,0 +1,19 @@
+/* Hokusai's Great Wave behind the welle look (hokusai.ts), over the shader
+   sky. Anchored at the bottom, wide enough to cover a phone in portrait too
+   (then the middle shows: the hollow of the wave and Fuji). */
+.hokusai-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.hokusai-bg[hidden] { display: none; }
+.great-wave {
+  position: absolute; left: 50%; bottom: -3vh;
+  width: max(104vw, 150vh); max-width: none; height: auto;
+  translate: -50% 0; transform-origin: 50% 100%;
+  animation: wave-sway 12s ease-in-out infinite alternate;
+}
+/* a slow, small sway: a few pixels sideways, a hair of tilt */
+@keyframes wave-sway {
+  from { transform: translateX(-10px) rotate(-0.35deg); }
+  to { transform: translateX(10px) translateY(-4px) rotate(0.35deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.force-motion) .great-wave { animation: none; }
+}
