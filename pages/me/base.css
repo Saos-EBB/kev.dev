@@ -6,6 +6,8 @@ body { margin: 0; font: var(--fs-body)/1.55 var(--font-body); -webkit-font-smoot
 a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 a:hover { color: var(--accent); }
 img { max-width: 100%; display: block; }
+/* my pictures stay on the page (protect.ts): no drag, no long-press menu */
+img, video { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* header and footer, on every look (colors only from the tokens). Shown at
@@ -22,7 +24,7 @@ img { max-width: 100%; display: block; }
   font: 400 13px/1 var(--font-body); letter-spacing: 0.04em; white-space: nowrap;
   opacity: 0; transition: opacity 200ms ease, translate 200ms ease;
 }
-.me-bar--top { translate: 0 -30%; }
+.me-bar--top { translate: 0 -30%; gap: var(--s5); } /* room between the section links and the switches */
 .me-bar--bottom { translate: 0 30%; }
 .bars-on .me-bar, .me-bar:hover, .me-bar:focus-within { opacity: 1; translate: 0 0; }
 body { padding-bottom: var(--bar-h); } /* at the end the footer sits below the last block */
@@ -36,6 +38,7 @@ body { padding-bottom: var(--bar-h); } /* at the end the footer sits below the l
 .me-bar > :first-child { justify-self: start; }
 .me-bar-mid, .me-bar-end { display: flex; gap: var(--s4); }
 .me-bar-end { justify-self: end; }
+.me-bar--top .me-bar-end { gap: var(--s5); } /* the language and the look switch read as two groups */
 .me-bar a, .me-bar button {
   color: inherit; text-decoration: none; padding: 10px 0;
   background: none; border: 0; font: inherit; letter-spacing: inherit; cursor: pointer;
@@ -44,24 +47,32 @@ body { padding-bottom: var(--bar-h); } /* at the end the footer sits below the l
 .me-bar-home { font-family: var(--font-display); letter-spacing: 0.02em; }
 .me-bar-kanji { font-family: var(--font-kanji); color: var(--glow); }
 .me-bar-copy { color: var(--text-soft); }
-.me-looks { gap: var(--s3); }
+.me-lang, .me-looks { display: flex; gap: var(--s3); }
 .me-bar-short { display: none; }
-.me-looks button::before { content: "["; }
-.me-looks button::after { content: "]"; }
-.me-looks button[aria-pressed="true"] { color: var(--accent); }
+.me-lang button::before, .me-looks button::before { content: "["; }
+.me-lang button::after, .me-looks button::after { content: "]"; }
+.me-lang button[aria-pressed="true"], .me-looks button[aria-pressed="true"] { color: var(--accent); }
 
+/* below 1180 px the section links don't fit beside both switches: the header
+   keeps home and the switches, the footer takes the short link names */
+@media (max-width: 1180px) {
+  .me-bar--top { grid-template-columns: auto auto; justify-content: space-between; }
+  .me-bar--top .me-bar-mid, .me-bar-long { display: none; }
+  .me-bar-short { display: inline; }
+}
 @media (max-width: 760px) {
   :root { --bar-h: 40px; }
   .me-bar { grid-template-columns: auto auto; justify-content: space-between; gap: var(--s3); font-size: 12px; padding: 0 var(--s3); }
-  .me-bar--top .me-bar-mid, .me-bar-copy, .me-bar-long { display: none; }
-  .me-bar-short { display: inline; }
-  .me-bar-mid, .me-bar-end, .me-looks { gap: var(--s2); }
+  .me-bar-copy { display: none; }
+  .me-bar-mid, .me-bar-end, .me-bar--top .me-bar-end, .me-lang, .me-looks { gap: var(--s2); }
   .me-bar a, .me-bar button { padding: 12px 2px; }
 }
 @media (max-width: 420px) {
   .me-bar { font-size: 11px; letter-spacing: 0; padding: 0 var(--s2); }
   .me-bar--top .me-bar-home { font-size: 0; } /* only the kanji */
   .me-bar-kanji { font-size: 18px; }
+  /* room for both switches on 320 px: DE/EN without brackets, the accent marks the current one */
+  .me-lang button::before, .me-lang button::after { content: none; }
 }
 
 .me-legacy { max-width: 720px; margin: 0 auto; padding: var(--s7) var(--gutter); }
@@ -71,14 +82,10 @@ body { padding-bottom: var(--bar-h); } /* at the end the footer sits below the l
 .me-legacy li a { font-family: var(--font-display); color: var(--text); font-size: 20px; }
 
 /* content on top of a busy background: every block sits on a plate */
-.plates .hero-text, .plates .sec-head > div:not(.holo), .plates .journey-line, .plates .proj-text, .plates .why-lines,
-.plates .contact-actions {
+.plates .hero-text, .plates .sec-head > div:not(.holo), .plates .why-lines {
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   border: 3px solid var(--text); box-shadow: 8px 8px 0 var(--accent); padding: var(--s4);
 }
-.plates .journey-line { padding-left: calc(var(--s5) + var(--s4)); }
-.plates .journey-line::before, .plates .journey-line::after { left: calc(var(--s4) + 8px); }
-.plates .journey-step::before { left: calc(-1 * var(--s5) + 2px); }
 
 /* the smoke canvas (smoke.ts) */
 .smoke-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }

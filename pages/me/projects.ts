@@ -1,58 +1,55 @@
-// Section 4 "Projekte": per project a system diagram (SVG nodes + paths, the
-// connections light up while you scroll, stroke-dashoffset), next to it what
-// makes it special and what annoyed me. All copy is mine from
-// projects-data.ts (points = special, challenge = annoyed), cut to max. three
-// sentences; the diagrams follow the pipelines described there.
+// Section 4 "Projekte", every project a manga panel (sections.css): a system
+// diagram (SVG nodes + paths, the connections light up while you scroll,
+// stroke-dashoffset), with it what makes it special and what annoyed me
+// (a speech bubble). The copy is in index.html (mine from
+// projects-data.ts, cut to max. three sentences); here only the diagrams,
+// which follow the pipelines described there. Each <div data-dg="…"> in the
+// markup gets the diagram with the same key.
 import "./sections.css";
 import gsap from "gsap";
-import { holo } from "./holo";
 import { calm } from "./motion";
+import { reveal } from "./reveal";
+import { tHtml, isKey, type Key } from "./i18n";
 
+// label/sub: a dictionary key (i18n/de.ts) or, for names and tech terms, the text itself
 type Node = { id: string; label: string; sub?: string; x: number; y: number };
-type Project = {
-  title: string;
-  kind: string;
-  special: string[];
-  annoyed: string;
-  nodes: Node[];
-  edges: [string, string][];
-  link?: { label: string; href: string };
-};
+type Diagram = { nodes: Node[]; edges: [string, string][] };
 
-const PROJECTS: Project[] = [
-  {
-    title: "TschoBBo",
-    kind: "Bewerbungs-Bot",
-    special: [
-      "Scrapt österreichische Jobbörsen, filtert per Regex oder JEV, einem kleinen lokalen Modell",
-      "Schreibt Anschreiben lokal mit llama.cpp und Gemma 4 — keine Cloud",
-      "Versand bleibt bewusst manuell",
-    ],
-    annoyed:
-      "Ich habe viel zu lange am LLM-Filter herumprobiert, obwohl klar war, dass er für eine Aufgabe zu langsam ist, die ein Regex in Sekunden löst. Die Lehre habe ich mitgenommen: das Sprachmodell nur dort einsetzen, wo es wirklich etwas bringt — beim Anschreiben, nicht beim Filtern.",
+const DIAGRAMS: Record<string, Diagram> = {
+  // YourBrand, big panel: one set of modules, per tenant its own config, database and branding
+  baukasten: {
     nodes: [
-      { id: "boards", label: "Jobbörsen", x: 60, y: 60 },
+      { id: "modules", label: "dg.modules", x: 110, y: 60 },
+      { id: "config", label: "Config", sub: "dg.perTenant", x: 290, y: 60 },
+      { id: "db", label: "dg.ownDb", sub: "dg.perTenant", x: 290, y: 180 },
+      { id: "brand", label: "Branding", x: 110, y: 180 },
+    ],
+    edges: [["modules", "config"], ["config", "db"], ["db", "brand"]],
+  },
+  // YourBrand, medium panel
+  db: {
+    nodes: [
+      { id: "backend", label: "Backend", x: 60, y: 120 },
+      { id: "pool", label: "Pool (20)", x: 200, y: 120 },
+      { id: "pg", label: "PostgreSQL", sub: "+ PostGIS", x: 340, y: 120 },
+    ],
+    edges: [["backend", "pool"], ["pool", "pg"]],
+  },
+  tschobbo: {
+    nodes: [
+      { id: "boards", label: "dg.boards", x: 60, y: 60 },
       { id: "scrape", label: "Scraper", sub: "Playwright", x: 200, y: 60 },
-      { id: "filter", label: "Filter", sub: "Regex · JEV", x: 340, y: 60 },
-      { id: "letter", label: "Anschreiben", sub: "llama.cpp · Gemma 4", x: 340, y: 180 },
-      { id: "review", label: "Review", sub: "ich", x: 200, y: 180 },
-      { id: "gmail", label: "Gmail-Entwurf", x: 60, y: 180 },
+      { id: "filter", label: "dg.filter", sub: "Regex · JEV", x: 340, y: 60 },
+      { id: "letter", label: "dg.letter", sub: "llama.cpp · Gemma 4", x: 340, y: 180 },
+      { id: "review", label: "dg.review", sub: "dg.reviewSub", x: 200, y: 180 },
+      { id: "gmail", label: "dg.gmail", x: 60, y: 180 },
     ],
     edges: [["boards", "scrape"], ["scrape", "filter"], ["filter", "letter"], ["letter", "review"], ["review", "gmail"]],
-    link: { label: "GitHub", href: "https://github.com/Saos-EBB/JoBBoT" },
   },
-  {
-    title: "Loadtest",
-    kind: "Lastgenerator in C++",
-    special: [
-      "Eigener Lastgenerator in C++17: feste Rate, epoll, keep-alive, keine Libraries",
-      "Gewichteter Nutzer-Mix über einen Katalog von 200 YourBrand-Endpunkten, 101 davon unter Last",
-      "„check“ als Regel vor jeder größeren Änderung: bestanden nur ohne 5xx und in jedem p95-Budget",
-    ],
-    annoyed:
-      "Die Engpässe lagen selten dort, wo ich sie vermutet habe. bcrypt beim Login blockierte den Thread-Pool und bremste alle anderen Routen mit, eine Admin-Route lieferte 34 MB pro Aufruf, und im Chat stellte die Node-Uhr Zeitstempel vor dem Datenbank-Commit aus, was unter Last Hunderte 500er erzeugte. Jeder Fix kam erst, nachdem der Lasttest das Problem sichtbar gemacht hatte.",
+  // YourBrand, small panel: the load generator
+  loadtest: {
     nodes: [
-      { id: "target", label: "Ziel", sub: "target.sh", x: 60, y: 60 },
+      { id: "target", label: "dg.target", sub: "target.sh", x: 60, y: 60 },
       { id: "engine", label: "Engine", sub: "C++17 · epoll", x: 200, y: 60 },
       { id: "nginx", label: "nginx", x: 340, y: 60 },
       { id: "api", label: "YourBrand", sub: "Backend", x: 340, y: 180 },
@@ -60,48 +57,35 @@ const PROJECTS: Project[] = [
     ],
     edges: [["target", "engine"], ["engine", "nginx"], ["nginx", "api"], ["api", "check"], ["check", "engine"]],
   },
-  {
-    title: "AniScript",
-    kind: "Userscript (adaptiert, dann neu geschrieben)",
-    special: [
-      "Komplett neu geschrieben: ~1000 statt ~5000 Zeilen",
-      "Autoplay, Intro-Skip, Auto-nächste-Folge, Skip-Hotkeys, Fortschritt",
-      "Jede Debug-Erkenntnis als Kommentar direkt im Code",
-    ],
-    annoyed:
-      "Lange ein Render-Bug mit Darstellungsfehlern — Ursache war nicht das Script, sondern der Userscript-Manager unter Braves Umstieg von Manifest V2 auf V3. Der Wechsel von Violentmonkey zu ScriptCat hat's behoben, das mit MV3 sauber zurechtkam.",
+  aniscript: {
     nodes: [
-      { id: "site", label: "Streaming-Seite", sub: "Player im iframe", x: 60, y: 120 },
+      { id: "site", label: "dg.site", sub: "dg.siteSub", x: 60, y: 120 },
       { id: "mgr", label: "ScriptCat", sub: "Manifest V3", x: 200, y: 120 },
       { id: "play", label: "Autoplay", x: 340, y: 40 },
-      { id: "skip", label: "Intro-Skip", x: 340, y: 120 },
-      { id: "prog", label: "Fortschritt", x: 340, y: 200 },
+      { id: "skip", label: "dg.skip", x: 340, y: 120 },
+      { id: "prog", label: "dg.progress", x: 340, y: 200 },
     ],
     edges: [["site", "mgr"], ["mgr", "play"], ["mgr", "skip"], ["mgr", "prog"]],
   },
-  {
-    title: "Oskalizer",
-    kind: "Tastatur-Spielplatz für meinen Sohn",
-    special: [
-      "Tastatur und Maus werden exklusiv übernommen: er hämmert, das System bleibt unangetastet",
-      "Erst bunte Kleckse, jetzt Buchstaben mit Tier und Stimme: „A wie Affe“",
-      "Modus Tippen: er schreibt, Enter liest es ihm vor",
-    ],
-    annoyed:
-      "Gehämmert wird schneller, als eine Stimme sprechen kann. Die Sprache wird pro Taste in einem eigenen Thread berechnet, jeder Auftrag bekommt eine Nummer, und was veraltet ist, wird verworfen — sonst hinkt der Ton dem Kind hinterher.",
+  oskalizer: {
     nodes: [
-      { id: "keys", label: "Tastatur + Maus", sub: "evdev, exklusiv", x: 60, y: 120 },
+      { id: "keys", label: "dg.keys", sub: "dg.keysSub", x: 60, y: 120 },
       { id: "app", label: "Oskalizer", sub: "Python · pygame", x: 200, y: 120 },
-      { id: "screen", label: "Vollbild", sub: "Buchstabe + Tier", x: 340, y: 50 },
-      { id: "tts", label: "Piper TTS", sub: "Thread pro Taste", x: 340, y: 190 },
+      { id: "screen", label: "dg.screen", sub: "dg.screenSub", x: 340, y: 50 },
+      { id: "tts", label: "Piper TTS", sub: "dg.ttsSub", x: 340, y: 190 },
     ],
     edges: [["keys", "app"], ["app", "screen"], ["app", "tts"]],
   },
-];
+};
 
 const NODE_W = 118, NODE_H = 46;
+const PAD = 16; // room above and below the nodes in the viewBox
 
-function diagram(p: Project) {
+// a node's text: translated (and marked for the switch) when it's a key
+const text = (s: string) => (isKey(s) ? `<tspan data-i18n="${s}">${tHtml(s)}</tspan>` : s);
+
+// `key`: the diagram's name in DIAGRAMS, also its dictionary key (dg.<key>) for the aria-label
+function diagram(key: string, p: Diagram) {
   const at = Object.fromEntries(p.nodes.map((n) => [n.id, n]));
   const paths = p.edges.map(([a, b]) => {
     const A = at[a], B = at[b];
@@ -118,52 +102,32 @@ function diagram(p: Project) {
   const nodes = p.nodes.map(
     (n) => `<g class="dg-node" transform="translate(${n.x - NODE_W / 2},${n.y - NODE_H / 2})">
       <rect width="${NODE_W}" height="${NODE_H}"/>
-      <text x="${NODE_W / 2}" y="${n.sub ? 19 : 28}" class="dg-label">${n.label}</text>
-      ${n.sub ? `<text x="${NODE_W / 2}" y="35" class="dg-sub">${n.sub}</text>` : ""}
+      <text x="${NODE_W / 2}" y="${n.sub ? 19 : 28}" class="dg-label">${text(n.label)}</text>
+      ${n.sub ? `<text x="${NODE_W / 2}" y="35" class="dg-sub">${text(n.sub)}</text>` : ""}
     </g>`,
   );
-  return `<svg class="dg" viewBox="0 0 400 240" role="img" aria-label="Systemdiagramm ${p.title}: ${p.nodes.map((n) => n.label).join(", ")}">
+  // as tall as its nodes (a one-row diagram stays a strip), 400 wide like the grid
+  const ys = p.nodes.map((n) => n.y);
+  const top = Math.min(...ys) - NODE_H / 2 - PAD, height = Math.max(...ys) - Math.min(...ys) + NODE_H + 2 * PAD;
+  return `<svg class="dg" viewBox="0 ${top} 400 ${height}" role="img" aria-label="${tHtml(`dg.${key}` as Key)}" data-i18n-attr="aria-label:dg.${key}">
     <defs><marker id="dg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
     ${paths.join("")}${nodes.join("")}
   </svg>`;
 }
 
 export function mountProjects(root: HTMLElement) {
-  root.insertAdjacentHTML(
-    "beforeend",
-    `<section class="sec projects" aria-labelledby="projects-title">
-      <header class="sec-head">
-        ${holo("作")}
-        <div>
-          <p class="sec-kicker">作 · tsukuru · machen</p>
-          <h2 id="projects-title">Projekte</h2>
-          <p class="sec-lead">[KEVIN: Auswahl bestätigen. Noch ohne Texte im Repo: SAOS Hyprland-Desktop, Zombie-Incremental (Godot), Text-Roguelike, Streaming-Userscripts]</p>
-        </div>
-      </header>
-      ${PROJECTS.map(
-        (p, i) => `<article class="proj${i % 2 ? " proj-flip" : ""}">
-          <div class="proj-dg">${diagram(p)}</div>
-          <div class="proj-text">
-            <p class="sec-kicker">${p.kind}</p>
-            <h3>${p.title}</h3>
-            <h4>Was es besonders macht</h4>
-            <ul>${p.special.map((s) => `<li>${s}</li>`).join("")}</ul>
-            <h4>Was mich genervt hat</h4>
-            <p>${p.annoyed}</p>
-            ${p.link ? `<a class="proj-link" href="${p.link.href}" target="_blank" rel="noopener">${p.link.label} ↗</a>` : ""}
-          </div>
-        </article>`,
-      ).join("")}
-    </section>`,
-  );
-    // connections light up one after another while the diagram scrolls through
+  // every panel rises in once it is reached (the start state is in sections.css);
+  // panels are tall, so 10 % on screen is enough
+  reveal(root.querySelectorAll(".proj"), { threshold: 0.1 });
+  // draw each diagram into its placeholder (replaces the noscript fallback)
+  root.querySelectorAll<HTMLElement>(".proj-dg[data-dg]").forEach((el) => {
+    el.innerHTML = diagram(el.dataset.dg!, DIAGRAMS[el.dataset.dg!]);
+  });
+  // connections light up one after another while the diagram scrolls through
   root.querySelectorAll<SVGSVGElement>(".projects .dg").forEach((svg) => {
+    if (calm) return; // drawn complete, nothing moves
     const edges = svg.querySelectorAll(".dg-edge");
     const nodes = svg.querySelectorAll(".dg-node");
-    if (calm) {
-      svg.classList.add("lit");
-      return;
-    }
     const tl = gsap.timeline({ scrollTrigger: { trigger: svg, start: "top 75%", end: "bottom 45%", scrub: true } });
     tl.from(nodes, { opacity: 0.25, stagger: 0.1, duration: 0.2 }, 0);
     edges.forEach((e, i) => tl.fromTo(e, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "none" }, 0.1 + i * 0.25));

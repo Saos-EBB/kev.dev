@@ -1,35 +1,21 @@
-// Section 1: me, bold. Name, role and CV on one side; on the other the kanji
-// 我 ("I") as a big extruded hologram, pure CSS 3D (holo.css). It leans
-// gently toward the pointer; scrolling turns it away.
+// Section 1: me, bold. Name, role and CV on one side (markup in index.html);
+// on the other the kanji 我 ("I") as a big extruded hologram, pure CSS 3D
+// (holo.css). It leans gently toward the pointer; scrolling turns it away.
 import "./hero.css";
 import gsap from "gsap";
-import { holo } from "./holo";
 import { calm } from "./motion";
 
 const CV = (look: string) => `/cv/lebenslauf-kevin-schaberl-${look === "paper" ? "light" : "dark"}.pdf`;
 
 export function mountHero(root: HTMLElement) {
-  const look = document.documentElement.dataset.look ?? "gift";
-  root.insertAdjacentHTML(
-    "beforeend",
-    `<section class="hero" aria-label="Kevin Schaberl">
-      <div class="hero-text">
-        <p class="hero-kicker">我 · ware · ich</p>
-        <h1 class="hero-name">Kevin<br><span>Schaberl</span></h1>
-        <p class="hero-role">Junior Software Developer<br>Raum Linz · remote im DACH-Raum</p>
-        <a class="hero-cv" href="${CV(look)}" target="_blank" rel="noopener">Lebenslauf (PDF)</a>
-      </div>
-      <div class="hero-art">
-        ${holo("我", 14)}
-      </div>
-      <p class="hero-scroll" aria-hidden="true">scroll ↓</p>
-    </section>`,
-  );
   const hero = root.querySelector<HTMLElement>(".hero")!;
 
-  // the CV matches the colorway (light PDF on paper, dark PDF on the dark looks)
-  const cv = hero.querySelector<HTMLAnchorElement>(".hero-cv")!;
-  new MutationObserver(() => (cv.href = CV(document.documentElement.dataset.look ?? "gift"))).observe(document.documentElement, {
+  // the CV links (here and in the contact section) match the colorway
+  // (light PDF on paper, dark PDF on the dark looks)
+  const cvs = root.querySelectorAll<HTMLAnchorElement>(".hero-cv");
+  const setCv = () => cvs.forEach((a) => (a.href = CV(document.documentElement.dataset.look ?? "gift")));
+  setCv();
+  new MutationObserver(setCv).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-look"],
   });

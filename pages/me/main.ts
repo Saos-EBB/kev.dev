@@ -1,13 +1,17 @@
-// The new kev.dev: a one-page scroll about me. Sections arrive step by step
-// (see the handoff): hero, scenes, journey, projects, why, contact; plus
-// tokens, smooth scroll and the footer.
+// The new kev.dev: a one-page scroll about me: hero, scenes, journey,
+// projects, why, contact; plus tokens, smooth scroll and the footer. The
+// sections and all their texts are static in index.html (with the ids the
+// header links to); the modules below only add behaviour and fill in what
+// is generated.
 import { calm } from "./motion"; // first: sets html.force-motion before anything checks it
 import "./base.css";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { initLookSwitch } from "./look";
+import { applyLang, initLangSwitch } from "./i18n";
 import { initBars } from "./bars";
+import { fillHolos } from "./holo";
 import { mountHero } from "./hero";
 import { mountScenes } from "./scenes";
 import { mountJourney } from "./journey";
@@ -15,6 +19,8 @@ import { mountProjects } from "./projects";
 import { mountWhy } from "./why";
 import { mountContact } from "./contact";
 import { mountSmoke } from "./smoke";
+import { initKanjiCards } from "./kanji";
+import { protectMedia } from "./protect";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,17 +35,20 @@ if (!calm) {
 }
 
 const page = document.getElementById("me")!;
+fillHolos(page); // first: the hero animates its hologram
 mountHero(page);
 mountScenes(page);
 mountJourney(page);
 mountProjects(page);
 mountWhy(page);
 mountContact(page);
-// anchors for the header's links
-const ids: [string, string][] = [[".hero", "top"], [".scenes", "ich"], [".journey", "weg"], [".projects", "projekte"], [".why", "warum"], [".contact", "kontakt"]];
-for (const [sel, id] of ids) { const el = page.querySelector(sel); if (el) el.id = id; }
+// the stored or browser language over the static German texts, generated ones included
+applyLang();
+initLangSwitch(document.querySelector(".me-lang"));
 initLookSwitch(document.querySelector(".me-looks"));
 initBars();
+initKanjiCards(); // after everything that renders kanji (holograms, the seal)
+protectMedia();
 // blocks sit on plates over the moving background
 document.documentElement.classList.add("plates");
 if (!document.documentElement.classList.contains("mock")) mountSmoke();

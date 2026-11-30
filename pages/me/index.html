@@ -15,25 +15,283 @@
     <!-- sticky header and footer (base.css): imprint and privacy one click away from everywhere -->
     <header class="me-bar me-bar--top">
       <a class="me-bar-home" href="#top"><span class="me-bar-kanji">我</span> kevin schaberl</a>
-      <nav class="me-bar-mid" aria-label="Abschnitte">
-        <a href="#ich">[ich]</a>
-        <a href="#weg">[weg]</a>
-        <a href="#projekte">[projekte]</a>
-        <a href="#warum">[warum]</a>
-        <a href="#kontakt">[kontakt]</a>
+      <nav class="me-bar-mid" aria-label="Abschnitte" data-i18n-attr="aria-label:bar.sections">
+        <a href="#ich" data-i18n="bar.ich">[ich]</a>
+        <a href="#weg" data-i18n="bar.weg">[weg]</a>
+        <a href="#projekte" data-i18n="bar.projekte">[projekte]</a>
+        <a href="#warum" data-i18n="bar.warum">[warum]</a>
+        <a href="#kontakt" data-i18n="bar.kontakt">[kontakt]</a>
       </nav>
-      <nav class="me-looks me-bar-end" aria-label="Farbwelt"></nav>
+      <div class="me-bar-end">
+        <nav class="me-lang" aria-label="Sprache" data-i18n-attr="aria-label:bar.lang"></nav>
+        <nav class="me-looks" aria-label="Farbwelt" data-i18n-attr="aria-label:bar.looks"></nav>
+      </div>
     </header>
-    <main id="me"></main>
+    <main id="me">
+      <!-- All texts live here, readable without JS. The modules only add
+           behaviour (animations, switches) and fill in what is generated:
+           the kanji holograms (data-holo, holo.ts), the project diagrams
+           (data-dg, projects.ts), the scene panels (scenes.ts) and the git
+           log (contact.ts). /mockup reuses this <main> (vite.config.ts). -->
+      <section class="hero" id="top" aria-label="Kevin Schaberl">
+        <div class="hero-text">
+          <p class="hero-kicker">我 · ware · <span data-i18n="hero.kicker">ich</span></p>
+          <h1 class="hero-name">Kevin<br><span>Schaberl</span></h1>
+          <p class="hero-role"><span data-i18n="hero.role">Junior Software Developer</span><br><span data-i18n="hero.place">Raum Linz · remote im DACH-Raum</span></p>
+          <a class="hero-cv" href="/cv/lebenslauf-kevin-schaberl-dark.pdf" target="_blank" rel="noopener" data-i18n="hero.cv">Lebenslauf (PDF)</a>
+        </div>
+        <div class="hero-art">
+          <span data-holo="我" data-depth="14"></span>
+        </div>
+        <p class="hero-scroll" aria-hidden="true" data-i18n="hero.scroll">scroll ↓</p>
+      </section>
+
+      <section class="sec scenes" id="ich" aria-labelledby="scenes-title">
+        <header class="sec-head">
+          <span data-holo="遊"></span>
+          <div>
+            <p class="sec-kicker">遊 · asobi · <span data-i18n="scenes.kicker">spielen</span></p>
+            <h2 id="scenes-title" data-i18n="scenes.title">Das bin ich</h2>
+          </div>
+        </header>
+        <div class="scenes-page"></div>
+      </section>
+
+      <section class="sec journey" id="weg" aria-labelledby="journey-title">
+        <!-- the "Bruch": a diagonal cut into manga style, pure decoration -->
+        <div class="journey-break" aria-hidden="true"></div>
+        <header class="sec-head">
+          <span data-holo="道"></span>
+          <div>
+            <p class="sec-kicker">道 · michi · <span data-i18n="journey.kicker">der Weg</span></p>
+            <h2 id="journey-title" data-i18n="journey.title">Journey</h2>
+            <p class="sec-lead" data-i18n="journey.lead">Ich lerne. Ich baue, um zu verstehen. Ich baue, weil ich es liebe.</p>
+          </div>
+        </header>
+        <ol class="journey-panels">
+          <li class="journey-step">
+            <span class="journey-when" data-i18n="journey.bootcamp.when">Okt 2025</span>
+            <p class="journey-what" data-i18n="journey.bootcamp.what">Full-Stack-Bootcamp bei Talent Hub – IT Ibis Acam in Linz, die Basics von Hand: Java, OOP, SQL, Datenstrukturen.</p>
+            <p class="journey-why bubble"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.bootcamp.why">[KEVIN: Wann war dein erstes Hello World in Java, und warum hast du angefangen?]</span></p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-when" data-i18n="journey.first.when">[KEVIN: wann]</span>
+            <p class="journey-what" data-i18n="journey.first.what">Ein Passwort-Cracker, eine Tamagotchi-App und ein Unity-Spiel, das ich nach zwei Wochen verworfen habe.</p>
+            <p class="journey-why bubble"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.first.why">[KEVIN: warum]</span></p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-when" data-i18n="journey.yourbrand.when">Apr – Jun 2026</span>
+            <p class="journey-what" data-i18n="journey.yourbrand.what">YourBrand, mein Abschlussprojekt: ein modulares White-Label-SaaS, ca. 450 h. Am Anfang stand ein „Das schaffst du nicht“.</p>
+            <p class="journey-why bubble"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.yourbrand.why">Wollte lernen, wie man Software modular baut und ein echtes Produkt mit Businesslogik auf die Beine stellt.</span></p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-when" data-i18n="journey.cert.when">Jun 2026</span>
+            <p class="journey-what" data-i18n="journey.cert.what">Zertifikat Junior Developer.</p>
+            <p class="journey-why bubble"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.cert.why">[KEVIN: was hat es dir bedeutet]</span></p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-when" data-i18n="journey.loadtest.when">Jul 2026</span>
+            <p class="journey-what" data-i18n="journey.loadtest.what">Der Lasttest für YourBrand, erst als Bash-Skript, dann als eigener Lastgenerator in C++.</p>
+            <p class="journey-why bubble"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.loadtest.why">Wissen statt raten, wie viel YourBrand aushält — und dabei lernen, wo ein Backend unter Last wirklich einknickt.</span></p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-when" data-i18n="journey.kevdev.when">Sep 2026</span>
+            <p class="journey-what" data-i18n="journey.kevdev.what">kev.dev, der sechste Anlauf auf eine eigene Seite. Dazu der Oskalizer für meinen Sohn.</p>
+            <p class="journey-why bubble"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.kevdev.why">Ein Portfolio, das man erlebt statt liest — und in dem jedes Element einen Grund hat.</span></p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-when" data-i18n="journey.today.when">heute</span>
+            <p class="journey-what" data-i18n="journey.today.what">[KEVIN: woran arbeitest du gerade]</p>
+            <p class="journey-why bubble"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.today.why">[KEVIN: warum]</span></p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="sec projects" id="projekte" aria-labelledby="projects-title">
+        <header class="sec-head">
+          <span data-holo="作"></span>
+          <div>
+            <p class="sec-kicker">作 · tsukuru · <span data-i18n="proj.kicker">machen</span></p>
+            <h2 id="projects-title" data-i18n="proj.title">Projekte</h2>
+          </div>
+        </header>
+        <!-- data-dg: which diagram projects.ts draws in here; without JS the
+             noscript line names its parts instead -->
+        <!-- YourBrand: one "manga page" of three panels under one title,
+             proj--big/medium/small are their places in its grid. The other
+             projects follow as panels of their own grid (proj-grid). -->
+        <section class="proj-group" aria-labelledby="yourbrand-title">
+          <h3 id="yourbrand-title" class="proj-group-title">YourBrand</h3>
+          <article class="proj proj--big">
+            <div class="proj-dg" data-dg="baukasten"><noscript><p data-i18n="dg.baukasten">Systemdiagramm Baukasten: Module, Config pro Mandant, eigene DB pro Mandant, Branding</p></noscript></div>
+            <div class="proj-text">
+              <h4 data-i18n="proj.baukasten.title">Der Baukasten</h4>
+              <h5 data-i18n="proj.special">Was es besonders macht</h5>
+              <ul>
+                <li data-i18n="proj.baukasten.b1">Modular: aus denselben Modulen entsteht Dating-App, Community oder Vereinsplattform</li>
+                <li data-i18n="proj.baukasten.b2">Neuer Mandant = neue Config, kein neuer Code</li>
+                <li data-i18n="proj.baukasten.b3">~450 h, Katalog mit 200 Endpunkten</li>
+              </ul>
+              <div class="bubble">
+                <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
+                <p data-i18n="proj.baukasten.annoyed">RolesGuard las Metadaten auf Klassenebene nicht → 16 Admin-Routen waren für jeden eingeloggten User offen. Gefunden und gefixt.</p>
+              </div>
+            </div>
+          </article>
+          <article class="proj proj--medium">
+            <div class="proj-dg" data-dg="db"><noscript><p data-i18n="dg.db">Systemdiagramm Datenbank: Backend, Pool (20), PostgreSQL + PostGIS</p></noscript></div>
+            <div class="proj-text">
+              <h4 data-i18n="proj.db.title">Datenbank &amp; SQL</h4>
+              <h5 data-i18n="proj.special">Was es besonders macht</h5>
+              <ul>
+                <li data-i18n="proj.db.b1">Bulk-Seed scheiterte am Postgres-Limit von 65.535 Parametern (~9.360 User) → Chunking</li>
+                <li data-i18n="proj.db.b2">Connection-Pool von 10 (node-postgres-Default) auf 20, per Env einstellbar</li>
+                <li data-i18n="proj.db.b3">PostGIS für die Umkreissuche</li>
+                <li data-i18n="proj.db.b4">[KEVIN: 1–2 Queries mit EXPLAIN ANALYZE vorher/nachher in ms]</li>
+              </ul>
+              <div class="bubble">
+                <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
+                <p data-i18n="proj.db.annoyed">Chat-Zeitstempel kamen von der Node-Uhr statt aus der DB → unter Last Hunderte 500er. [KEVIN: Fix in einem Satz]</p>
+              </div>
+            </div>
+          </article>
+          <article class="proj proj--small">
+            <div class="proj-dg" data-dg="loadtest"><noscript><p data-i18n="dg.loadtest">Systemdiagramm Loadtest: Ziel, Engine, nginx, YourBrand, check</p></noscript></div>
+            <div class="proj-text">
+              <h4 data-i18n="proj.loadtest.title">Lastgenerator in C++</h4>
+              <h5 data-i18n="proj.special">Was es besonders macht</h5>
+              <ul>
+                <li data-i18n="proj.loadtest.b1">Eigener Generator ohne Libraries (feste Rate, epoll, keep-alive)</li>
+                <li data-i18n="proj.loadtest.b2">200 Endpunkte, 101 unter Last</li>
+                <li data-i18n="proj.loadtest.b3">„check“ vor jeder größeren Änderung (keine 5xx, jedes p95-Budget)</li>
+                <li data-i18n="proj.loadtest.result">Ergebnis: [KEVIN: X req/s auf Laptop, 1 Instanz] → Ziel: 50k User × 1 Klick/30 s ≈ 1.667 req/s → [KEVIN: n Instanzen]</li>
+                <li data-i18n="proj.loadtest.before">Vorher/Nachher: Admin-Route 34 MB → [KEVIN: neue Größe] pro Aufruf; Chat-500er → [KEVIN: neue Zahl]</li>
+              </ul>
+              <div class="bubble">
+                <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
+                <p data-i18n="proj.loadtest.annoyed">bcrypt beim Login blockierte den Thread-Pool und bremste alle anderen Routen mit; eine Admin-Route lieferte 34 MB pro Aufruf.</p>
+              </div>
+            </div>
+          </article>
+        </section>
+        <div class="proj-grid">
+          <article class="proj proj--wide">
+            <div class="proj-dg" data-dg="tschobbo"><noscript><p data-i18n="dg.tschobbo">Systemdiagramm TschoBBo: Jobbörsen, Scraper, Filter, Anschreiben, Review, Gmail-Entwurf</p></noscript></div>
+            <div class="proj-text">
+              <p class="sec-kicker" data-i18n="proj.tschobbo.kicker">Bewerbungs-Bot</p>
+              <h3>TschoBBo</h3>
+              <h4 data-i18n="proj.special">Was es besonders macht</h4>
+              <ul>
+                <li data-i18n="proj.tschobbo.b1">Scrapt österreichische Jobbörsen, filtert per Regex oder JEV, einem kleinen lokalen Modell</li>
+                <li data-i18n="proj.tschobbo.b2">Schreibt Anschreiben lokal mit llama.cpp und Gemma 4 — keine Cloud</li>
+                <li data-i18n="proj.tschobbo.b3">Versand bleibt bewusst manuell</li>
+                <li data-i18n="proj.tschobbo.b4">Läuft komplett lokal auf [KEVIN: Hardware], [KEVIN: X s pro Anschreiben], [KEVIN: GPU ja/nein].</li>
+              </ul>
+              <div class="bubble">
+                <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
+                <p data-i18n="proj.tschobbo.annoyed">Ich habe viel zu lange am LLM-Filter herumprobiert, obwohl klar war, dass er für eine Aufgabe zu langsam ist, die ein Regex in Sekunden löst. Die Lehre habe ich mitgenommen: das Sprachmodell nur dort einsetzen, wo es wirklich etwas bringt — beim Anschreiben, nicht beim Filtern.</p>
+              </div>
+              <a class="proj-link" href="https://github.com/Saos-EBB/JoBBoT" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+          <!-- Web-Labs: slim card without a pipeline -->
+          <article class="proj proj--slim">
+            <div class="proj-text">
+              <h3>Web-Labs</h3>
+              <ul>
+                <li><b>less adhd</b> (Dark Mode): <span data-i18n="proj.labs.less">[KEVIN: welches Limit getestet, was gelernt – 1 Zeile] [KEVIN: Link]</span></li>
+                <li><b>adhd active</b> (Blue Theme): <span data-i18n="proj.labs.active">[KEVIN: welches Limit getestet, was gelernt – 1 Zeile] [KEVIN: Link]</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="proj proj--left">
+            <div class="proj-dg" data-dg="oskalizer"><noscript><p data-i18n="dg.oskalizer">Systemdiagramm Oskalizer: Tastatur + Maus, Oskalizer, Vollbild, Piper TTS</p></noscript></div>
+            <div class="proj-text">
+              <p class="sec-kicker" data-i18n="proj.oskalizer.kicker">Tastatur-Spielplatz für meinen Sohn</p>
+              <h3>Oskalizer</h3>
+              <h4 data-i18n="proj.special">Was es besonders macht</h4>
+              <ul>
+                <li data-i18n="proj.oskalizer.b1">Tastatur und Maus werden exklusiv übernommen: er hämmert, das System bleibt unangetastet</li>
+                <li data-i18n="proj.oskalizer.b2">Erst bunte Kleckse, jetzt Buchstaben mit Tier und Stimme: „A wie Affe“</li>
+                <li data-i18n="proj.oskalizer.b3">Modus Tippen: er schreibt, Enter liest es ihm vor</li>
+              </ul>
+              <div class="bubble">
+                <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
+                <p data-i18n="proj.oskalizer.annoyed">Gehämmert wird schneller, als eine Stimme sprechen kann. Die Sprache wird pro Taste in einem eigenen Thread berechnet, jeder Auftrag bekommt eine Nummer, und was veraltet ist, wird verworfen — sonst hinkt der Ton dem Kind hinterher.</p>
+              </div>
+            </div>
+          </article>
+          <article class="proj proj--right">
+            <div class="proj-dg" data-dg="aniscript"><noscript><p data-i18n="dg.aniscript">Systemdiagramm AniScript: Streaming-Seite, ScriptCat, Autoplay, Intro-Skip, Fortschritt</p></noscript></div>
+            <div class="proj-text">
+              <p class="sec-kicker" data-i18n="proj.aniscript.kicker">Userscript (adaptiert, dann neu geschrieben)</p>
+              <h3>AniScript</h3>
+              <h4 data-i18n="proj.special">Was es besonders macht</h4>
+              <ul>
+                <li data-i18n="proj.aniscript.b1">Komplett neu geschrieben: ~1000 statt ~5000 Zeilen</li>
+                <li data-i18n="proj.aniscript.b2">Autoplay, Intro-Skip, Auto-nächste-Folge, Skip-Hotkeys, Fortschritt</li>
+                <li data-i18n="proj.aniscript.b3">Jede Debug-Erkenntnis als Kommentar direkt im Code</li>
+              </ul>
+              <div class="bubble">
+                <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
+                <p data-i18n="proj.aniscript.annoyed">Lange ein Render-Bug mit Darstellungsfehlern — Ursache war nicht das Script, sondern der Userscript-Manager unter Braves Umstieg von Manifest V2 auf V3. Der Wechsel von Violentmonkey zu ScriptCat hat's behoben, das mit MV3 sauber zurechtkam.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="sec why" id="warum" aria-labelledby="why-title">
+        <header class="sec-head">
+          <span data-holo="学"></span>
+          <div>
+            <p class="sec-kicker">学 · manabu · <span data-i18n="why.kicker">lernen</span></p>
+            <h2 id="why-title" data-i18n="why.title">Warum ich baue</h2>
+          </div>
+        </header>
+        <div class="why-lines">
+          <p class="why-line" data-i18n="why.1">Ich liebe es, wenn Entscheidungen aufeinander aufbauen und trotzdem zusammenpassen müssen.</p>
+          <p class="why-line" data-i18n="why.2">Ich kämpfe mich in Themen rein, von denen ich gestern noch keinen Plan hatte.</p>
+          <p class="why-line" data-i18n="why.3">Und ich hole 100 ms raus, obwohl's keiner merkt, oder breche nach einer Pause mein eigenes System und mache es besser.</p>
+        </div>
+      </section>
+
+      <section class="sec contact" id="kontakt" aria-labelledby="contact-title">
+        <header class="sec-head">
+          <span data-holo="話"></span>
+          <div>
+            <p class="sec-kicker">話 · hanasu · <span data-i18n="contact.kicker">sprechen</span></p>
+            <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+          </div>
+        </header>
+        <div class="contact-body">
+          <div class="contact-offer">
+            <p data-i18n="contact.offer">Was ich für dich bauen kann: Plattformen auf Basis von YourBrand · Produktseiten · Automatisierung wie Tschobbo</p>
+            <p data-i18n="contact.demos">Produkt-Demos: [KEVIN: Demo-Links mit je 1 Zeile Beschreibung]</p>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-actions">
+              <a class="contact-mail" href="mailto:kevin.schaberl.work@gmail.com">kevin.schaberl.work<wbr>@gmail.com</a>
+              <a class="hero-cv contact-cv" href="/cv/lebenslauf-kevin-schaberl-dark.pdf" target="_blank" rel="noopener" data-i18n="hero.cv">Lebenslauf (PDF)</a>
+              <a class="contact-gh" href="https://github.com/Saos-EBB" target="_blank" rel="noopener">github.com/Saos-EBB ↗</a>
+            </div>
+            <div class="gitlog" aria-label="Die letzten Commits dieser Seite" data-i18n-attr="aria-label:contact.gitlog">
+              <p class="gitlog-cmd">$ git log -n 10 --no-merges</p>
+              <ol></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
     <footer class="me-bar me-bar--bottom">
       <span class="me-bar-copy">© <a href="https://github.com/saos-ebb" target="_blank" rel="noopener noreferrer">saos</a> / kevin schaberl</span>
-      <nav class="me-bar-mid" aria-label="Mehr">
-        <a href="/legacy"><span class="me-bar-long">[ältere versionen]</span><span class="me-bar-short">[alt]</span></a>
-        <a href="/links"><span class="me-bar-long">[more stuff]</span><span class="me-bar-short">[more]</span></a>
+      <nav class="me-bar-mid" aria-label="Mehr" data-i18n-attr="aria-label:bar.more">
+        <a href="/legacy"><span class="me-bar-long" data-i18n="bar.legacy">[ältere versionen]</span><span class="me-bar-short" data-i18n="bar.legacyShort">[alt]</span></a>
+        <a href="/links"><span class="me-bar-long" data-i18n="bar.links">[more stuff]</span><span class="me-bar-short" data-i18n="bar.linksShort">[more]</span></a>
       </nav>
-      <nav class="me-bar-end" aria-label="Rechtliches">
-        <a href="/datenschutz">[datenschutz]</a>
-        <a href="/impressum">[impressum]</a>
+      <nav class="me-bar-end" aria-label="Rechtliches" data-i18n-attr="aria-label:bar.legal">
+        <a href="/datenschutz" data-i18n="bar.privacy">[datenschutz]</a>
+        <a href="/impressum" data-i18n="bar.imprint">[impressum]</a>
       </nav>
     </footer>
     <script type="module" src="/pages/me/main.ts"></script>
