@@ -1,0 +1,414 @@
+{
+  "meta": {
+    "source": "kev.dev",
+    "commit": "5304a36",
+    "generatedBy": "scripts/graph-kevdev.py",
+    "pageCount": 15
+  },
+  "pages": [
+    {
+      "url": "/adhdActivated",
+      "folder": "pages/adhdActivated",
+      "lab": false
+    },
+    {
+      "url": "/adhdLab",
+      "folder": "pages/labs/adhdLab",
+      "lab": true
+    },
+    {
+      "url": "/ct-look",
+      "folder": "pages/ct-look",
+      "lab": false
+    },
+    {
+      "url": "/datenschutz",
+      "folder": "pages/legal/datenschutz",
+      "lab": false
+    },
+    {
+      "url": "/impressum",
+      "folder": "pages/legal/impressum",
+      "lab": false
+    },
+    {
+      "url": "/legacy",
+      "folder": "pages/legacy",
+      "lab": false
+    },
+    {
+      "url": "/lessAdhd",
+      "folder": "pages/lessAdhd",
+      "lab": false
+    },
+    {
+      "url": "/lessLab",
+      "folder": "pages/labs/lessLab",
+      "lab": true
+    },
+    {
+      "url": "/links",
+      "folder": "pages/links",
+      "lab": false
+    },
+    {
+      "url": "/me",
+      "folder": "pages/me",
+      "lab": false
+    },
+    {
+      "url": "/mockup",
+      "folder": "pages/mockup",
+      "lab": false
+    },
+    {
+      "url": "/notHosted",
+      "folder": "pages/notHosted",
+      "lab": false
+    },
+    {
+      "url": "/saos",
+      "folder": "pages/saos",
+      "lab": false
+    },
+    {
+      "url": "/tryout",
+      "folder": "pages/labs/tryout",
+      "lab": true
+    },
+    {
+      "url": "/yourbrand/",
+      "folder": "pages/yourbrand",
+      "lab": false
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gsap",
+      "label": "gsap",
+      "external": true
+    },
+    {
+      "id": "lenis",
+      "label": "lenis",
+      "external": true
+    },
+    {
+      "id": "pages/me/bars.ts",
+      "label": "bars",
+      "external": false
+    },
+    {
+      "id": "pages/me/contact.ts",
+      "label": "contact",
+      "external": false
+    },
+    {
+      "id": "pages/me/hero.ts",
+      "label": "hero",
+      "external": false
+    },
+    {
+      "id": "pages/me/hokusai.ts",
+      "label": "hokusai",
+      "external": false
+    },
+    {
+      "id": "pages/me/holo.ts",
+      "label": "holo",
+      "external": false
+    },
+    {
+      "id": "pages/me/i18n",
+      "label": "i18n",
+      "external": false
+    },
+    {
+      "id": "pages/me/index.html",
+      "label": "index",
+      "external": false
+    },
+    {
+      "id": "pages/me/journey.ts",
+      "label": "journey",
+      "external": false
+    },
+    {
+      "id": "pages/me/kanji.ts",
+      "label": "kanji",
+      "external": false
+    },
+    {
+      "id": "pages/me/look.ts",
+      "label": "look",
+      "external": false
+    },
+    {
+      "id": "pages/me/main.ts",
+      "label": "main",
+      "external": false
+    },
+    {
+      "id": "pages/me/motion.ts",
+      "label": "motion",
+      "external": false
+    },
+    {
+      "id": "pages/me/numbers.ts",
+      "label": "numbers",
+      "external": false
+    },
+    {
+      "id": "pages/me/panels.ts",
+      "label": "panels",
+      "external": false
+    },
+    {
+      "id": "pages/me/projects.ts",
+      "label": "projects",
+      "external": false
+    },
+    {
+      "id": "pages/me/protect.ts",
+      "label": "protect",
+      "external": false
+    },
+    {
+      "id": "pages/me/reveal.ts",
+      "label": "reveal",
+      "external": false
+    },
+    {
+      "id": "pages/me/scenes.ts",
+      "label": "scenes",
+      "external": false
+    },
+    {
+      "id": "pages/me/smoke.ts",
+      "label": "smoke",
+      "external": false
+    },
+    {
+      "id": "pages/me/why.ts",
+      "label": "why",
+      "external": false
+    },
+    {
+      "id": "pages/me/xray.ts",
+      "label": "xray",
+      "external": false
+    },
+    {
+      "id": "three",
+      "label": "three",
+      "external": true
+    },
+    {
+      "id": "virtual:git-log",
+      "label": "virtual:git-log",
+      "external": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "pages/me/contact.ts",
+      "to": "virtual:git-log",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/hero.ts",
+      "to": "gsap",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/hero.ts",
+      "to": "pages/me/motion.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/index.html",
+      "to": "pages/me/main.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/journey.ts",
+      "to": "pages/me/reveal.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/kanji.ts",
+      "to": "pages/me/i18n",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "gsap",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "lenis",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "pages/me/bars.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "pages/me/contact.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "pages/me/hero.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "pages/me/holo.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "pages/me/i18n",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "pages/me/journey.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "pages/me/kanji.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "pages/me/look.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "pages/me/motion.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "pages/me/projects.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "pages/me/protect.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "pages/me/scenes.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "pages/me/smoke.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/main.ts",
+      "to": "pages/me/why.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/projects.ts",
+      "to": "gsap",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/projects.ts",
+      "to": "pages/me/i18n",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/projects.ts",
+      "to": "pages/me/motion.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/projects.ts",
+      "to": "pages/me/numbers.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/projects.ts",
+      "to": "pages/me/panels.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/projects.ts",
+      "to": "pages/me/reveal.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/projects.ts",
+      "to": "pages/me/xray.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/reveal.ts",
+      "to": "pages/me/motion.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/scenes.ts",
+      "to": "gsap",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/scenes.ts",
+      "to": "pages/me/i18n",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/scenes.ts",
+      "to": "pages/me/motion.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/smoke.ts",
+      "to": "pages/me/hokusai.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/smoke.ts",
+      "to": "pages/me/motion.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/smoke.ts",
+      "to": "three",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/why.ts",
+      "to": "gsap",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/why.ts",
+      "to": "pages/me/motion.ts",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/xray.ts",
+      "to": "gsap",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/xray.ts",
+      "to": "pages/me/i18n",
+      "lazy": false
+    }
+  ]
+}

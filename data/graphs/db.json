@@ -1,0 +1,2778 @@
+{
+  "meta": {
+    "source": "YourBrand",
+    "commit": "d5c628f",
+    "generatedBy": "scripts/graph-db.py",
+    "tableCount": 55,
+    "fkCount": 102,
+    "fkWithoutIndex": 17
+  },
+  "nodes": [
+    {
+      "id": "admin",
+      "label": "Admin",
+      "area": "core",
+      "count": 3,
+      "tables": [
+        {
+          "name": "admin_audit_log",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "admin_audit_log_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_admin_audit_log_created_at",
+              "columns": [
+                "created_at"
+              ],
+              "unique": false
+            }
+          ]
+        },
+        {
+          "name": "admin_tickets",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "admin_tickets_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_admin_tickets_status",
+              "columns": [
+                "status"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_admin_tickets_type",
+              "columns": [
+                "type"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_admin_tickets_user",
+              "columns": [
+                "user_id"
+              ],
+              "unique": false
+            }
+          ]
+        },
+        {
+          "name": "vulnerable_flag_audit",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "idx_vuln_audit_changed",
+              "columns": [
+                "changed_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_vuln_audit_user",
+              "columns": [
+                "user_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "vulnerable_flag_audit_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "label": "Auth",
+      "area": "core",
+      "count": 2,
+      "tables": [
+        {
+          "name": "refresh_tokens",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_refresh_expires",
+              "columns": [
+                "expires_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_refresh_revoked",
+              "columns": [
+                "is_revoked"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_refresh_user",
+              "columns": [
+                "user_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "refresh_tokens_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "uq_refresh_token_hash",
+              "columns": [
+                "token_hash"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "users",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_users_deleted_at",
+              "columns": [
+                "deleted_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_users_exile_until",
+              "columns": [
+                "exile_until"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_users_is_banned",
+              "columns": [
+                "is_banned"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_users_pseudonymized",
+              "columns": [
+                "pseudonymized_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_users_role",
+              "columns": [
+                "role"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_users_vulnerable",
+              "columns": [
+                "vulnerable_flag"
+              ],
+              "unique": false
+            },
+            {
+              "name": "one_owner",
+              "columns": [
+                "role"
+              ],
+              "unique": true
+            },
+            {
+              "name": "uq_users_email_hash",
+              "columns": [
+                "email_search_hash"
+              ],
+              "unique": true
+            },
+            {
+              "name": "uq_users_google_id",
+              "columns": [
+                "google_id_hash"
+              ],
+              "unique": true
+            },
+            {
+              "name": "users_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "users_public_id_key",
+              "columns": [
+                "public_id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "label": "Badge",
+      "area": "hidden",
+      "count": 1,
+      "tables": [
+        {
+          "name": "badges",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "badges_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_badges_beef_id",
+              "columns": [
+                "beef_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_badges_expires_at",
+              "columns": [
+                "expires_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_badges_user_id",
+              "columns": [
+                "user_id"
+              ],
+              "unique": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beef",
+      "label": "Beef",
+      "area": "hidden",
+      "count": 4,
+      "tables": [
+        {
+          "name": "beef_comments",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "beef_comments_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_beef_comments_beef_id",
+              "columns": [
+                "beef_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_beef_comments_user_id",
+              "columns": [
+                "user_id"
+              ],
+              "unique": false
+            }
+          ]
+        },
+        {
+          "name": "beef_games",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "beef_games_beef_id_idx",
+              "columns": [
+                "beef_id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "beef_games_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_beef_games_winner_id",
+              "columns": [
+                "winner_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "uq_beef_games_beef",
+              "columns": [
+                "beef_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "beef_votes",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "beef_votes_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_beef_votes_beef_id",
+              "columns": [
+                "beef_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_beef_votes_voter_id",
+              "columns": [
+                "voter_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "uq_beef_vote",
+              "columns": [
+                "beef_id",
+                "voter_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "beefs",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "beefs_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_beefs_initiator_id",
+              "columns": [
+                "initiator_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_beefs_target_id",
+              "columns": [
+                "target_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_beefs_winner_id",
+              "columns": [
+                "winner_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "uq_beefs_active_pair",
+              "columns": [
+                "LEAST(initiator_id, target_id)",
+                "GREATEST(initiator_id, target_id)"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "label": "Board",
+      "area": "core",
+      "count": 3,
+      "tables": [
+        {
+          "name": "board_posts",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "board_posts_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_board_posts_active",
+              "columns": [
+                "expires_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_board_posts_author",
+              "columns": [
+                "author_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_board_posts_location",
+              "columns": [
+                "location"
+              ],
+              "unique": false
+            }
+          ]
+        },
+        {
+          "name": "board_public_consents",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "board_public_consents_pkey",
+              "columns": [
+                "user_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "board_tears",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "board_tears_pkey",
+              "columns": [
+                "post_id",
+                "user_id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "area": "core",
+      "count": 3,
+      "tables": [
+        {
+          "name": "managed_accounts",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "idx_managed_accounts_caretaker",
+              "columns": [
+                "caretaker_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_managed_accounts_caretaker_id",
+              "columns": [
+                "caretaker_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_managed_accounts_consent_log_id",
+              "columns": [
+                "consent_log_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_managed_accounts_org",
+              "columns": [
+                "org_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "managed_accounts_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "uq_managed_user_caretaker",
+              "columns": [
+                "user_id",
+                "caretaker_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "org_members",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "idx_org_members_user_id",
+              "columns": [
+                "user_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "org_members_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "uq_org_members",
+              "columns": [
+                "org_id",
+                "user_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "organizations",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "idx_organizations_logo_id",
+              "columns": [
+                "logo_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_organizations_owner_user_id",
+              "columns": [
+                "owner_user_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "organizations_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chat",
+      "label": "Chat",
+      "area": "core",
+      "count": 3,
+      "tables": [
+        {
+          "name": "contact_requests",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "contact_requests_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_contact_receiver",
+              "columns": [
+                "receiver_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_contact_status",
+              "columns": [
+                "status"
+              ],
+              "unique": false
+            }
+          ]
+        },
+        {
+          "name": "conversations",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "conversations_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_conv_deleted_a",
+              "columns": [
+                "deleted_at_a"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_conv_deleted_b",
+              "columns": [
+                "deleted_at_b"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_conv_last_msg",
+              "columns": [
+                "last_message_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_conv_user_a",
+              "columns": [
+                "user_a_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_conv_user_b",
+              "columns": [
+                "user_b_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_conversations_contact_request_id",
+              "columns": [
+                "contact_request_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "uq_conversation_users",
+              "columns": [
+                "user_a_id",
+                "user_b_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "messages",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_messages_flagged_by",
+              "columns": [
+                "flagged_by"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_messages_media_id",
+              "columns": [
+                "media_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_msg_conversation",
+              "columns": [
+                "conversation_id",
+                "sent_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_msg_deleted",
+              "columns": [
+                "deleted_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_msg_flagged",
+              "columns": [
+                "flagged"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_msg_sender",
+              "columns": [
+                "sender_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_msg_unread",
+              "columns": [
+                "read_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "messages_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coin",
+      "label": "Coin",
+      "area": "hidden",
+      "count": 2,
+      "tables": [
+        {
+          "name": "coin_transactions",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "coin_transactions_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_coin_transactions_beef_id",
+              "columns": [
+                "beef_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_coin_transactions_user_id",
+              "columns": [
+                "user_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "uq_coin_transactions_idempotency_key",
+              "columns": [
+                "idempotency_key"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "user_coin_balance",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "user_coin_balance_pkey",
+              "columns": [
+                "user_id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matching",
+      "label": "Matching",
+      "area": "core",
+      "count": 2,
+      "tables": [
+        {
+          "name": "matches",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_matches_conversation_id",
+              "columns": [
+                "conversation_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_matches_user_a",
+              "columns": [
+                "user_a_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_matches_user_b",
+              "columns": [
+                "user_b_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "matches_pair_unique",
+              "columns": [
+                "user_a_id",
+                "user_b_id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "matches_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "swipes",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_swipes_swiped_action",
+              "columns": [
+                "swiped_id",
+                "action"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_swipes_swiper_at",
+              "columns": [
+                "swiper_id",
+                "swiped_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "swipes_pair_unique",
+              "columns": [
+                "swiper_id",
+                "swiped_id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "swipes_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "label": "Media",
+      "area": "core",
+      "count": 1,
+      "tables": [
+        {
+          "name": "media_uploads",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_media_deleted",
+              "columns": [
+                "deleted_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_media_moderation",
+              "columns": [
+                "moderation_status"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_media_uploader",
+              "columns": [
+                "uploaded_by"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_media_uploads_file_url",
+              "columns": [
+                "file_url"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_media_uploads_needs_review",
+              "columns": [
+                "needs_review"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_media_uploads_pending_queue",
+              "columns": [
+                "uploaded_at",
+                "id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_media_uploads_reviewed_by",
+              "columns": [
+                "reviewed_by"
+              ],
+              "unique": false
+            },
+            {
+              "name": "media_uploads_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moderation",
+      "label": "Moderation",
+      "area": "core",
+      "count": 4,
+      "tables": [
+        {
+          "name": "profanity_flags",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "idx_profanity_flags_user_time",
+              "columns": [
+                "user_id",
+                "flagged_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "profanity_flags_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "profanity_words",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "idx_profanity_words_added_by",
+              "columns": [
+                "added_by"
+              ],
+              "unique": false
+            },
+            {
+              "name": "profanity_words_pkey",
+              "columns": [
+                "word"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "reports",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_reports_message_id",
+              "columns": [
+                "message_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_reports_reported",
+              "columns": [
+                "reported_user_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_reports_reporter_id",
+              "columns": [
+                "reporter_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_reports_reviewed_by",
+              "columns": [
+                "reviewed_by"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_reports_status",
+              "columns": [
+                "status"
+              ],
+              "unique": false
+            },
+            {
+              "name": "reports_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "strikes",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_strikes_expires",
+              "columns": [
+                "expires_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_strikes_issued_by",
+              "columns": [
+                "issued_by"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_strikes_report_id",
+              "columns": [
+                "report_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_strikes_user",
+              "columns": [
+                "user_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "strikes_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "label": "Notifications",
+      "area": "core",
+      "count": 2,
+      "tables": [
+        {
+          "name": "notification_settings",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "notification_settings_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "uq_notification_settings_user",
+              "columns": [
+                "user_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "notifications",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_notif_user_feed",
+              "columns": [
+                "user_id",
+                "is_read",
+                "created_at",
+                "id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_notif_user_unread",
+              "columns": [
+                "user_id",
+                "is_read"
+              ],
+              "unique": false
+            },
+            {
+              "name": "notifications_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "label": "Payment",
+      "area": "core",
+      "count": 2,
+      "tables": [
+        {
+          "name": "payment_logs",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_payment_logs_subscription_id",
+              "columns": [
+                "subscription_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_payment_logs_user_id",
+              "columns": [
+                "user_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "payment_logs_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "subscriptions",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_sub_expires",
+              "columns": [
+                "expires_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_sub_status",
+              "columns": [
+                "status"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_sub_user",
+              "columns": [
+                "user_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "subscriptions_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "uq_sub_checkout_session",
+              "columns": [
+                "checkout_session_id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "uq_sub_shop_code",
+              "columns": [
+                "provider_subscription_id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "label": "Profile",
+      "area": "core",
+      "count": 8,
+      "tables": [
+        {
+          "name": "agb_versions",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "agb_versions_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "uq_agb_version_type",
+              "columns": [
+                "version",
+                "type"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "blocks",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "blocks_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_blocks_blocked",
+              "columns": [
+                "blocked_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_blocks_blocker",
+              "columns": [
+                "blocker_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "uq_block",
+              "columns": [
+                "blocker_id",
+                "blocked_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "cities",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "cities_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_cities_country",
+              "columns": [
+                "country"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_cities_name",
+              "columns": [
+                "to_tsvector('simple'::regconfig, (name)::text)"
+              ],
+              "unique": false
+            }
+          ]
+        },
+        {
+          "name": "consent_logs",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "consent_logs_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "idx_consent_logs_agb_version_id",
+              "columns": [
+                "agb_version_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_consent_user",
+              "columns": [
+                "user_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "uq_consent_user_version",
+              "columns": [
+                "user_id",
+                "agb_version_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "interests",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "interests_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "uq_interests_name_de",
+              "columns": [
+                "name_de"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "profile_sensitive_data",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_profile_sensitive_consent_id",
+              "columns": [
+                "consent_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_sensitive_user",
+              "columns": [
+                "user_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_sensitive_visible",
+              "columns": [
+                "disability_visible"
+              ],
+              "unique": false
+            },
+            {
+              "name": "profile_sensitive_data_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "uq_sensitive_user",
+              "columns": [
+                "user_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "profiles",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_profiles_audio_id",
+              "columns": [
+                "audio_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_profiles_city",
+              "columns": [
+                "city"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_profiles_last_active_at",
+              "columns": [
+                "last_active_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_profiles_location",
+              "columns": [
+                "location"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_profiles_photo_id",
+              "columns": [
+                "photo_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_profiles_published",
+              "columns": [
+                "is_published"
+              ],
+              "unique": false
+            },
+            {
+              "name": "profiles_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "uq_profiles_nickname",
+              "columns": [
+                "nickname"
+              ],
+              "unique": true
+            },
+            {
+              "name": "uq_profiles_user",
+              "columns": [
+                "user_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "user_interests",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_user_interests_interest_id",
+              "columns": [
+                "interest_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_user_interests_user",
+              "columns": [
+                "user_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "uq_user_interest",
+              "columns": [
+                "user_id",
+                "interest_id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "user_interests_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "label": "Shop",
+      "area": "core",
+      "count": 11,
+      "tables": [
+        {
+          "name": "shop_case_messages",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "idx_shop_case_messages_case",
+              "columns": [
+                "case_id",
+                "created_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "shop_case_messages_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "shop_cases",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "idx_shop_cases_open",
+              "columns": [
+                "due_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_shop_cases_opened_by",
+              "columns": [
+                "opened_by",
+                "created_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_shop_cases_order",
+              "columns": [
+                "order_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "shop_cases_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "shop_cases_stripe_dispute_id_key",
+              "columns": [
+                "stripe_dispute_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "shop_codes",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "idx_shop_codes_free",
+              "columns": [
+                "product_id",
+                "created_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_shop_codes_item",
+              "columns": [
+                "order_item_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "shop_codes_code_hash_key",
+              "columns": [
+                "code_hash"
+              ],
+              "unique": true
+            },
+            {
+              "name": "shop_codes_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "shop_invoice_counters",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "shop_invoice_counters_pkey",
+              "columns": [
+                "year"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "shop_invoices",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "shop_invoices_invoice_number_key",
+              "columns": [
+                "invoice_number"
+              ],
+              "unique": true
+            },
+            {
+              "name": "shop_invoices_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "shop_invoices_stripe_refund_id_key",
+              "columns": [
+                "stripe_refund_id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "uq_shop_invoices_order",
+              "columns": [
+                "order_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "shop_order_events",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "idx_shop_order_events_order",
+              "columns": [
+                "order_id",
+                "id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "shop_order_events_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "shop_order_items",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "idx_shop_order_items_order",
+              "columns": [
+                "order_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_shop_order_items_product",
+              "columns": [
+                "product_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "shop_order_items_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "shop_orders",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "idx_shop_orders_card",
+              "columns": [
+                "card_fingerprint",
+                "created_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_shop_orders_held",
+              "columns": [
+                "decide_by"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_shop_orders_status",
+              "columns": [
+                "status",
+                "created_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_shop_orders_user",
+              "columns": [
+                "user_id",
+                "created_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "shop_orders_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "shop_orders_stripe_payment_intent_id_key",
+              "columns": [
+                "stripe_payment_intent_id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "shop_orders_stripe_session_id_key",
+              "columns": [
+                "stripe_session_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "shop_products",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "idx_shop_products_category",
+              "columns": [
+                "category"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_shop_products_created",
+              "columns": [
+                "created_at"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_shop_products_fulfillment",
+              "columns": [
+                "fulfillment"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_shop_products_price",
+              "columns": [
+                "price_cents"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_shop_products_rating",
+              "columns": [
+                "rating_avg"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_shop_products_title_trgm",
+              "columns": [
+                "gin_trgm_ops"
+              ],
+              "unique": false
+            },
+            {
+              "name": "shop_products_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            },
+            {
+              "name": "shop_products_sku_key",
+              "columns": [
+                "sku"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "shop_reviews",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "shop_reviews_pkey",
+              "columns": [
+                "product_id",
+                "user_id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "shop_user_blocks",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "shop_user_blocks_pkey",
+              "columns": [
+                "user_id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "label": "System",
+      "area": "other",
+      "count": 1,
+      "tables": [
+        {
+          "name": "typeorm_migrations",
+          "entity": false,
+          "indexes": [
+            {
+              "name": "PK_bb2f075707dd300ba86d0208923",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "system-settings",
+      "label": "System-settings",
+      "area": "core",
+      "count": 1,
+      "tables": [
+        {
+          "name": "system_settings",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_system_settings_updated_by",
+              "columns": [
+                "updated_by"
+              ],
+              "unique": false
+            },
+            {
+              "name": "system_settings_pkey",
+              "columns": [
+                "key"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teeth",
+      "label": "Teeth",
+      "area": "hidden",
+      "count": 2,
+      "tables": [
+        {
+          "name": "teeth",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_teeth_beef_id",
+              "columns": [
+                "beef_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_teeth_from_user_id",
+              "columns": [
+                "from_user_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "idx_teeth_owner_id",
+              "columns": [
+                "owner_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "teeth_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        },
+        {
+          "name": "tooth_chains",
+          "entity": true,
+          "indexes": [
+            {
+              "name": "idx_tooth_chains_user_id",
+              "columns": [
+                "user_id"
+              ],
+              "unique": false
+            },
+            {
+              "name": "tooth_chains_pkey",
+              "columns": [
+                "id"
+              ],
+              "unique": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "admin",
+      "to": "auth",
+      "count": 2,
+      "unindexed": 0
+    },
+    {
+      "from": "badge",
+      "to": "auth",
+      "count": 1,
+      "unindexed": 0
+    },
+    {
+      "from": "badge",
+      "to": "beef",
+      "count": 1,
+      "unindexed": 0
+    },
+    {
+      "from": "beef",
+      "to": "auth",
+      "count": 6,
+      "unindexed": 0
+    },
+    {
+      "from": "board",
+      "to": "auth",
+      "count": 3,
+      "unindexed": 1
+    },
+    {
+      "from": "board",
+      "to": "chat",
+      "count": 1,
+      "unindexed": 1
+    },
+    {
+      "from": "care",
+      "to": "auth",
+      "count": 4,
+      "unindexed": 0
+    },
+    {
+      "from": "care",
+      "to": "media",
+      "count": 1,
+      "unindexed": 0
+    },
+    {
+      "from": "care",
+      "to": "profile",
+      "count": 1,
+      "unindexed": 0
+    },
+    {
+      "from": "chat",
+      "to": "auth",
+      "count": 6,
+      "unindexed": 1
+    },
+    {
+      "from": "chat",
+      "to": "media",
+      "count": 1,
+      "unindexed": 0
+    },
+    {
+      "from": "coin",
+      "to": "auth",
+      "count": 2,
+      "unindexed": 0
+    },
+    {
+      "from": "coin",
+      "to": "beef",
+      "count": 1,
+      "unindexed": 0
+    },
+    {
+      "from": "matching",
+      "to": "auth",
+      "count": 4,
+      "unindexed": 0
+    },
+    {
+      "from": "matching",
+      "to": "chat",
+      "count": 1,
+      "unindexed": 0
+    },
+    {
+      "from": "media",
+      "to": "auth",
+      "count": 2,
+      "unindexed": 0
+    },
+    {
+      "from": "moderation",
+      "to": "auth",
+      "count": 7,
+      "unindexed": 0
+    },
+    {
+      "from": "moderation",
+      "to": "chat",
+      "count": 1,
+      "unindexed": 0
+    },
+    {
+      "from": "notifications",
+      "to": "auth",
+      "count": 2,
+      "unindexed": 0
+    },
+    {
+      "from": "payment",
+      "to": "auth",
+      "count": 2,
+      "unindexed": 0
+    },
+    {
+      "from": "profile",
+      "to": "auth",
+      "count": 6,
+      "unindexed": 0
+    },
+    {
+      "from": "profile",
+      "to": "media",
+      "count": 2,
+      "unindexed": 0
+    },
+    {
+      "from": "shop",
+      "to": "auth",
+      "count": 16,
+      "unindexed": 13
+    },
+    {
+      "from": "system-settings",
+      "to": "auth",
+      "count": 1,
+      "unindexed": 0
+    },
+    {
+      "from": "teeth",
+      "to": "auth",
+      "count": 3,
+      "unindexed": 0
+    },
+    {
+      "from": "teeth",
+      "to": "beef",
+      "count": 1,
+      "unindexed": 0
+    }
+  ],
+  "fks": [
+    {
+      "from": "admin_tickets",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "badges",
+      "column": "beef_id",
+      "to": "beefs",
+      "indexed": true
+    },
+    {
+      "from": "badges",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "beef_comments",
+      "column": "beef_id",
+      "to": "beefs",
+      "indexed": true
+    },
+    {
+      "from": "beef_comments",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "beef_games",
+      "column": "beef_id",
+      "to": "beefs",
+      "indexed": true
+    },
+    {
+      "from": "beef_games",
+      "column": "winner_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "beef_votes",
+      "column": "beef_id",
+      "to": "beefs",
+      "indexed": true
+    },
+    {
+      "from": "beef_votes",
+      "column": "voter_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "beefs",
+      "column": "initiator_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "beefs",
+      "column": "target_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "beefs",
+      "column": "winner_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "blocks",
+      "column": "blocked_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "blocks",
+      "column": "blocker_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "board_posts",
+      "column": "author_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "board_public_consents",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "board_tears",
+      "column": "contact_request_id",
+      "to": "contact_requests",
+      "indexed": false
+    },
+    {
+      "from": "board_tears",
+      "column": "post_id",
+      "to": "board_posts",
+      "indexed": true
+    },
+    {
+      "from": "board_tears",
+      "column": "user_id",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "coin_transactions",
+      "column": "beef_id",
+      "to": "beefs",
+      "indexed": true
+    },
+    {
+      "from": "coin_transactions",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "consent_logs",
+      "column": "agb_version_id",
+      "to": "agb_versions",
+      "indexed": true
+    },
+    {
+      "from": "consent_logs",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "contact_requests",
+      "column": "receiver_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "contact_requests",
+      "column": "sender_id",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "conversations",
+      "column": "contact_request_id",
+      "to": "contact_requests",
+      "indexed": true
+    },
+    {
+      "from": "conversations",
+      "column": "user_a_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "conversations",
+      "column": "user_b_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "managed_accounts",
+      "column": "caretaker_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "managed_accounts",
+      "column": "consent_log_id",
+      "to": "consent_logs",
+      "indexed": true
+    },
+    {
+      "from": "managed_accounts",
+      "column": "org_id",
+      "to": "organizations",
+      "indexed": true
+    },
+    {
+      "from": "managed_accounts",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "matches",
+      "column": "conversation_id",
+      "to": "conversations",
+      "indexed": true
+    },
+    {
+      "from": "matches",
+      "column": "user_a_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "matches",
+      "column": "user_b_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "media_uploads",
+      "column": "reviewed_by",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "media_uploads",
+      "column": "uploaded_by",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "messages",
+      "column": "conversation_id",
+      "to": "conversations",
+      "indexed": true
+    },
+    {
+      "from": "messages",
+      "column": "flagged_by",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "messages",
+      "column": "media_id",
+      "to": "media_uploads",
+      "indexed": true
+    },
+    {
+      "from": "messages",
+      "column": "sender_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "notification_settings",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "notifications",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "org_members",
+      "column": "org_id",
+      "to": "organizations",
+      "indexed": true
+    },
+    {
+      "from": "org_members",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "organizations",
+      "column": "logo_id",
+      "to": "media_uploads",
+      "indexed": true
+    },
+    {
+      "from": "organizations",
+      "column": "owner_user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "payment_logs",
+      "column": "subscription_id",
+      "to": "subscriptions",
+      "indexed": true
+    },
+    {
+      "from": "payment_logs",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "profanity_flags",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "profanity_words",
+      "column": "added_by",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "profile_sensitive_data",
+      "column": "consent_id",
+      "to": "consent_logs",
+      "indexed": true
+    },
+    {
+      "from": "profile_sensitive_data",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "profiles",
+      "column": "audio_id",
+      "to": "media_uploads",
+      "indexed": true
+    },
+    {
+      "from": "profiles",
+      "column": "photo_id",
+      "to": "media_uploads",
+      "indexed": true
+    },
+    {
+      "from": "profiles",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "refresh_tokens",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "reports",
+      "column": "message_id",
+      "to": "messages",
+      "indexed": true
+    },
+    {
+      "from": "reports",
+      "column": "reported_user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "reports",
+      "column": "reporter_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "reports",
+      "column": "reviewed_by",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "shop_case_messages",
+      "column": "author_id",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "shop_case_messages",
+      "column": "case_id",
+      "to": "shop_cases",
+      "indexed": true
+    },
+    {
+      "from": "shop_cases",
+      "column": "against_user_id",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "shop_cases",
+      "column": "assigned_to",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "shop_cases",
+      "column": "opened_by",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "shop_cases",
+      "column": "order_id",
+      "to": "shop_orders",
+      "indexed": true
+    },
+    {
+      "from": "shop_cases",
+      "column": "resolved_by",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "shop_cases",
+      "column": "seller_id",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "shop_codes",
+      "column": "order_item_id",
+      "to": "shop_order_items",
+      "indexed": true
+    },
+    {
+      "from": "shop_codes",
+      "column": "product_id",
+      "to": "shop_products",
+      "indexed": true
+    },
+    {
+      "from": "shop_codes",
+      "column": "redeemed_by",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "shop_codes",
+      "column": "revoked_by",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "shop_invoices",
+      "column": "corrects_invoice_id",
+      "to": "shop_invoices",
+      "indexed": false
+    },
+    {
+      "from": "shop_invoices",
+      "column": "order_id",
+      "to": "shop_orders",
+      "indexed": true
+    },
+    {
+      "from": "shop_order_events",
+      "column": "actor_id",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "shop_order_events",
+      "column": "order_id",
+      "to": "shop_orders",
+      "indexed": true
+    },
+    {
+      "from": "shop_order_items",
+      "column": "order_id",
+      "to": "shop_orders",
+      "indexed": true
+    },
+    {
+      "from": "shop_order_items",
+      "column": "product_id",
+      "to": "shop_products",
+      "indexed": true
+    },
+    {
+      "from": "shop_order_items",
+      "column": "seller_id",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "shop_orders",
+      "column": "decided_by",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "shop_orders",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "shop_products",
+      "column": "seller_id",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "shop_reviews",
+      "column": "product_id",
+      "to": "shop_products",
+      "indexed": true
+    },
+    {
+      "from": "shop_reviews",
+      "column": "user_id",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "shop_user_blocks",
+      "column": "blocked_by",
+      "to": "users",
+      "indexed": false
+    },
+    {
+      "from": "shop_user_blocks",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "strikes",
+      "column": "issued_by",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "strikes",
+      "column": "report_id",
+      "to": "reports",
+      "indexed": true
+    },
+    {
+      "from": "strikes",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "subscriptions",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "swipes",
+      "column": "swiped_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "swipes",
+      "column": "swiper_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "system_settings",
+      "column": "updated_by",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "teeth",
+      "column": "beef_id",
+      "to": "beefs",
+      "indexed": true
+    },
+    {
+      "from": "teeth",
+      "column": "from_user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "teeth",
+      "column": "owner_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "tooth_chains",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "user_coin_balance",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "user_interests",
+      "column": "interest_id",
+      "to": "interests",
+      "indexed": true
+    },
+    {
+      "from": "user_interests",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    },
+    {
+      "from": "vulnerable_flag_audit",
+      "column": "user_id",
+      "to": "users",
+      "indexed": true
+    }
+  ]
+}

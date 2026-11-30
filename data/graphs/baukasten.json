@@ -1,0 +1,1244 @@
+{
+  "meta": {
+    "source": "YourBrand",
+    "commit": "d5c628f",
+    "generatedBy": "scripts/graph-baukasten.py",
+    "routeCount": 198,
+    "underLoadCount": 100,
+    "loadtestEntries": 101
+  },
+  "nodes": [
+    {
+      "id": "admin",
+      "label": "Admin",
+      "count": 31,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/admins",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/conversations",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/dashboard/admin-stats",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/dashboard/analytics",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/dashboard/stats",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/dashboard/user-stats",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/admin/media/:id/approve",
+          "underLoad": false
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/admin/media/:id/reject",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/media/pending",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/owner/cash-transactions",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/owner/coin-transactions",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/profanity",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/profanity",
+          "underLoad": false
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/admin/profanity/:word",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/reports",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/admin/reports/:id",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/settings",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/admin/settings/:key",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/strikes",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/strikes",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/tickets",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/admin/tickets/:id/status",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/users",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/admin/users/:id/ban",
+          "underLoad": false
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/admin/users/:id/email",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/users/:id/export",
+          "underLoad": false
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/admin/users/:id/role",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/users/:id/send-password-reset",
+          "underLoad": false
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/admin/users/:id/unban",
+          "underLoad": false
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/admin/users/:id/vulnerable-flag",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/users/create",
+          "underLoad": false
+        }
+      ]
+    },
+    {
+      "id": "app",
+      "label": "App",
+      "count": 3,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/health",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/ready",
+          "underLoad": false
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "label": "Auth",
+      "count": 13,
+      "routes": [
+        {
+          "method": "DELETE",
+          "path": "/api/v1/auth/account",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/agb-versions",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/auth/change-email",
+          "underLoad": false
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/auth/change-password",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/consent",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/forgot-password",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/login",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/logout",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/refresh",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/register",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/auth/reset-password",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/verify",
+          "underLoad": false
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "label": "Badge",
+      "count": 1,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/badge/mine",
+          "underLoad": true
+        }
+      ]
+    },
+    {
+      "id": "beef",
+      "label": "Beef",
+      "count": 21,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/beef",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hidden/beef",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/beef/:id",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/hidden/beef/:id/approve",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hidden/beef/:id/comment",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/beef/:id/comments",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/beef/:id/game",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hidden/beef/:id/game/move",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hidden/beef/:id/game/ready",
+          "underLoad": false
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/hidden/beef/:id/reject",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hidden/beef/:id/respond",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hidden/beef/:id/vote",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/beef/:id/votes",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hidden/beef/dev/quick-fight",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hidden/beef/exile/leave",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/beef/exile/status",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/beef/highscore",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/beef/incoming",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/beef/my-active",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/beef/pending",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/beef/public",
+          "underLoad": true
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "label": "Board",
+      "count": 7,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/board",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/board",
+          "underLoad": true
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/board/:id",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/board/:id",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/board/:id/tear",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/board/consent",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/board/public",
+          "underLoad": true
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "label": "Care",
+      "count": 11,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/care/approvals",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/care/approvals/:id",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/care/clients",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/care/clients",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/care/clients/:userId/conversations",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/care/clients/:userId/conversations/:conversationId/messages",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/care/clients/:userId/protection",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/care/helpers",
+          "underLoad": true
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/care/helpers/:id",
+          "underLoad": false
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/care/helpers/:id",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/care/helpers/:id/accept",
+          "underLoad": false
+        }
+      ]
+    },
+    {
+      "id": "chat",
+      "label": "Chat",
+      "count": 13,
+      "routes": [
+        {
+          "method": "DELETE",
+          "path": "/api/v1/chat/connections/:userId",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/chat/conversations",
+          "underLoad": true
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/chat/conversations/:id",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/chat/conversations/:id",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/chat/conversations/:id/messages",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/chat/conversations/:id/messages",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/chat/conversations/partners",
+          "underLoad": true
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/chat/messages/:id",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/chat/requests",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/chat/requests/:id/accept",
+          "underLoad": false
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/chat/requests/:id/decline",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/chat/requests/incoming",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/chat/requests/outgoing",
+          "underLoad": true
+        }
+      ]
+    },
+    {
+      "id": "cities",
+      "label": "Cities",
+      "count": 1,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/cities/search",
+          "underLoad": true
+        }
+      ]
+    },
+    {
+      "id": "coin",
+      "label": "Coin",
+      "count": 4,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/coin/balance",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hidden/coin/confirm",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hidden/coin/purchase",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hidden/coin/test-purchase",
+          "underLoad": true
+        }
+      ]
+    },
+    {
+      "id": "gdpr",
+      "label": "Gdpr",
+      "count": 1,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/gdpr/export",
+          "underLoad": false
+        }
+      ]
+    },
+    {
+      "id": "matching",
+      "label": "Matching",
+      "count": 4,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/discover/deck",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/discover/matches",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/discover/swipe",
+          "underLoad": true
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/discover/swipes",
+          "underLoad": false
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "label": "Media",
+      "count": 2,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/media/file/*",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/media/upload/profile-photo",
+          "underLoad": false
+        }
+      ]
+    },
+    {
+      "id": "moderation",
+      "label": "Moderation",
+      "count": 7,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/moderation/reports",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/moderation/reports",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/moderation/reports/:id",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/moderation/reports/:id/review",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/moderation/strikes",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/moderation/strikes",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/moderation/wordlist",
+          "underLoad": true
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "label": "Notifications",
+      "count": 6,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/notifications",
+          "underLoad": true
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/notifications/:id",
+          "underLoad": false
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/notifications/:id/read",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/notifications/read-all",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/notifications/settings",
+          "underLoad": true
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/notifications/settings",
+          "underLoad": true
+        }
+      ]
+    },
+    {
+      "id": "org",
+      "label": "Org",
+      "count": 5,
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/api/v1/orgs",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orgs/:id",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/orgs/:id/members",
+          "underLoad": false
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/orgs/:id/members/:userId",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orgs/mine",
+          "underLoad": true
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "label": "Payment",
+      "count": 5,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/payment/logs",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/payment/subscriptions",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/payment/subscriptions",
+          "underLoad": false
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/payment/subscriptions/:id",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/payment/webhook",
+          "underLoad": false
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "label": "Profile",
+      "count": 19,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/profile/:nickname",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/profile/:nickname/interests",
+          "underLoad": true
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/profile/audio",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/profile/audio",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/profile/interests",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/profile/me",
+          "underLoad": true
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/profile/me",
+          "underLoad": true
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/profile/me/block/:userId",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/profile/me/block/:userId",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/profile/me/blocks",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/profile/me/consent/sensitive-data",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/profile/me/interests",
+          "underLoad": true
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/profile/me/interests/:interestId",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/profile/me/interests/:interestId",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/profile/me/interests/:interestId",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/profile/me/publish",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/profile/me/sensitive-data",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/profile/search",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/profile/user/:userId",
+          "underLoad": true
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "label": "Setup",
+      "count": 2,
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/api/v1/setup",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/setup/status",
+          "underLoad": true
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "label": "Shop",
+      "count": 34,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/shop/attention",
+          "underLoad": true
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/v1/admin/shop/blocks/:userId",
+          "underLoad": false
+        },
+        {
+          "method": "PUT",
+          "path": "/api/v1/admin/shop/blocks/:userId",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/shop/cases",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/shop/cases/:id",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/shop/cases/:id/messages",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/shop/cases/:id/resolve",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/shop/invoices/:id/pdf",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/shop/orders",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/shop/orders/:id",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/shop/orders/:id/approve",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/shop/orders/:id/invoices",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/shop/orders/:id/progress",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/shop/orders/:id/refund",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/shop/orders/:id/reject",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/shop/orders/:id/report",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/shop/products",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/shop/products",
+          "underLoad": false
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/admin/shop/products/:id",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/shop/products/:id/codes",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/admin/shop/products/import",
+          "underLoad": false
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/shop/cases/:id/messages",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/shop/checkout",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/shop/invoices/:id/pdf",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/shop/orders",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/shop/orders/:id",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/shop/orders/:id/cases",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/shop/orders/:id/cases",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/shop/orders/:id/invoices",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/shop/products",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/shop/products/:id",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/shop/products/:id/reviews",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/shop/redeem",
+          "underLoad": false
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/shop/settings",
+          "underLoad": true
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "label": "Support",
+      "count": 1,
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/api/v1/support/contact",
+          "underLoad": false
+        }
+      ]
+    },
+    {
+      "id": "system-settings",
+      "label": "System Settings",
+      "count": 2,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/system-settings/prices",
+          "underLoad": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/system-settings/prices",
+          "underLoad": false
+        }
+      ]
+    },
+    {
+      "id": "teeth",
+      "label": "Teeth",
+      "count": 3,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/teeth",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/hidden/teeth/chains",
+          "underLoad": true
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/hidden/teeth/transform",
+          "underLoad": false
+        }
+      ]
+    },
+    {
+      "id": "tenant",
+      "label": "Tenant",
+      "count": 2,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/api/v1/tenant",
+          "underLoad": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/tenant/asset/:name",
+          "underLoad": false
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "admin",
+      "to": "chat"
+    },
+    {
+      "from": "admin",
+      "to": "moderation"
+    },
+    {
+      "from": "admin",
+      "to": "notifications"
+    },
+    {
+      "from": "admin",
+      "to": "system-settings"
+    },
+    {
+      "from": "beef",
+      "to": "coin"
+    },
+    {
+      "from": "beef",
+      "to": "notifications"
+    },
+    {
+      "from": "beef",
+      "to": "system-settings"
+    },
+    {
+      "from": "board",
+      "to": "moderation"
+    },
+    {
+      "from": "care",
+      "to": "chat"
+    },
+    {
+      "from": "care",
+      "to": "notifications"
+    },
+    {
+      "from": "chat",
+      "to": "moderation"
+    },
+    {
+      "from": "chat",
+      "to": "notifications"
+    },
+    {
+      "from": "matching",
+      "to": "chat"
+    },
+    {
+      "from": "moderation",
+      "to": "notifications"
+    },
+    {
+      "from": "org",
+      "to": "care"
+    },
+    {
+      "from": "payment",
+      "to": "notifications"
+    },
+    {
+      "from": "profile",
+      "to": "moderation"
+    },
+    {
+      "from": "shop",
+      "to": "system-settings"
+    }
+  ]
+}

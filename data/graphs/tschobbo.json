@@ -1,0 +1,616 @@
+{
+  "meta": {
+    "source": "instantJobbot",
+    "commit": "d711cd364ebd7f7780043d0362089a09e315a4bf",
+    "remote": "https://github.com/Saos-EBB/instantJobbot.git",
+    "visibility": "PRIVATE",
+    "generatedBy": "scripts/graph-tschobbo.py"
+  },
+  "nodes": [
+    {
+      "id": "anschreiben",
+      "label": "Anschreiben + Lebenslauf",
+      "files": 9,
+      "routes": []
+    },
+    {
+      "id": "chat",
+      "label": "Chat-Agent",
+      "files": 6,
+      "routes": []
+    },
+    {
+      "id": "cli",
+      "label": "CLI-Skripte",
+      "files": 12,
+      "routes": []
+    },
+    {
+      "id": "config",
+      "label": "Konfiguration",
+      "files": 6,
+      "routes": []
+    },
+    {
+      "id": "core",
+      "label": "Kern-Helfer",
+      "files": 6,
+      "routes": []
+    },
+    {
+      "id": "filter",
+      "label": "Filter (Regex + JEV)",
+      "files": 17,
+      "routes": []
+    },
+    {
+      "id": "llm",
+      "label": "LLM (llama.cpp)",
+      "files": 8,
+      "routes": []
+    },
+    {
+      "id": "mail",
+      "label": "Mail (Gmail, Postfach)",
+      "files": 17,
+      "routes": []
+    },
+    {
+      "id": "pipeline",
+      "label": "Pipeline-Laeufe",
+      "files": 7,
+      "routes": []
+    },
+    {
+      "id": "scrapers",
+      "label": "Scraper (Playwright)",
+      "files": 25,
+      "routes": []
+    },
+    {
+      "id": "storage",
+      "label": "Storage (JSON)",
+      "files": 3,
+      "routes": []
+    },
+    {
+      "id": "ui",
+      "label": "Review-UI (React)",
+      "files": 33,
+      "routes": []
+    },
+    {
+      "id": "ui-server",
+      "label": "UI-Server (Routen)",
+      "files": 25,
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/"
+        },
+        {
+          "method": "POST",
+          "path": "/api/anschreiben"
+        },
+        {
+          "method": "GET",
+          "path": "/api/anschreiben/status"
+        },
+        {
+          "method": "POST",
+          "path": "/api/anschreiben/stop"
+        },
+        {
+          "method": "GET",
+          "path": "/api/anschreiben/stream"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/attachment"
+        },
+        {
+          "method": "GET",
+          "path": "/api/attachment"
+        },
+        {
+          "method": "POST",
+          "path": "/api/attachment"
+        },
+        {
+          "method": "POST",
+          "path": "/api/auto"
+        },
+        {
+          "method": "GET",
+          "path": "/api/auto/status"
+        },
+        {
+          "method": "POST",
+          "path": "/api/auto/stop"
+        },
+        {
+          "method": "GET",
+          "path": "/api/calendar"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/cc"
+        },
+        {
+          "method": "GET",
+          "path": "/api/cc"
+        },
+        {
+          "method": "POST",
+          "path": "/api/cc"
+        },
+        {
+          "method": "POST",
+          "path": "/api/chat"
+        },
+        {
+          "method": "POST",
+          "path": "/api/chat/confirm"
+        },
+        {
+          "method": "POST",
+          "path": "/api/chat/new"
+        },
+        {
+          "method": "GET",
+          "path": "/api/chat/status"
+        },
+        {
+          "method": "POST",
+          "path": "/api/chat/warmup"
+        },
+        {
+          "method": "GET",
+          "path": "/api/config/:id"
+        },
+        {
+          "method": "PUT",
+          "path": "/api/config/:id"
+        },
+        {
+          "method": "POST",
+          "path": "/api/config/:id/restore"
+        },
+        {
+          "method": "GET",
+          "path": "/api/config/schema"
+        },
+        {
+          "method": "GET",
+          "path": "/api/duplicates"
+        },
+        {
+          "method": "POST",
+          "path": "/api/duplicates/merge"
+        },
+        {
+          "method": "POST",
+          "path": "/api/filter"
+        },
+        {
+          "method": "GET",
+          "path": "/api/filter/status"
+        },
+        {
+          "method": "GET",
+          "path": "/api/filter/stream"
+        },
+        {
+          "method": "GET",
+          "path": "/api/filter/streit"
+        },
+        {
+          "method": "POST",
+          "path": "/api/filter/streit/:id"
+        },
+        {
+          "method": "GET",
+          "path": "/api/formular/:id"
+        },
+        {
+          "method": "POST",
+          "path": "/api/formular/:id/abgeschickt"
+        },
+        {
+          "method": "GET",
+          "path": "/api/formular/:id/anhang/:id"
+        },
+        {
+          "method": "POST",
+          "path": "/api/formular/aktiv"
+        },
+        {
+          "method": "GET",
+          "path": "/api/formular/suche"
+        },
+        {
+          "method": "POST",
+          "path": "/api/gmail-sync"
+        },
+        {
+          "method": "GET",
+          "path": "/api/jobs"
+        },
+        {
+          "method": "GET",
+          "path": "/api/jobs/:id"
+        },
+        {
+          "method": "POST",
+          "path": "/api/jobs/:id"
+        },
+        {
+          "method": "POST",
+          "path": "/api/jobs/:id/brief"
+        },
+        {
+          "method": "POST",
+          "path": "/api/jobs/:id/draft"
+        },
+        {
+          "method": "POST",
+          "path": "/api/jobs/:id/followup"
+        },
+        {
+          "method": "GET",
+          "path": "/api/jobs/:id/pdf"
+        },
+        {
+          "method": "POST",
+          "path": "/api/jobs/:id/pdf"
+        },
+        {
+          "method": "POST",
+          "path": "/api/jobs/:id/send"
+        },
+        {
+          "method": "GET",
+          "path": "/api/llm/ram"
+        },
+        {
+          "method": "POST",
+          "path": "/api/mail/replies/assign"
+        },
+        {
+          "method": "POST",
+          "path": "/api/mail/replies/fetch"
+        },
+        {
+          "method": "POST",
+          "path": "/api/offline-check"
+        },
+        {
+          "method": "GET",
+          "path": "/api/offline-check/status"
+        },
+        {
+          "method": "POST",
+          "path": "/api/offline-check/stop"
+        },
+        {
+          "method": "GET",
+          "path": "/api/postfach"
+        },
+        {
+          "method": "POST",
+          "path": "/api/postfach/antwort"
+        },
+        {
+          "method": "POST",
+          "path": "/api/postfach/antwort-vorschlag"
+        },
+        {
+          "method": "GET",
+          "path": "/api/postfach/text"
+        },
+        {
+          "method": "POST",
+          "path": "/api/scrape"
+        },
+        {
+          "method": "GET",
+          "path": "/api/scrape/sources"
+        },
+        {
+          "method": "GET",
+          "path": "/api/scrape/status"
+        },
+        {
+          "method": "GET",
+          "path": "/api/scrape/stream"
+        },
+        {
+          "method": "GET",
+          "path": "/api/settings"
+        },
+        {
+          "method": "GET",
+          "path": "/app.js"
+        },
+        {
+          "method": "GET",
+          "path": "/favicon.png"
+        },
+        {
+          "method": "GET",
+          "path": "/jev.webp"
+        },
+        {
+          "method": "GET",
+          "path": "/nachweis"
+        },
+        {
+          "method": "GET",
+          "path": "/tschobbo-blobs.js"
+        },
+        {
+          "method": "GET",
+          "path": "/tschobbo-blobs.png"
+        },
+        {
+          "method": "GET",
+          "path": "/tschobbo-session.js"
+        },
+        {
+          "method": "GET",
+          "path": "/tschobbo-sheet.png"
+        },
+        {
+          "method": "GET",
+          "path": "/tschobbo.js"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "anschreiben",
+      "to": "config"
+    },
+    {
+      "from": "anschreiben",
+      "to": "core"
+    },
+    {
+      "from": "anschreiben",
+      "to": "filter"
+    },
+    {
+      "from": "anschreiben",
+      "to": "llm"
+    },
+    {
+      "from": "anschreiben",
+      "to": "mail"
+    },
+    {
+      "from": "anschreiben",
+      "to": "scrapers"
+    },
+    {
+      "from": "anschreiben",
+      "to": "storage"
+    },
+    {
+      "from": "chat",
+      "to": "anschreiben"
+    },
+    {
+      "from": "chat",
+      "to": "config"
+    },
+    {
+      "from": "chat",
+      "to": "storage"
+    },
+    {
+      "from": "cli",
+      "to": "anschreiben"
+    },
+    {
+      "from": "cli",
+      "to": "config"
+    },
+    {
+      "from": "cli",
+      "to": "core"
+    },
+    {
+      "from": "cli",
+      "to": "filter"
+    },
+    {
+      "from": "cli",
+      "to": "llm"
+    },
+    {
+      "from": "cli",
+      "to": "mail"
+    },
+    {
+      "from": "cli",
+      "to": "pipeline"
+    },
+    {
+      "from": "cli",
+      "to": "scrapers"
+    },
+    {
+      "from": "cli",
+      "to": "storage"
+    },
+    {
+      "from": "config",
+      "to": "core"
+    },
+    {
+      "from": "config",
+      "to": "scrapers"
+    },
+    {
+      "from": "core",
+      "to": "scrapers"
+    },
+    {
+      "from": "filter",
+      "to": "anschreiben"
+    },
+    {
+      "from": "filter",
+      "to": "config"
+    },
+    {
+      "from": "filter",
+      "to": "core"
+    },
+    {
+      "from": "filter",
+      "to": "llm"
+    },
+    {
+      "from": "filter",
+      "to": "scrapers"
+    },
+    {
+      "from": "llm",
+      "to": "config"
+    },
+    {
+      "from": "mail",
+      "to": "anschreiben"
+    },
+    {
+      "from": "mail",
+      "to": "config"
+    },
+    {
+      "from": "mail",
+      "to": "core"
+    },
+    {
+      "from": "mail",
+      "to": "filter"
+    },
+    {
+      "from": "mail",
+      "to": "llm"
+    },
+    {
+      "from": "mail",
+      "to": "scrapers"
+    },
+    {
+      "from": "pipeline",
+      "to": "anschreiben"
+    },
+    {
+      "from": "pipeline",
+      "to": "config"
+    },
+    {
+      "from": "pipeline",
+      "to": "filter"
+    },
+    {
+      "from": "pipeline",
+      "to": "llm"
+    },
+    {
+      "from": "pipeline",
+      "to": "mail"
+    },
+    {
+      "from": "pipeline",
+      "to": "scrapers"
+    },
+    {
+      "from": "scrapers",
+      "to": "config"
+    },
+    {
+      "from": "scrapers",
+      "to": "core"
+    },
+    {
+      "from": "scrapers",
+      "to": "filter"
+    },
+    {
+      "from": "scrapers",
+      "to": "pipeline"
+    },
+    {
+      "from": "storage",
+      "to": "anschreiben"
+    },
+    {
+      "from": "storage",
+      "to": "config"
+    },
+    {
+      "from": "storage",
+      "to": "core"
+    },
+    {
+      "from": "ui",
+      "to": "core"
+    },
+    {
+      "from": "ui",
+      "to": "filter"
+    },
+    {
+      "from": "ui",
+      "to": "mail"
+    },
+    {
+      "from": "ui",
+      "to": "storage"
+    },
+    {
+      "from": "ui-server",
+      "to": "anschreiben"
+    },
+    {
+      "from": "ui-server",
+      "to": "chat"
+    },
+    {
+      "from": "ui-server",
+      "to": "config"
+    },
+    {
+      "from": "ui-server",
+      "to": "core"
+    },
+    {
+      "from": "ui-server",
+      "to": "filter"
+    },
+    {
+      "from": "ui-server",
+      "to": "llm"
+    },
+    {
+      "from": "ui-server",
+      "to": "mail"
+    },
+    {
+      "from": "ui-server",
+      "to": "pipeline"
+    },
+    {
+      "from": "ui-server",
+      "to": "scrapers"
+    },
+    {
+      "from": "ui-server",
+      "to": "storage"
+    }
+  ]
+}
