@@ -57,7 +57,10 @@ type Pt = [number, number];
 // inside the box), cap = top-left of the caption. Neighbouring cuts run
 // parallel, GUTTER apart.
 // focus: which part of the picture stays when it's cropped (0..1, default centre)
-type Panel = { caption: Key; box: [number, number, number, number]; cut: Pt[]; cap: Pt; focus?: Pt; inset?: boolean; drawn?: Drawn; clip?: Clip };
+// stamp = bottom-right corner of my stamp (default: just inside the panel's
+// bottom-right, never past the page edge); stampLow: on phones it stays at
+// the bottom too (else top-right)
+type Panel = { caption: Key; box: [number, number, number, number]; cut: Pt[]; cap: Pt; stamp?: Pt; stampLow?: boolean; focus?: Pt; inset?: boolean; drawn?: Drawn; clip?: Clip };
 
 const PAGE_W = 1300;
 const PAGE_H = 1750;
@@ -80,6 +83,7 @@ const PANELS: Panel[] = [
     box: [757, -20, 603, 1120],
     cut: [[799, -20], [1360, -20], [1360, 1100], [757, 1100]],
     cap: [822, 8],
+    stampLow: true, // on phones the top-right is his seal
     drawn: {
       avif: [wurfAvifS, wurfAvifL], webp: [wurfWebpS, wurfWebpL], tone: wurfTone, w: 1024, h: 1956,
       label: "scenes.spielen.alt",
@@ -101,6 +105,7 @@ const PANELS: Panel[] = [
     box: [-60, 1130, 470, 610],
     cut: [[-60, 1143], [410, 1131], [392, 1740], [-60, 1740]],
     cap: [16, 1700],
+    stamp: [370, 1680], // above the caption
     drawn: {
       avif: [drawnAvifS, drawnAvifL], webp: [drawnWebpS, drawnWebpL], tone: drawnTone, w: 1086, h: 1448,
       label: "scenes.hund.alt",
@@ -155,6 +160,10 @@ const clipHtml = (c: Clip) => `
     </video>
   </div>`;
 
+// my stamp in the corner of every panel: whoever screenshots a picture takes it along
+const stampHtml = (style: string, low?: boolean) => `<div class="wm${low ? " wm-low" : ""}" style="${style}" aria-hidden="true"><span class="wm-seal" lang="ja">我</span><span class="wm-name">© Kevin Schaberl</span></div>`;
+const STAMP_IN = 30; // page units from the panel's edge
+
 const pct = (v: number, of: number) => `${+((v / of) * 100).toFixed(3)}%`;
 
 function panelHtml(p: Panel) {
@@ -164,8 +173,10 @@ function panelHtml(p: Panel) {
   const cut = p.cut.map(([px, py]) => `${pct(px - x, w)} ${pct(py - y, h)}`).join(",");
   const cap = `left:${pct(p.cap[0] - x, w)};top:${pct(p.cap[1] - y, h)}`;
   const [fx, fy] = p.focus ?? [0.5, 0.5];
+  const [sx, sy] = p.stamp ?? [Math.min(x + w, PAGE_W) - STAMP_IN, y + h - STAMP_IN];
+  const stamp = stampHtml(`right:${pct(x + w - sx, w)};bottom:${pct(y + h - sy, h)}`, p.stampLow);
   return `<figure class="panel${p.inset ? " panel-inset" : ""}" style="${place};--ar:${media.w}/${media.h}">
-    <div class="panel-in" style="--cut:polygon(${cut});--fx:${fx};--fy:${fy}">${p.clip ? clipHtml(p.clip) : drawnHtml(p.drawn!)}</div>
+    <div class="panel-in" style="--cut:polygon(${cut});--fx:${fx};--fy:${fy}">${p.clip ? clipHtml(p.clip) : drawnHtml(p.drawn!)}${stamp}</div>
     <figcaption style="${cap}" data-i18n="${p.caption}">${tHtml(p.caption)}</figcaption>
   </figure>`;
 }

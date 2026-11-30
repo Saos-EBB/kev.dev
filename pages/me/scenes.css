@@ -54,6 +54,22 @@
 }
 .art-seal span { font: 400 calc(var(--seal) * 0.362cqw)/0.95 var(--font-display); writing-mode: vertical-rl; letter-spacing: -0.03em; }
 
+/* my stamp (scenes.ts): a small seal + name in the bottom-right of every
+   panel, above the image shield, inside the cut; sized by the panel */
+.wm {
+  position: absolute; z-index: 2; pointer-events: none; /* right/bottom per panel (scenes.ts) */
+  display: flex; align-items: center; gap: clamp(4px, 1.4cqmin, 10px); rotate: -4deg; opacity: 0.92;
+}
+.wm-seal {
+  font: 700 clamp(13px, 4.6cqmin, 30px)/1 var(--font-kanji); padding: 0.14em;
+  background: var(--accent); color: var(--on-accent);
+  box-shadow: 0 0 0 2px var(--on-accent), 0 0 0 4px var(--accent);
+}
+.wm-name {
+  font: 600 clamp(9px, 2.2cqmin, 13px)/1 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--on-surface); background: color-mix(in srgb, var(--surface) 82%, transparent); padding: 3px 5px;
+}
+
 /* phones: the panels one under another, each in its own shape, no cuts */
 @media (max-width: 760px) {
   .scenes-page { aspect-ratio: auto; display: flex; flex-direction: column; gap: var(--s4); }
@@ -61,4 +77,6 @@
   .panel-inset { rotate: none; }
   .panel-in { clip-path: none; }
   .panel figcaption { left: 0 !important; top: auto !important; bottom: 0; }
+  .wm { right: 12px !important; top: 12px; bottom: auto !important; } /* the caption has the bottom */
+  .wm-low { top: auto; bottom: 12px !important; }
 }
