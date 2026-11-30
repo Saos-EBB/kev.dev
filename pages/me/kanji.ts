@@ -31,7 +31,7 @@ function pieces(run: string): string[] {
 function wrapText(root: Node) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: (n) =>
-      n.parentElement?.closest("script, style, .holo, [data-kanji]") || !HAS.test(n.nodeValue ?? "")
+      n.parentElement?.closest("script, style, .holo, .wm, [data-kanji]") || !HAS.test(n.nodeValue ?? "")
         ? NodeFilter.FILTER_REJECT
         : NodeFilter.FILTER_ACCEPT,
   });
