@@ -11,7 +11,7 @@
 // - under every number in the X-ray layer: date + environment, small
 //
 // The order in the array is the display order. A panel id that has no panel
-// in index.html yet (kevdev) simply shows nothing until the panel exists.
+// in index.html simply shows nothing until the panel exists.
 import type { Key } from "./i18n";
 
 /** A number (formatted per language, never rounded) or a text shown verbatim ("~75", "3–4 min"). */
@@ -147,7 +147,7 @@ export const NUMBERS: NumberEntry[] = [
     date: "2026-10-19/20", env: "num.env.nimble", status: "belegt",
   },
 
-  // --- kev.dev (the panel comes in step 2) ---
+  // --- kev.dev ---
   {
     id: "kd-cloth", panel: "kevdev", labelKey: "num.cloth",
     from: 33, value: 16.8, unit: "ms",

@@ -120,7 +120,10 @@
                .proj-manga  title, what it is, bubble (+ scene/kanji and the
                             teaser, added by projects.ts from panels.ts and
                             numbers.ts)
-               .proj-xray   diagram, bullets (+ the number bar from numbers.ts)
+               .proj-xray   diagram, bullets, decisions (+ the number bar from
+                            numbers.ts, appended after them)
+             Decisions (konzept 4d): one <dl class="proj-dec">, per decision
+             a <div> with <dt> "A vs. B" and <dd> "→ chosen + why".
              The X-ray switch (xray.ts, only with JS) hides .proj-xray until
              it is switched on; without JS both layers show, one under the
              other. data-panel: the panel's id in panels.ts and numbers.ts.
@@ -149,6 +152,21 @@
                 <li data-i18n="proj.baukasten.b2">Neuer Mandant = neue Config, kein neuer Code</li>
                 <li data-i18n="proj.baukasten.b3">~450 h, Katalog mit 200 Endpunkten</li>
               </ul>
+              <h5 data-i18n="proj.decisions">Entscheidungen</h5>
+              <dl class="proj-dec">
+                <div>
+                  <dt data-i18n="proj.baukasten.dec1">Shared DB mit RLS vs. eigene DB pro Mandant</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.baukasten.dec1.pick">eigene DB pro Mandant</b> <span data-i18n="proj.baukasten.dec1.why">DSGVO-Daten physisch getrennt, kein Query muss umgebaut werden; die Shared DB war zu riskant.</span></dd>
+                </div>
+                <div>
+                  <dt data-i18n="proj.baukasten.dec2">Module nur im UI ausblenden vs. im Backend gar nicht registrieren</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.baukasten.dec2.pick">nicht registrieren (404 + FeatureGuard)</b> <span data-i18n="proj.baukasten.dec2.why">Durchgesetzt wird immer im Backend, die UI ist nur Komfort.</span></dd>
+                </div>
+                <div>
+                  <dt data-i18n="proj.baukasten.dec3">Rewrite / Microservices vs. beim Stack bleiben</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.baukasten.dec3.pick">bleiben, Schweres über Redis, Queue und Object-Storage auslagern</b> <span data-i18n="proj.baukasten.dec3.why">Ein Rewrite würde den sauberen Kern (RLS, Email-Verschlüsselung, Coin-Ledger) unnötig riskieren.</span></dd>
+                </div>
+              </dl>
             </div>
           </article>
           <article class="proj proj--medium" data-panel="db">
@@ -168,6 +186,21 @@
                 <li data-i18n="proj.db.b3">PostGIS für die Umkreissuche</li>
                 <li data-i18n="proj.db.b4">[KEVIN: 1–2 Queries mit EXPLAIN ANALYZE vorher/nachher in ms]</li>
               </ul>
+              <h5 data-i18n="proj.decisions">Entscheidungen</h5>
+              <dl class="proj-dec">
+                <div>
+                  <dt data-i18n="proj.db.dec1">OFFSET bzw. ungebremste Listen vs. Keyset-Cursor</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.db.dec1.pick">Keyset-Cursor</b> <span data-i18n="proj.db.dec1.why">Ungebremste Antworten (Suche 2,8 MB, Owner-Transaktionen 2 MB) blockierten den Event-Loop.</span></dd>
+                </div>
+                <div>
+                  <dt data-i18n="proj.db.dec2">read_at aus der Node-Uhr vs. clock_timestamp() in SQL</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.db.dec2.pick">clock_timestamp()</b> <span data-i18n="proj.db.dec2.why">sent_at kommt aus Postgres; mit der Node-Uhr konnte read_at vor sent_at liegen und den Check verletzen.</span></dd>
+                </div>
+                <div>
+                  <dt data-i18n="proj.db.dec3">größere DB vs. mehr API-Instanzen</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.db.dec3.pick">mehr API-Instanzen</b> <span data-i18n="proj.db.dec3.why">Die DB war bei keiner gemessenen Rate der Flaschenhals (44–48 % CPU).</span></dd>
+                </div>
+              </dl>
             </div>
           </article>
           <article class="proj proj--small" data-panel="loadtest">
@@ -188,17 +221,97 @@
                 <li data-i18n="proj.loadtest.result">Ergebnis: [KEVIN: X req/s auf Laptop, 1 Instanz] → Ziel: 50k User × 1 Klick/30 s ≈ 1.667 req/s → [KEVIN: n Instanzen]</li>
                 <li data-i18n="proj.loadtest.before">Vorher/Nachher: Admin-Route 34 MB → [KEVIN: neue Größe] pro Aufruf; Chat-500er → [KEVIN: neue Zahl]</li>
               </ul>
+              <h5 data-i18n="proj.decisions">Entscheidungen</h5>
+              <dl class="proj-dec">
+                <div>
+                  <dt data-i18n="proj.loadtest.dec1">Bash + curl vs. C++ mit epoll und keep-alive</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.loadtest.dec1.pick">C++</b> <span data-i18n="proj.loadtest.dec1.why">Bash hing bei etwa 75 req/s bzw. 1000–1400 Workern am eigenen Rechner.</span></dd>
+                </div>
+                <div>
+                  <dt data-i18n="proj.loadtest.dec2">alle Endpunkte gleich oft vs. gewichteter Nutzer-Mix</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.loadtest.dec2.pick">gewichteter Nutzer-Mix</b> <span data-i18n="proj.loadtest.dec2.why">Realistisch statt gleichverteilt: Chat 33 %, Discover 19 %, Profil 17 %, Admin 0,6 %.</span></dd>
+                </div>
+                <div>
+                  <dt data-i18n="proj.loadtest.dec3">Requests unter Überlast stauen lassen vs. Lastabwurf</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.loadtest.dec3.pick">Lastabwurf (503 + Retry-After)</b> <span data-i18n="proj.loadtest.dec3.why">Der Stau löste sich nicht mehr auf; danach 700/800 req/s bestanden statt Kippen bei 600.</span></dd>
+                </div>
+              </dl>
             </div>
           </article>
         </section>
+        <!-- the other projects (konzept-projekte.md 9): Agent Tile | Userscripts,
+             TschoBBo, Oskalizer | Web-Labs, kev.dev at the end. A pair sits
+             side by side from 1100 px on (left/right), one under the other
+             below; TschoBBo and kev.dev span the full width (wide).
+             .proj-badge: the panel's status, under its kicker -->
         <div class="proj-grid">
+          <article class="proj proj--left" data-panel="agenttile">
+            <div class="proj-manga">
+              <p class="sec-kicker" data-i18n="proj.agenttile.kicker">Alle Claude-Code-Sessions in einem Fenster</p>
+              <h3>Agent Tile</h3>
+              <p class="proj-badge" data-i18n="proj.agenttile.badge">läuft</p>
+              <div class="bubble">
+                <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
+                <p data-i18n="proj.agenttile.annoyed">[KEVIN: was dich genervt hat – 1–2 Sätze]</p>
+              </div>
+              <a class="proj-link" href="https://github.com/Saos-EBB/claudeWindowsTile" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <div class="proj-xray">
+              <div class="proj-dg" data-dg="agenttile"><noscript><p data-i18n="dg.agenttile">Systemdiagramm Agent Tile: Claude Code, ptyhost, Terminals, Hooks, Panel</p></noscript></div>
+              <h4 data-i18n="proj.special">Was es besonders macht</h4>
+              <ul>
+                <li data-i18n="proj.agenttile.b1">Ein Fenster: links claude.ai, rechts die Terminals gestapelt, darunter das Panel mit allen laufenden, gepinnten und letzten Sessions</li>
+                <li data-i18n="proj.agenttile.b2">Sessions laufen in einem eigenen Prozess (ptyhost) und überleben Neustart oder Absturz der App</li>
+                <li data-i18n="proj.agenttile.b3">Erlaubnis-Rückfragen beantworte ich direkt im Panel (Ja / Nein), eine Meldung kommt, wenn eine Session fertig ist oder wartet</li>
+                <li data-i18n="proj.agenttile.b4">Worktree pro Session, Diff mit Mergen oder Verwerfen</li>
+              </ul>
+              <h4 data-i18n="proj.decisions">Entscheidungen</h4>
+              <dl class="proj-dec">
+                <div>
+                  <dt data-i18n="proj.agenttile.dec1">Brave + ScriptCat + Quickshell + ein kitty pro Session vs. ein Electron-Fenster</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.agenttile.dec1.pick">ein Electron-Fenster</b> <span data-i18n="proj.agenttile.dec1.why">Alles in einer Tile, keine Extra-Fenster pro Session.</span></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+          <article class="proj proj--right" data-panel="userscripts">
+            <div class="proj-manga">
+              <p class="sec-kicker" data-i18n="proj.userscripts.kicker">Userscripts für Streaming-Seiten, deren eigene UI mich nervt</p>
+              <h3>Userscripts</h3>
+              <p class="proj-badge" data-i18n="proj.userscripts.badge">Für mich gebaut · frei nutzbar (MIT)</p>
+              <div class="bubble">
+                <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
+                <p data-i18n="proj.userscripts.annoyed">Lange ein Render-Bug mit Darstellungsfehlern — Ursache war nicht das Script, sondern der Userscript-Manager unter Braves Umstieg von Manifest V2 auf V3. Der Wechsel von Violentmonkey zu ScriptCat hat's behoben, das mit MV3 sauber zurechtkam.</p>
+              </div>
+              <a class="proj-link" href="https://github.com/Saos-EBB/AniScript" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <div class="proj-xray">
+              <div class="proj-dg" data-dg="userscripts"><noscript><p data-i18n="dg.userscripts">Systemdiagramm Userscripts: ScriptCat, SITE-Block, Kern, Baum + Liste + Sleep-Timer; daneben AniScript mit eigenem Code</p></noscript></div>
+              <h4 data-i18n="proj.special">Was es besonders macht</h4>
+              <ul>
+                <li data-i18n="proj.userscripts.status">Läuft, mit Ecken und Kanten</li>
+                <li data-i18n="proj.userscripts.b1">Joyn, RTL+ und YouTube: in jedem Script derselbe Kern, nur der SITE-Block oben unterscheidet sich. Kein geteiltes Modul, kein @require, alles Vanilla-JS</li>
+                <li data-i18n="proj.userscripts.b2">Joyn und RTL+: Vollbild übersteht den Folgenwechsel, die ganze Seite als Text-Baum (Strg+K), Sleep-Timer</li>
+                <li data-i18n="proj.userscripts.b3">AniScript (AniWorld): komplett neu geschrieben, 5079 → 997 Zeilen. Die alte Version war eine Adaption von AniworldAddon v0.7, davon ist kein Code mehr drin</li>
+                <li data-i18n="proj.userscripts.b4">AniScript: Autoplay, Intro-Skip, Auto-nächste-Folge, Skip-Hotkeys, Fortschritt</li>
+                <li data-i18n="proj.userscripts.b5">Bei AniScript steht jede Debug-Erkenntnis als Kommentar direkt im Code</li>
+              </ul>
+              <h4 data-i18n="proj.decisions">Entscheidungen</h4>
+              <dl class="proj-dec">
+                <div>
+                  <dt data-i18n="proj.userscripts.dec1">Tampermonkey vs. ScriptCat</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.userscripts.dec1.pick">ScriptCat</b> <span data-i18n="proj.userscripts.dec1.why">Tampermonkey 5.5.0 konnte unter Brave (MV3) nicht ins Cross-Origin-iframe des Video-Players injizieren.</span></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
           <article class="proj proj--wide" data-panel="tschobbo">
             <div class="proj-manga">
               <p class="sec-kicker" data-i18n="proj.tschobbo.kicker">Bewerbungs-Bot</p>
               <h3>TschoBBo</h3>
               <div class="bubble">
                 <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
-                <p data-i18n="proj.tschobbo.annoyed">Ich habe viel zu lange am LLM-Filter herumprobiert, obwohl klar war, dass er für eine Aufgabe zu langsam ist, die ein Regex in Sekunden löst. Die Lehre habe ich mitgenommen: das Sprachmodell nur dort einsetzen, wo es wirklich etwas bringt — beim Anschreiben, nicht beim Filtern.</p>
+                <p data-i18n="proj.tschobbo.annoyed">Erst wollte ich mit einem LLM filtern – viel zu langsam, also Regex. Dann bin ich auf JEV gestoßen, ein kleines lokales Modell, hab's ausprobiert und optimiert. Jetzt bewerte ich die gefilterten Jobs selbst: Damit wird JEV besser, und mit denselben Bewertungen schärfe ich den Regex nach, weil der immer noch viel schneller ist.</p>
               </div>
               <a class="proj-link" href="https://github.com/Saos-EBB/JoBBoT" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
@@ -208,22 +321,29 @@
               <ul>
                 <li data-i18n="proj.tschobbo.b1">Scrapt österreichische Jobbörsen, filtert per Regex oder JEV, einem kleinen lokalen Modell</li>
                 <li data-i18n="proj.tschobbo.b2">Schreibt Anschreiben lokal mit llama.cpp und Gemma 4 — keine Cloud</li>
+                <li data-i18n="proj.tschobbo.adapters">12 Jobbörsen-Adapter, 11 aktiv</li>
                 <li data-i18n="proj.tschobbo.b3">Versand bleibt bewusst manuell</li>
                 <li data-i18n="proj.tschobbo.b4">Läuft komplett lokal auf [KEVIN: Hardware], [KEVIN: X s pro Anschreiben], [KEVIN: GPU ja/nein].</li>
               </ul>
-            </div>
-          </article>
-          <!-- Web-Labs: slim card without a pipeline; its lines ("limit tested /
-               learned", konzept 4c) are X-ray content -->
-          <article class="proj proj--slim" data-panel="labs">
-            <div class="proj-manga">
-              <h3>Web-Labs</h3>
-            </div>
-            <div class="proj-xray">
-              <ul>
-                <li><b>less adhd</b> (Dark Mode): <span data-i18n="proj.labs.less">[KEVIN: welches Limit getestet, was gelernt – 1 Zeile] [KEVIN: Link]</span></li>
-                <li><b>adhd active</b> (Blue Theme): <span data-i18n="proj.labs.active">[KEVIN: welches Limit getestet, was gelernt – 1 Zeile] [KEVIN: Link]</span></li>
-              </ul>
+              <h4 data-i18n="proj.decisions">Entscheidungen</h4>
+              <dl class="proj-dec">
+                <div>
+                  <dt data-i18n="proj.tschobbo.dec1">Ollama vs. llama.cpp</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.tschobbo.dec1.pick">llama.cpp</b> <span data-i18n="proj.tschobbo.dec1.why">Der Vergleich ergab Gemma 4 26B auf llama.cpp (CPU); Ollama ist nicht mehr installiert.</span></dd>
+                </div>
+                <div>
+                  <dt data-i18n="proj.tschobbo.dec2">Mistral Small 3.2 24B vs. Gemma 4 26B MoE</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.tschobbo.dec2.pick">Gemma 4</b> <span data-i18n="proj.tschobbo.dec2.why">3,6–4,5× schneller; Mistral mit mehr Floskeln, Grammatikfehlern und einer erfundenen Behauptung.</span></dd>
+                </div>
+                <div>
+                  <dt data-i18n="proj.tschobbo.dec3">Gemma auf der iGPU vs. auf der CPU</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.tschobbo.dec3.pick">CPU</b> <span data-i18n="proj.tschobbo.dec3.why">Konstant ~9,5 tok/s; die iGPU brach beim 3. Brief auf 4 tok/s ein und belegte ~14 GB RAM.</span></dd>
+                </div>
+                <div>
+                  <dt data-i18n="proj.tschobbo.dec4">nur LLM vs. nur Regex</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.tschobbo.dec4.pick">beides, mit Feedback-Schleife</b> <span data-i18n="proj.tschobbo.dec4.why">Meine Bewertungen machen JEV besser und schärfen den Regex nach; der Regex bleibt, weil er deutlich schneller ist.</span></dd>
+                </div>
+              </dl>
             </div>
           </article>
           <article class="proj proj--left" data-panel="oskalizer">
@@ -243,25 +363,80 @@
                 <li data-i18n="proj.oskalizer.b2">Erst bunte Kleckse, jetzt Buchstaben mit Tier und Stimme: „A wie Affe“</li>
                 <li data-i18n="proj.oskalizer.b3">Modus Tippen: er schreibt, Enter liest es ihm vor</li>
               </ul>
+              <h4 data-i18n="proj.decisions">Entscheidungen</h4>
+              <dl class="proj-dec">
+                <div>
+                  <dt data-i18n="proj.oskalizer.dec1">espeak-ng vs. Piper</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.oskalizer.dec1.pick">Piper (espeak als Ersatz)</b> <span data-i18n="proj.oskalizer.dec1.why">Klingt natürlich und läuft offline.</span></dd>
+                </div>
+              </dl>
             </div>
           </article>
-          <article class="proj proj--right" data-panel="aniscript">
+          <!-- Web-Labs: no pipeline; per lab two lines "limit tested / learned"
+               (konzept 4c), X-ray content -->
+          <article class="proj proj--right" data-panel="labs">
             <div class="proj-manga">
-              <p class="sec-kicker" data-i18n="proj.aniscript.kicker">Userscript (adaptiert, dann neu geschrieben)</p>
-              <h3>AniScript</h3>
+              <h3>Web-Labs</h3>
+            </div>
+            <div class="proj-xray">
+              <h4>less adhd <small>(Dark Mode)</small></h4>
+              <ul>
+                <li><b data-i18n="proj.labs.limit">Limit getestet:</b> <span data-i18n="proj.labs.less.limit">[KEVIN: welches Limit getestet – 1 Zeile]</span></li>
+                <li><b data-i18n="proj.labs.learned">Gelernt:</b> <span data-i18n="proj.labs.less.learned">[KEVIN: was gelernt – 1 Zeile] [KEVIN: Link]</span></li>
+              </ul>
+              <h4>adhd active <small>(Blue Theme)</small></h4>
+              <ul>
+                <li><b data-i18n="proj.labs.limit">Limit getestet:</b> <span data-i18n="proj.labs.active.limit">[KEVIN: welches Limit getestet – 1 Zeile]</span></li>
+                <li><b data-i18n="proj.labs.learned">Gelernt:</b> <span data-i18n="proj.labs.active.learned">[KEVIN: was gelernt – 1 Zeile] [KEVIN: Link]</span></li>
+              </ul>
+              <h4 data-i18n="proj.decisions">Entscheidungen</h4>
+              <dl class="proj-dec">
+                <div>
+                  <dt data-i18n="proj.labs.dec1">adhd active: Wand-Canvas auf der GPU vs. auf der CPU</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.labs.dec1.pick">CPU (bei großen Screens)</b> <span data-i18n="proj.labs.dec1.why">Auf der GPU ging die Wand bei 2560×1440 kaputt (7 von 8 Läufen), auf der CPU 0 von 8.</span></dd>
+                </div>
+                <div>
+                  <dt data-i18n="proj.labs.dec2">less adhd: [KEVIN: Entscheidung]</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.labs.dec2.pick">[KEVIN: gewählt]</b> <span data-i18n="proj.labs.dec2.why">[KEVIN: warum]</span></dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+          <!-- kev.dev: the last panel, the page you are on (konzept 9) -->
+          <article class="proj proj--wide" data-panel="kevdev">
+            <div class="proj-manga">
+              <p class="sec-kicker" data-i18n="proj.kevdev.kicker">Du bist gerade drin</p>
+              <h3>kev.dev</h3>
               <div class="bubble">
                 <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
-                <p data-i18n="proj.aniscript.annoyed">Lange ein Render-Bug mit Darstellungsfehlern — Ursache war nicht das Script, sondern der Userscript-Manager unter Braves Umstieg von Manifest V2 auf V3. Der Wechsel von Violentmonkey zu ScriptCat hat's behoben, das mit MV3 sauber zurechtkam.</p>
+                <p data-i18n="proj.kevdev.annoyed">Am Handy blieben die Karten des Projekt-Karussells außerhalb des Bildschirms: ScrollTrigger hat gemessen, bevor das Layout stand. Jetzt scrollt die Seite erst, wenn sie geladen und das Intro fertig ist.</p>
               </div>
             </div>
             <div class="proj-xray">
-              <div class="proj-dg" data-dg="aniscript"><noscript><p data-i18n="dg.aniscript">Systemdiagramm AniScript: Streaming-Seite, ScriptCat, Autoplay, Intro-Skip, Fortschritt</p></noscript></div>
+              <div class="proj-dg" data-dg="kevdev"><noscript><p data-i18n="dg.kevdev">Systemdiagramm kev.dev: vite.config (PAGES), Rollup, /me, main.ts, Module, numbers.ts</p></noscript></div>
               <h4 data-i18n="proj.special">Was es besonders macht</h4>
               <ul>
-                <li data-i18n="proj.aniscript.b1">Komplett neu geschrieben: ~1000 statt ~5000 Zeilen</li>
-                <li data-i18n="proj.aniscript.b2">Autoplay, Intro-Skip, Auto-nächste-Folge, Skip-Hotkeys, Fortschritt</li>
-                <li data-i18n="proj.aniscript.b3">Jede Debug-Erkenntnis als Kommentar direkt im Code</li>
+                <li data-i18n="proj.kevdev.b1">Kein Framework: Vanilla TypeScript und Vite, jede Seite ein eigener Einstieg, eine Zeile in der PAGES-Tabelle</li>
+                <li data-i18n="proj.kevdev.b2">Alle Texte stehen fest im HTML und sind ohne JS lesbar; JS füllt nur, was generiert wird (Diagramme, Zahlen)</li>
+                <li data-i18n="proj.kevdev.b3">Eine Uhr für alles: Lenis läuft im GSAP-Ticker, ScrollTrigger hört mit</li>
+                <li data-i18n="proj.kevdev.b4">Jede Zahl hier kommt aus einer Datei, mit Quelle, Datum und Umgebung; ohne Beleg bleibt sie unsichtbar</li>
+                <li data-i18n="proj.kevdev.b5">Hero-Stoff: fester 60-Hz-Schritt, flache Arrays, sqrt statt hypot; das Schädel-Modell in einem eigenen Binärformat statt als JS</li>
               </ul>
+              <h4 data-i18n="proj.decisions">Entscheidungen</h4>
+              <dl class="proj-dec">
+                <div>
+                  <dt data-i18n="proj.kevdev.dec1">Cloth einmal pro Frame vs. fester 60-Hz-Schritt</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.kevdev.dec1.pick">fester 60-Hz-Schritt</b> <span data-i18n="proj.kevdev.dec1.why">Auf 120-Hz-Displays halbe Kosten, verlorene Frames werden nachgeholt; p95 33 → 16,8 ms.</span></dd>
+                </div>
+                <div>
+                  <dt data-i18n="proj.kevdev.dec2">ScrollTrigger-Pin vs. sticky-Track am Handy</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.kevdev.dec2.pick">sticky-Track</b> <span data-i18n="proj.kevdev.dec2.why">Touch-Scroll läuft am Handy auf eigenem Thread, der Pin auf dem Main-Thread hinkte hinterher.</span></dd>
+                </div>
+                <div>
+                  <dt data-i18n="proj.kevdev.dec3">16-MB-Modell mitliefern vs. erst nach Einwilligung laden</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.kevdev.dec3.pick">erst nach Einwilligung</b> <span data-i18n="proj.kevdev.dec3.why">Kein Request ohne Klick, Datenschutz wie beim Musikplayer.</span></dd>
+                </div>
+              </dl>
             </div>
           </article>
         </div>

@@ -66,15 +66,28 @@ const DIAGRAMS: Record<string, Diagram> = {
     ],
     edges: [["target", "engine"], ["engine", "nginx"], ["nginx", "api"], ["api", "check"], ["check", "engine"]],
   },
-  aniscript: {
+  // small panel: sessions in their own process, hooks report to the panel
+  agenttile: {
     nodes: [
-      { id: "site", label: "dg.site", sub: "dg.siteSub", x: 60, y: 120 },
-      { id: "mgr", label: "ScriptCat", sub: "Manifest V3", x: 200, y: 120 },
-      { id: "play", label: "Autoplay", x: 340, y: 40 },
-      { id: "skip", label: "dg.skip", x: 340, y: 120 },
-      { id: "prog", label: "dg.progress", x: 340, y: 200 },
+      { id: "cc", label: "Claude Code", sub: "dg.sessions", x: 60, y: 120 },
+      { id: "pty", label: "ptyhost", sub: "Named Pipe", x: 200, y: 60 },
+      { id: "term", label: "dg.terminals", sub: "xterm.js", x: 340, y: 60 },
+      { id: "hooks", label: "Hooks", sub: "dg.hooksSub", x: 200, y: 180 },
+      { id: "panel", label: "Panel", sub: "dg.panelSub", x: 340, y: 180 },
     ],
-    edges: [["site", "mgr"], ["mgr", "play"], ["mgr", "skip"], ["mgr", "prog"]],
+    edges: [["cc", "pty"], ["pty", "term"], ["cc", "hooks"], ["hooks", "panel"]],
+  },
+  // small panel: Joyn, RTL+ and YouTube each carry the same core, only the
+  // SITE block differs (copied, not a shared module); AniScript is its own code
+  userscripts: {
+    nodes: [
+      { id: "mgr", label: "ScriptCat", sub: "Manifest V3", x: 60, y: 60 },
+      { id: "site", label: "SITE-Block", sub: "dg.siteSub", x: 200, y: 60 },
+      { id: "core", label: "dg.core", sub: "dg.coreSub", x: 340, y: 60 },
+      { id: "feat", label: "dg.features", sub: "dg.featuresSub", x: 340, y: 180 },
+      { id: "ani", label: "AniScript", sub: "dg.aniSub", x: 60, y: 180 },
+    ],
+    edges: [["mgr", "site"], ["site", "core"], ["core", "feat"], ["mgr", "ani"]],
   },
   oskalizer: {
     nodes: [
@@ -84,6 +97,19 @@ const DIAGRAMS: Record<string, Diagram> = {
       { id: "tts", label: "Piper TTS", sub: "dg.ttsSub", x: 340, y: 190 },
     ],
     edges: [["keys", "app"], ["app", "screen"], ["app", "tts"]],
+  },
+  // the last panel, this page: one Vite entry per page, /me is one of them
+  // (step 4 replaces this with a graph)
+  kevdev: {
+    nodes: [
+      { id: "vite", label: "vite.config", sub: "PAGES", x: 60, y: 60 },
+      { id: "rollup", label: "Rollup", sub: "dg.perPage", x: 200, y: 60 },
+      { id: "me", label: "/me", sub: "index.html", x: 340, y: 60 },
+      { id: "main", label: "main.ts", sub: "Lenis · GSAP", x: 340, y: 180 },
+      { id: "mods", label: "dg.modules", sub: "dg.perSection", x: 200, y: 180 },
+      { id: "nums", label: "numbers.ts", sub: "dg.numbersSub", x: 60, y: 180 },
+    ],
+    edges: [["vite", "rollup"], ["rollup", "me"], ["me", "main"], ["main", "mods"], ["mods", "nums"]],
   },
 };
 

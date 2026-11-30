@@ -17,6 +17,7 @@ const KANJI: Record<string, Entry> = {
   学: { kana: "まなぶ", romaji: "manabu", mean: "kanji.manabu" },
   話: { kana: "はなす", romaji: "hanasu", mean: "kanji.hanasu" },
   息子: { kana: "むすこ", romaji: "musuko", mean: "kanji.musuko" },
+  窓: { kana: "まど", romaji: "mado", mean: "kanji.mado" },
 };
 
 const RUN = /[\u3040-\u30ff\u4e00-\u9fff]+/g;

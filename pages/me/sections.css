@@ -122,6 +122,9 @@
 .proj .bubble { margin-top: var(--s4); }
 .proj .bubble > :first-child { margin-top: 0; }
 .proj-link { display: inline-block; margin-top: var(--s4); }
+/* the status of a small panel ("läuft"), a stamp under its title */
+.proj-badge { align-self: flex-start; margin: 0; padding: 2px var(--s2); border: 2px solid var(--on-surface); font: 700 var(--fs-small)/1.3 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; }
+.proj h4 small { font-weight: 400; letter-spacing: 0.1em; }
 
 /* YourBrand: the page. Paper with a thick frame, the title once on top */
 .proj-group {
@@ -178,6 +181,14 @@
 .proj-kanji.is-dev, .proj-teaser.is-dev { font: 700 var(--fs-small)/1.3 var(--font-body); }
 .num[data-status]::before { content: attr(data-status); font-size: 11px; color: #e0f; }
 
+/* decisions (konzept 4d): "A vs. B" in small caps, below it the choice in
+   bold after an accent arrow, then why; an ink bar on the left of each */
+.proj-dec { margin: 0; display: grid; gap: var(--s3); }
+.proj-dec > div { padding-left: var(--s3); border-left: 3px solid var(--on-surface); }
+.proj-dec dt { font: 700 var(--fs-small)/1.3 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; }
+.proj-dec dd { margin: var(--s1) 0 0; }
+.dec-arrow { color: var(--accent); font-weight: 700; }
+
 /* the X-ray switch: hangs from a zero-height bar under the section head and
    sticks below the page header for as long as the section is on screen */
 .xray-bar {
@@ -196,12 +207,13 @@
 .xray-switch[aria-pressed="true"] { background: var(--on-surface); color: var(--surface); }
 .xray-switch[aria-pressed="true"] .xray-switch-led { background: var(--accent); border-color: var(--accent); }
 
-/* the others: a 5 : 7 grid from 1100 px on (below: one column), TschoBBo
-   and Web-Labs over the full width. The gap is exactly the two gutters, so
+/* the others: a 5 : 7 grid from 1100 px on (below: one column), the pairs
+   (Agent Tile | Userscripts, Oskalizer | Web-Labs) side by side, TschoBBo
+   and kev.dev over the full width. The gap is exactly the two gutters, so
    between panels it's all white */
 .proj-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(2 * var(--gut)); }
-.proj--wide, .proj--slim { grid-column: 1 / -1; }
-/* TschoBBo: scene left, its text right; the X-ray layer below over the full width */
+.proj--wide { grid-column: 1 / -1; }
+/* TschoBBo, kev.dev: scene left, the text right; the X-ray layer below over the full width */
 .proj--wide .proj-manga { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--s5); align-items: start; }
 .proj--wide .proj-manga > * { grid-column: 2; }
 .proj--wide .proj-manga > .proj-scene { grid-column: 1; grid-row: 1 / span 6; align-self: stretch; margin: 0; }
@@ -212,8 +224,8 @@
 .proj--big { --cut: polygon(0 0, 100% 0, 100% 100%, var(--slant) 100%); padding-left: calc(var(--pad) + var(--slant)); }
 .proj--medium { --cut: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--slant))); padding-bottom: calc(var(--pad) + var(--slant)); }
 .proj--small { --cut: polygon(0 0, 100% var(--slant), 100% 100%, 0 100%); padding-top: calc(var(--pad) + var(--slant)); margin-top: calc(-1 * var(--slant)); }
-.proj--wide { --cut: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%); padding-bottom: calc(var(--pad) + var(--slant)); }
-.proj--slim { --cut: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%); padding-top: calc(var(--pad) + var(--slant)); margin-top: calc(-1 * var(--slant)); }
+/* wide: flat top and bottom (a pair sits above and below), the sides lean like the pairs' gutters */
+.proj--wide { --cut: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); padding-inline: calc(var(--pad) + var(--slant)); }
 .proj--left { --cut: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); padding-right: calc(var(--pad) + var(--slant)); }
 .proj--right { --cut: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%); padding-left: calc(var(--pad) + var(--slant)); }
 
