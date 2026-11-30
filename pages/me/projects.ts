@@ -1,15 +1,24 @@
-// Section 4 "Projekte", every project a manga panel (sections.css): a system
-// diagram (SVG nodes + paths, the connections light up while you scroll,
-// stroke-dashoffset), with it what makes it special and what annoyed me
-// (a speech bubble). The copy is in index.html (mine from
-// projects-data.ts, cut to max. three sentences); here only the diagrams,
-// which follow the pipelines described there. Each <div data-dg="…"> in the
-// markup gets the diagram with the same key.
+// Section 4 "Projekte", every project a manga panel (sections.css) with two
+// layers (konzept-projekte.md 1d): the manga layer (title, what it is, scene
+// or kanji, what annoyed me as a speech bubble, one teaser number) and the
+// X-ray layer (system diagram, bullets, number bar), switched by xray.ts.
+// The copy is in index.html (readable without JS); here only what is
+// generated, the same way for every panel (no per-panel code):
+// - the system diagrams (SVG nodes + paths, the connections light up while
+//   you scroll, stroke-dashoffset): each <div data-dg="…"> gets DIAGRAMS[…]
+// - per [data-panel]: scene frame or kanji (panels.ts), teaser and number
+//   bar (numbers.ts, with its rules: live only "belegt", bar from 2 on)
 import "./sections.css";
 import gsap from "gsap";
 import { calm } from "./motion";
 import { reveal } from "./reveal";
-import { tHtml, isKey, type Key } from "./i18n";
+import { t, tHtml, isKey, currentLang, LANG_EVENT, type Key } from "./i18n";
+import { NUMBERS, teaserOf, barOf, barIsLive, isOpen, type Amount, type NumberEntry } from "./numbers";
+import { PANELS } from "./panels";
+import { initXray } from "./xray";
+
+/** `npm run dev`: open placeholders and missing numbers show up, marked (.is-dev) */
+const DEV = import.meta.env.DEV;
 
 // label/sub: a dictionary key (i18n/de.ts) or, for names and tech terms, the text itself
 type Node = { id: string; label: string; sub?: string; x: number; y: number };
@@ -115,7 +124,105 @@ function diagram(key: string, p: Diagram) {
   </svg>`;
 }
 
+// --- numbers (numbers.ts) ---
+
+// a number as written, only formatted for the language (57.84 → 57,84 in
+// German); grouping only from 5 digits on (1400 stays 1400). Never rounded.
+const fmt = (a: Amount) =>
+  typeof a === "number"
+    ? new Intl.NumberFormat(currentLang(), { maximumFractionDigits: 20, useGrouping: "min2" }).format(a)
+    : a;
+
+const unit = (u?: string) => (u ? `<small class="num-unit">${u}</small>` : "");
+
+// "500 → 1400 req/s", "34 MB → 11 KB", "39 von 71", "92 %"
+function amount(n: NumberEntry) {
+  const before = n.from === undefined ? "" : `${fmt(n.from)}${unit(n.fromUnit)} <span class="num-arrow">→</span> `;
+  const value = n.value === null ? "–" : fmt(n.value);
+  const of = n.of === undefined ? "" : ` <small class="num-unit">${tHtml("num.of")} ${fmt(n.of)}</small>`;
+  return `<span class="num-value">${before}${value}${of}${unit(n.unit)}</span>`;
+}
+
+// dev only: what isn't live yet, marked with the reason
+const devMark = (html: string, why: string) => `<mark class="is-dev" title="${why}">${html}</mark>`;
+
+// date + environment under a number; open placeholders only in dev
+function meta(n: NumberEntry) {
+  const parts = [n.date, t(n.env)]
+    .map((p) => (isOpen(p) ? (DEV ? devMark(p, "offen") : "") : p))
+    .filter(Boolean);
+  return parts.length ? `<small class="num-meta">${parts.join(" · ")}</small>` : "";
+}
+
+/** The teaser (manga layer): the first "belegt" number, else the SFX word, else (dev only) a placeholder. */
+function teaserHtml(panel: string) {
+  const n = teaserOf(panel);
+  if (n) return `<p class="proj-teaser">${amount(n)}<small class="num-label">${tHtml(n.labelKey)}</small></p>`;
+  const sfx = PANELS[panel]?.sfx;
+  if (sfx) return `<p class="proj-teaser proj-teaser--sfx">${sfx}</p>`;
+  return DEV ? `<p class="proj-teaser is-dev" title="kein belegter Wert, kein SFX-Wort (panels.ts)">[KEVIN: SFX]</p>` : "";
+}
+
+/** The number bar (X-ray layer): only from 2 "belegt" values on; in dev everything, marked. */
+function barHtml(panel: string) {
+  const live = barIsLive(panel);
+  const entries = barOf(panel, DEV);
+  if (!entries.length || (!live && !DEV)) return "";
+  const items = entries.map((n) => {
+    const off = n.status !== "belegt";
+    return `<li class="num${off ? " is-dev" : ""}"${DEV ? ` title="${n.status} · ${n.source}"` : ""}${off ? ` data-status="${n.status}"` : ""}>
+      ${amount(n)}<span class="num-label">${tHtml(n.labelKey)}</span>${meta(n)}
+    </li>`;
+  });
+  const note = live ? "" : ` is-dev" title="live ausgeblendet: weniger als 2 belegte Werte`;
+  return `<ul class="proj-nums${note}">${items.join("")}</ul>`;
+}
+
+// the panel's direct layers (a group's nested panels have their own)
+const layer = (el: Element, name: string) => el.querySelector<HTMLElement>(`:scope > .proj-${name}`);
+
+/** Teaser at the end of the manga layer, bar at the end of the X-ray layer; again on every language switch. */
+function fillNumbers(el: HTMLElement) {
+  const panel = el.dataset.panel!;
+  el.querySelectorAll(`:scope > * > [data-gen="num"]`).forEach((g) => g.remove());
+  const add = (target: HTMLElement | null, html: string) => {
+    if (!target || !html) return;
+    target.insertAdjacentHTML("beforeend", html);
+    target.lastElementChild!.setAttribute("data-gen", "num");
+  };
+  add(layer(el, "manga"), teaserHtml(panel));
+  add(layer(el, "xray"), barHtml(panel));
+}
+
+/** Scene frame or kanji (panels.ts), in the manga layer before the bubble. */
+function fillArt(el: HTMLElement) {
+  const art = PANELS[el.dataset.panel!]?.art;
+  const manga = layer(el, "manga");
+  if (!art || !manga) return;
+  let html = "";
+  // a scene: until step 6 an empty frame (speedlines on screentone)
+  if ("scene" in art) html = `<div class="proj-art proj-scene" aria-hidden="true"></div>`;
+  else if (art.kanji) html = `<p class="proj-art proj-kanji" lang="ja">${art.kanji}</p>`;
+  else if (DEV) html = `<p class="proj-art proj-kanji is-dev" title="Kanji fehlt (panels.ts)">[KEVIN: Kanji]</p>`;
+  if (!html) return;
+  const bubble = manga.querySelector(":scope > .bubble");
+  if (bubble) bubble.insertAdjacentHTML("beforebegin", html);
+  else manga.insertAdjacentHTML("beforeend", html);
+}
+
 export function mountProjects(root: HTMLElement) {
+  const section = root.querySelector<HTMLElement>(".projects");
+  if (!section) return;
+  // only ids that numbers.ts knows but the page doesn't (yet): say so in dev
+  if (DEV) {
+    const missing = [...new Set(NUMBERS.map((n) => n.panel))].filter((p) => !section.querySelector(`[data-panel="${p}"]`));
+    if (missing.length) console.info(`[numbers] no panel yet for: ${missing.join(", ")}`);
+  }
+  const panels = section.querySelectorAll<HTMLElement>("[data-panel]");
+  panels.forEach((el) => { fillArt(el); fillNumbers(el); });
+  document.addEventListener(LANG_EVENT, () => panels.forEach(fillNumbers));
+  initXray(section);
+
   // every panel rises in once it is reached (the start state is in sections.css);
   // panels are tall, so 10 % on screen is enough
   reveal(root.querySelectorAll(".proj"), { threshold: 0.1 });

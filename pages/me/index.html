@@ -115,33 +115,52 @@
             <h2 id="projects-title" data-i18n="proj.title">Projekte</h2>
           </div>
         </header>
-        <!-- data-dg: which diagram projects.ts draws in here; without JS the
-             noscript line names its parts instead -->
+        <!-- Every panel has two layers (konzept-projekte.md 1d), the same
+             markup for all of them:
+               .proj-manga  title, what it is, bubble (+ scene/kanji and the
+                            teaser, added by projects.ts from panels.ts and
+                            numbers.ts)
+               .proj-xray   diagram, bullets (+ the number bar from numbers.ts)
+             The X-ray switch (xray.ts, only with JS) hides .proj-xray until
+             it is switched on; without JS both layers show, one under the
+             other. data-panel: the panel's id in panels.ts and numbers.ts.
+             data-dg: which diagram projects.ts draws in; without JS the
+             noscript line names its parts instead. -->
         <!-- YourBrand: one "manga page" of three panels under one title,
              proj--big/medium/small are their places in its grid. The other
              projects follow as panels of their own grid (proj-grid). -->
-        <section class="proj-group" aria-labelledby="yourbrand-title">
-          <h3 id="yourbrand-title" class="proj-group-title">YourBrand</h3>
-          <article class="proj proj--big">
-            <div class="proj-dg" data-dg="baukasten"><noscript><p data-i18n="dg.baukasten">Systemdiagramm Baukasten: Module, Config pro Mandant, eigene DB pro Mandant, Branding</p></noscript></div>
-            <div class="proj-text">
+        <section class="proj-group" data-panel="yourbrand" aria-labelledby="yourbrand-title">
+          <div class="proj-manga proj-group-head">
+            <h3 id="yourbrand-title" class="proj-group-title">YourBrand</h3>
+          </div>
+          <article class="proj proj--big" data-panel="baukasten">
+            <div class="proj-manga">
               <h4 data-i18n="proj.baukasten.title">Der Baukasten</h4>
+              <div class="bubble">
+                <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
+                <p data-i18n="proj.baukasten.annoyed">RolesGuard las Metadaten auf Klassenebene nicht → 16 Admin-Routen waren für jeden eingeloggten User offen. Gefunden und gefixt.</p>
+              </div>
+            </div>
+            <div class="proj-xray">
+              <div class="proj-dg" data-dg="baukasten"><noscript><p data-i18n="dg.baukasten">Systemdiagramm Baukasten: Module, Config pro Mandant, eigene DB pro Mandant, Branding</p></noscript></div>
               <h5 data-i18n="proj.special">Was es besonders macht</h5>
               <ul>
                 <li data-i18n="proj.baukasten.b1">Modular: aus denselben Modulen entsteht Dating-App, Community oder Vereinsplattform</li>
                 <li data-i18n="proj.baukasten.b2">Neuer Mandant = neue Config, kein neuer Code</li>
                 <li data-i18n="proj.baukasten.b3">~450 h, Katalog mit 200 Endpunkten</li>
               </ul>
-              <div class="bubble">
-                <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
-                <p data-i18n="proj.baukasten.annoyed">RolesGuard las Metadaten auf Klassenebene nicht → 16 Admin-Routen waren für jeden eingeloggten User offen. Gefunden und gefixt.</p>
-              </div>
             </div>
           </article>
-          <article class="proj proj--medium">
-            <div class="proj-dg" data-dg="db"><noscript><p data-i18n="dg.db">Systemdiagramm Datenbank: Backend, Pool (20), PostgreSQL + PostGIS</p></noscript></div>
-            <div class="proj-text">
+          <article class="proj proj--medium" data-panel="db">
+            <div class="proj-manga">
               <h4 data-i18n="proj.db.title">Datenbank &amp; SQL</h4>
+              <div class="bubble">
+                <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
+                <p data-i18n="proj.db.annoyed">Chat-Zeitstempel kamen von der Node-Uhr statt aus der DB → unter Last Hunderte 500er. [KEVIN: Fix in einem Satz]</p>
+              </div>
+            </div>
+            <div class="proj-xray">
+              <div class="proj-dg" data-dg="db"><noscript><p data-i18n="dg.db">Systemdiagramm Datenbank: Backend, Pool (20), PostgreSQL + PostGIS</p></noscript></div>
               <h5 data-i18n="proj.special">Was es besonders macht</h5>
               <ul>
                 <li data-i18n="proj.db.b1">Bulk-Seed scheiterte am Postgres-Limit von 65.535 Parametern (~9.360 User) → Chunking</li>
@@ -149,16 +168,18 @@
                 <li data-i18n="proj.db.b3">PostGIS für die Umkreissuche</li>
                 <li data-i18n="proj.db.b4">[KEVIN: 1–2 Queries mit EXPLAIN ANALYZE vorher/nachher in ms]</li>
               </ul>
-              <div class="bubble">
-                <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
-                <p data-i18n="proj.db.annoyed">Chat-Zeitstempel kamen von der Node-Uhr statt aus der DB → unter Last Hunderte 500er. [KEVIN: Fix in einem Satz]</p>
-              </div>
             </div>
           </article>
-          <article class="proj proj--small">
-            <div class="proj-dg" data-dg="loadtest"><noscript><p data-i18n="dg.loadtest">Systemdiagramm Loadtest: Ziel, Engine, nginx, YourBrand, check</p></noscript></div>
-            <div class="proj-text">
+          <article class="proj proj--small" data-panel="loadtest">
+            <div class="proj-manga">
               <h4 data-i18n="proj.loadtest.title">Lastgenerator in C++</h4>
+              <div class="bubble">
+                <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
+                <p data-i18n="proj.loadtest.annoyed">bcrypt beim Login blockierte den Thread-Pool und bremste alle anderen Routen mit; eine Admin-Route lieferte 34 MB pro Aufruf.</p>
+              </div>
+            </div>
+            <div class="proj-xray">
+              <div class="proj-dg" data-dg="loadtest"><noscript><p data-i18n="dg.loadtest">Systemdiagramm Loadtest: Ziel, Engine, nginx, YourBrand, check</p></noscript></div>
               <h5 data-i18n="proj.special">Was es besonders macht</h5>
               <ul>
                 <li data-i18n="proj.loadtest.b1">Eigener Generator ohne Libraries (feste Rate, epoll, keep-alive)</li>
@@ -167,19 +188,22 @@
                 <li data-i18n="proj.loadtest.result">Ergebnis: [KEVIN: X req/s auf Laptop, 1 Instanz] → Ziel: 50k User × 1 Klick/30 s ≈ 1.667 req/s → [KEVIN: n Instanzen]</li>
                 <li data-i18n="proj.loadtest.before">Vorher/Nachher: Admin-Route 34 MB → [KEVIN: neue Größe] pro Aufruf; Chat-500er → [KEVIN: neue Zahl]</li>
               </ul>
-              <div class="bubble">
-                <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
-                <p data-i18n="proj.loadtest.annoyed">bcrypt beim Login blockierte den Thread-Pool und bremste alle anderen Routen mit; eine Admin-Route lieferte 34 MB pro Aufruf.</p>
-              </div>
             </div>
           </article>
         </section>
         <div class="proj-grid">
-          <article class="proj proj--wide">
-            <div class="proj-dg" data-dg="tschobbo"><noscript><p data-i18n="dg.tschobbo">Systemdiagramm TschoBBo: Jobbörsen, Scraper, Filter, Anschreiben, Review, Gmail-Entwurf</p></noscript></div>
-            <div class="proj-text">
+          <article class="proj proj--wide" data-panel="tschobbo">
+            <div class="proj-manga">
               <p class="sec-kicker" data-i18n="proj.tschobbo.kicker">Bewerbungs-Bot</p>
               <h3>TschoBBo</h3>
+              <div class="bubble">
+                <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
+                <p data-i18n="proj.tschobbo.annoyed">Ich habe viel zu lange am LLM-Filter herumprobiert, obwohl klar war, dass er für eine Aufgabe zu langsam ist, die ein Regex in Sekunden löst. Die Lehre habe ich mitgenommen: das Sprachmodell nur dort einsetzen, wo es wirklich etwas bringt — beim Anschreiben, nicht beim Filtern.</p>
+              </div>
+              <a class="proj-link" href="https://github.com/Saos-EBB/JoBBoT" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <div class="proj-xray">
+              <div class="proj-dg" data-dg="tschobbo"><noscript><p data-i18n="dg.tschobbo">Systemdiagramm TschoBBo: Jobbörsen, Scraper, Filter, Anschreiben, Review, Gmail-Entwurf</p></noscript></div>
               <h4 data-i18n="proj.special">Was es besonders macht</h4>
               <ul>
                 <li data-i18n="proj.tschobbo.b1">Scrapt österreichische Jobbörsen, filtert per Regex oder JEV, einem kleinen lokalen Modell</li>
@@ -187,55 +211,57 @@
                 <li data-i18n="proj.tschobbo.b3">Versand bleibt bewusst manuell</li>
                 <li data-i18n="proj.tschobbo.b4">Läuft komplett lokal auf [KEVIN: Hardware], [KEVIN: X s pro Anschreiben], [KEVIN: GPU ja/nein].</li>
               </ul>
-              <div class="bubble">
-                <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
-                <p data-i18n="proj.tschobbo.annoyed">Ich habe viel zu lange am LLM-Filter herumprobiert, obwohl klar war, dass er für eine Aufgabe zu langsam ist, die ein Regex in Sekunden löst. Die Lehre habe ich mitgenommen: das Sprachmodell nur dort einsetzen, wo es wirklich etwas bringt — beim Anschreiben, nicht beim Filtern.</p>
-              </div>
-              <a class="proj-link" href="https://github.com/Saos-EBB/JoBBoT" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
           </article>
-          <!-- Web-Labs: slim card without a pipeline -->
-          <article class="proj proj--slim">
-            <div class="proj-text">
+          <!-- Web-Labs: slim card without a pipeline; its lines ("limit tested /
+               learned", konzept 4c) are X-ray content -->
+          <article class="proj proj--slim" data-panel="labs">
+            <div class="proj-manga">
               <h3>Web-Labs</h3>
+            </div>
+            <div class="proj-xray">
               <ul>
                 <li><b>less adhd</b> (Dark Mode): <span data-i18n="proj.labs.less">[KEVIN: welches Limit getestet, was gelernt – 1 Zeile] [KEVIN: Link]</span></li>
                 <li><b>adhd active</b> (Blue Theme): <span data-i18n="proj.labs.active">[KEVIN: welches Limit getestet, was gelernt – 1 Zeile] [KEVIN: Link]</span></li>
               </ul>
             </div>
           </article>
-          <article class="proj proj--left">
-            <div class="proj-dg" data-dg="oskalizer"><noscript><p data-i18n="dg.oskalizer">Systemdiagramm Oskalizer: Tastatur + Maus, Oskalizer, Vollbild, Piper TTS</p></noscript></div>
-            <div class="proj-text">
+          <article class="proj proj--left" data-panel="oskalizer">
+            <div class="proj-manga">
               <p class="sec-kicker" data-i18n="proj.oskalizer.kicker">Tastatur-Spielplatz für meinen Sohn</p>
               <h3>Oskalizer</h3>
+              <div class="bubble">
+                <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
+                <p data-i18n="proj.oskalizer.annoyed">Gehämmert wird schneller, als eine Stimme sprechen kann. Die Sprache wird pro Taste in einem eigenen Thread berechnet, jeder Auftrag bekommt eine Nummer, und was veraltet ist, wird verworfen — sonst hinkt der Ton dem Kind hinterher.</p>
+              </div>
+            </div>
+            <div class="proj-xray">
+              <div class="proj-dg" data-dg="oskalizer"><noscript><p data-i18n="dg.oskalizer">Systemdiagramm Oskalizer: Tastatur + Maus, Oskalizer, Vollbild, Piper TTS</p></noscript></div>
               <h4 data-i18n="proj.special">Was es besonders macht</h4>
               <ul>
                 <li data-i18n="proj.oskalizer.b1">Tastatur und Maus werden exklusiv übernommen: er hämmert, das System bleibt unangetastet</li>
                 <li data-i18n="proj.oskalizer.b2">Erst bunte Kleckse, jetzt Buchstaben mit Tier und Stimme: „A wie Affe“</li>
                 <li data-i18n="proj.oskalizer.b3">Modus Tippen: er schreibt, Enter liest es ihm vor</li>
               </ul>
-              <div class="bubble">
-                <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
-                <p data-i18n="proj.oskalizer.annoyed">Gehämmert wird schneller, als eine Stimme sprechen kann. Die Sprache wird pro Taste in einem eigenen Thread berechnet, jeder Auftrag bekommt eine Nummer, und was veraltet ist, wird verworfen — sonst hinkt der Ton dem Kind hinterher.</p>
-              </div>
             </div>
           </article>
-          <article class="proj proj--right">
-            <div class="proj-dg" data-dg="aniscript"><noscript><p data-i18n="dg.aniscript">Systemdiagramm AniScript: Streaming-Seite, ScriptCat, Autoplay, Intro-Skip, Fortschritt</p></noscript></div>
-            <div class="proj-text">
+          <article class="proj proj--right" data-panel="aniscript">
+            <div class="proj-manga">
               <p class="sec-kicker" data-i18n="proj.aniscript.kicker">Userscript (adaptiert, dann neu geschrieben)</p>
               <h3>AniScript</h3>
+              <div class="bubble">
+                <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
+                <p data-i18n="proj.aniscript.annoyed">Lange ein Render-Bug mit Darstellungsfehlern — Ursache war nicht das Script, sondern der Userscript-Manager unter Braves Umstieg von Manifest V2 auf V3. Der Wechsel von Violentmonkey zu ScriptCat hat's behoben, das mit MV3 sauber zurechtkam.</p>
+              </div>
+            </div>
+            <div class="proj-xray">
+              <div class="proj-dg" data-dg="aniscript"><noscript><p data-i18n="dg.aniscript">Systemdiagramm AniScript: Streaming-Seite, ScriptCat, Autoplay, Intro-Skip, Fortschritt</p></noscript></div>
               <h4 data-i18n="proj.special">Was es besonders macht</h4>
               <ul>
                 <li data-i18n="proj.aniscript.b1">Komplett neu geschrieben: ~1000 statt ~5000 Zeilen</li>
                 <li data-i18n="proj.aniscript.b2">Autoplay, Intro-Skip, Auto-nächste-Folge, Skip-Hotkeys, Fortschritt</li>
                 <li data-i18n="proj.aniscript.b3">Jede Debug-Erkenntnis als Kommentar direkt im Code</li>
               </ul>
-              <div class="bubble">
-                <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
-                <p data-i18n="proj.aniscript.annoyed">Lange ein Render-Bug mit Darstellungsfehlern — Ursache war nicht das Script, sondern der Userscript-Manager unter Braves Umstieg von Manifest V2 auf V3. Der Wechsel von Violentmonkey zu ScriptCat hat's behoben, das mit MV3 sauber zurechtkam.</p>
-              </div>
             </div>
           </article>
         </div>

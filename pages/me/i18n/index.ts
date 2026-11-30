@@ -22,6 +22,12 @@ function initialLang(): Lang {
 
 let lang: Lang = initialLang();
 
+/** The current language (for what is formatted rather than looked up, e.g. numbers). */
+export const currentLang = () => lang;
+
+/** Fired on document after every applyLang(), for generated parts that format per language. */
+export const LANG_EVENT = "me:lang";
+
 const warned = new Set<string>();
 
 /** The text for `key` in the current language; an empty EN text falls back to DE (warned once per key; tsc already demands every key in en.ts). */
@@ -57,6 +63,7 @@ export function applyLang(root: ParentNode = document) {
       el.setAttribute(attr, t(key as Key));
     }
   });
+  document.dispatchEvent(new Event(LANG_EVENT));
 }
 
 /** The DE/EN buttons in the header (`nav`), aria-pressed on the current one. */
