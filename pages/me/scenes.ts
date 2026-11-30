@@ -43,7 +43,7 @@ import quatschWebm from "../../assets/styled/quatsch.webm";
 import quatschMp4 from "../../assets/styled/quatsch.mp4";
 import quatschPoster from "../../assets/styled/quatsch-poster.webp";
 import { calm } from "./motion";
-import { t, type Key } from "./i18n";
+import { tHtml, type Key } from "./i18n";
 
 type Seal = { x: number; y: number; size: number };
 // a finished drawing: grayscale, multiplied onto paper + an accent wash
@@ -141,14 +141,14 @@ const drawnHtml = (d: Drawn) => `
     <picture>
       <source type="image/avif" srcset="${d.avif[0]} 600w, ${d.avif[1]} ${d.w}w" sizes="(max-width: 760px) 92vw, 60vw">
       <img src="${d.webp[1]}" srcset="${d.webp[0]} 600w, ${d.webp[1]} ${d.w}w" sizes="(max-width: 760px) 92vw, 60vw"
-        width="${d.w}" height="${d.h}" loading="lazy" decoding="async" alt="${t(d.label)}" data-i18n-attr="alt:${d.label}">
+        width="${d.w}" height="${d.h}" loading="lazy" decoding="async" alt="${tHtml(d.label)}" data-i18n-attr="alt:${d.label}">
     </picture>
     ${sealHtml(d.seal)}
   </div>`;
 
 const clipHtml = (c: Clip) => `
   <div class="art art-clip" style="--ar:${c.w}/${c.h}">
-    <video muted loop playsinline preload="none" poster="${c.poster}" width="${c.w}" height="${c.h}" aria-label="${t(c.label)}" data-i18n-attr="aria-label:${c.label}">
+    <video muted loop playsinline preload="none" poster="${c.poster}" width="${c.w}" height="${c.h}" aria-label="${tHtml(c.label)}" data-i18n-attr="aria-label:${c.label}">
       <source src="${c.webm}" type="video/webm">
       <source src="${c.mp4}" type="video/mp4">
     </video>
@@ -165,7 +165,7 @@ function panelHtml(p: Panel) {
   const [fx, fy] = p.focus ?? [0.5, 0.5];
   return `<figure class="panel${p.inset ? " panel-inset" : ""}" style="${place};--ar:${media.w}/${media.h}">
     <div class="panel-in" style="--cut:polygon(${cut});--fx:${fx};--fy:${fy}">${p.clip ? clipHtml(p.clip) : drawnHtml(p.drawn!)}</div>
-    <figcaption style="${cap}" data-i18n="${p.caption}">${t(p.caption)}</figcaption>
+    <figcaption style="${cap}" data-i18n="${p.caption}">${tHtml(p.caption)}</figcaption>
   </figure>`;
 }
 

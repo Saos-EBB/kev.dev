@@ -10,9 +10,10 @@ const CV = (look: string) => `/cv/lebenslauf-kevin-schaberl-${look === "paper" ?
 export function mountHero(root: HTMLElement) {
   const hero = root.querySelector<HTMLElement>(".hero")!;
 
-  // the CV matches the colorway (light PDF on paper, dark PDF on the dark looks)
-  const cv = hero.querySelector<HTMLAnchorElement>(".hero-cv")!;
-  const setCv = () => (cv.href = CV(document.documentElement.dataset.look ?? "gift"));
+  // the CV links (here and in the contact section) match the colorway
+  // (light PDF on paper, dark PDF on the dark looks)
+  const cvs = root.querySelectorAll<HTMLAnchorElement>(".hero-cv");
+  const setCv = () => cvs.forEach((a) => (a.href = CV(document.documentElement.dataset.look ?? "gift")));
   setCv();
   new MutationObserver(setCv).observe(document.documentElement, {
     attributes: true,

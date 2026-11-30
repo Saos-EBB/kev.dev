@@ -221,8 +221,7 @@
   /* the diagram reaches to the panel's ink at the sides: every pixel counts for its labels */
   .proj-dg { margin-inline: calc(var(--ink) - var(--pad)); padding: var(--s1); border-width: 3px 0; }
   .proj-group { padding: var(--s2); border-width: 4px; box-shadow: 6px 6px 0 var(--accent); }
-  .proj--wide { grid-template-columns: minmax(0, 1fr); }
-  .proj--wide { gap: var(--s4); }
+  .proj--wide { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
   .proj h3, .proj-group-title, .proj-group .proj h4 { font-size: clamp(20px, 5.6vw, 28px); }
   .proj-group-title { font-size: clamp(26px, 8vw, 36px); padding: var(--s2) var(--s2) 0; }
   .reveal-on .proj:not(.is-in) { translate: 0 24px; }

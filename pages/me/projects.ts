@@ -9,7 +9,7 @@ import "./sections.css";
 import gsap from "gsap";
 import { calm } from "./motion";
 import { reveal } from "./reveal";
-import { t, isKey, type Key } from "./i18n";
+import { tHtml, isKey, type Key } from "./i18n";
 
 // label/sub: a dictionary key (i18n/de.ts) or, for names and tech terms, the text itself
 type Node = { id: string; label: string; sub?: string; x: number; y: number };
@@ -79,9 +79,10 @@ const DIAGRAMS: Record<string, Diagram> = {
 };
 
 const NODE_W = 118, NODE_H = 46;
+const PAD = 16; // room above and below the nodes in the viewBox
 
 // a node's text: translated (and marked for the switch) when it's a key
-const text = (s: string) => (isKey(s) ? `<tspan data-i18n="${s}">${t(s)}</tspan>` : s);
+const text = (s: string) => (isKey(s) ? `<tspan data-i18n="${s}">${tHtml(s)}</tspan>` : s);
 
 // `key`: the diagram's name in DIAGRAMS, also its dictionary key (dg.<key>) for the aria-label
 function diagram(key: string, p: Diagram) {
@@ -105,7 +106,10 @@ function diagram(key: string, p: Diagram) {
       ${n.sub ? `<text x="${NODE_W / 2}" y="35" class="dg-sub">${text(n.sub)}</text>` : ""}
     </g>`,
   );
-  return `<svg class="dg" viewBox="0 0 400 240" role="img" aria-label="${t(`dg.${key}` as Key)}" data-i18n-attr="aria-label:dg.${key}">
+  // as tall as its nodes (a one-row diagram stays a strip), 400 wide like the grid
+  const ys = p.nodes.map((n) => n.y);
+  const top = Math.min(...ys) - NODE_H / 2 - PAD, height = Math.max(...ys) - Math.min(...ys) + NODE_H + 2 * PAD;
+  return `<svg class="dg" viewBox="0 ${top} 400 ${height}" role="img" aria-label="${tHtml(`dg.${key}` as Key)}" data-i18n-attr="aria-label:dg.${key}">
     <defs><marker id="dg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
     ${paths.join("")}${nodes.join("")}
   </svg>`;
@@ -121,12 +125,9 @@ export function mountProjects(root: HTMLElement) {
   });
   // connections light up one after another while the diagram scrolls through
   root.querySelectorAll<SVGSVGElement>(".projects .dg").forEach((svg) => {
+    if (calm) return; // drawn complete, nothing moves
     const edges = svg.querySelectorAll(".dg-edge");
     const nodes = svg.querySelectorAll(".dg-node");
-    if (calm) {
-      svg.classList.add("lit");
-      return;
-    }
     const tl = gsap.timeline({ scrollTrigger: { trigger: svg, start: "top 75%", end: "bottom 45%", scrub: true } });
     tl.from(nodes, { opacity: 0.25, stagger: 0.1, duration: 0.2 }, 0);
     edges.forEach((e, i) => tl.fromTo(e, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "none" }, 0.1 + i * 0.25));

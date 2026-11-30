@@ -8,7 +8,7 @@ import { en } from "./en";
 
 export type { Key };
 
-export type Lang = "de" | "en";
+type Lang = "de" | "en";
 const KEY = "kev-me-lang";
 
 // the visitor's earlier choice, else the browser's language (en* → en), else de
@@ -20,7 +20,7 @@ function initialLang(): Lang {
   return navigator.language.toLowerCase().startsWith("en") ? "en" : "de";
 }
 
-export let lang: Lang = initialLang();
+let lang: Lang = initialLang();
 
 const warned = new Set<string>();
 
@@ -35,6 +35,12 @@ export function t(key: Key): string {
   }
   return de[key];
 }
+
+// the HTML-special characters, for texts put into generated markup
+const ESC: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
+
+/** t(), escaped for markup built as a string (attribute values and text alike). */
+export const tHtml = (key: Key) => t(key).replace(/[&<>"]/g, (c) => ESC[c]);
 
 /** true when `s` is a dictionary key (the diagrams mix keys with names and tech terms). */
 export const isKey = (s: string): s is Key => Object.hasOwn(de, s);
