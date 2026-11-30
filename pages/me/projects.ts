@@ -1,12 +1,14 @@
-// Section 4 "Projekte": per project a system diagram (SVG nodes + paths, the
-// connections light up while you scroll, stroke-dashoffset), next to it what
-// makes it special and what annoyed me. The copy is in index.html (mine from
+// Section 4 "Projekte", every project a manga panel (sections.css): a system
+// diagram (SVG nodes + paths, the connections light up while you scroll,
+// stroke-dashoffset), with it what makes it special and what annoyed me
+// (a speech bubble). The copy is in index.html (mine from
 // projects-data.ts, cut to max. three sentences); here only the diagrams,
 // which follow the pipelines described there. Each <div data-dg="…"> in the
 // markup gets the diagram with the same key.
 import "./sections.css";
 import gsap from "gsap";
 import { calm } from "./motion";
+import { reveal } from "./reveal";
 import { t, isKey, type Key } from "./i18n";
 
 // label/sub: a dictionary key (i18n/de.ts) or, for names and tech terms, the text itself
@@ -110,6 +112,9 @@ function diagram(key: string, p: Diagram) {
 }
 
 export function mountProjects(root: HTMLElement) {
+  // every panel rises in once it is reached (the start state is in sections.css);
+  // panels are tall, so 10 % on screen is enough
+  reveal(root.querySelectorAll(".proj"), { threshold: 0.1 });
   // draw each diagram into its placeholder (replaces the noscript fallback)
   root.querySelectorAll<HTMLElement>(".proj-dg[data-dg]").forEach((el) => {
     el.innerHTML = diagram(el.dataset.dg!, DIAGRAMS[el.dataset.dg!]);

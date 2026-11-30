@@ -73,7 +73,7 @@ body { padding-bottom: var(--bar-h); } /* at the end the footer sits below the l
 .me-legacy li a { font-family: var(--font-display); color: var(--text); font-size: 20px; }
 
 /* content on top of a busy background: every block sits on a plate */
-.plates .hero-text, .plates .sec-head > div:not(.holo), .plates .proj-text, .plates .why-lines,
+.plates .hero-text, .plates .sec-head > div:not(.holo), .plates .why-lines,
 .plates .contact-actions {
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   border: 3px solid var(--text); box-shadow: 8px 8px 0 var(--accent); padding: var(--s4);

@@ -1,5 +1,5 @@
-// One scroll reveal for the whole page (journey panels, later the project
-// panels): each element gets the class `is-in` once about 30 % of it is on
+// One scroll reveal for the whole page (journey panels, project panels):
+// each element gets the class `is-in` once about 30 % of it (or `threshold`) is on
 // screen, then it isn't watched any more. The hidden start state is the
 // component's own CSS, written under html.reveal-on (set here), e.g.
 //   .reveal-on .journey-step:not(.is-in) { opacity: 0; }

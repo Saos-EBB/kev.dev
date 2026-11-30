@@ -72,37 +72,37 @@
           <li class="journey-step">
             <span class="journey-when" data-i18n="journey.bootcamp.when">Okt 2025</span>
             <p class="journey-what" data-i18n="journey.bootcamp.what">Full-Stack-Bootcamp bei Talent Hub – IT Ibis Acam in Linz, die Basics von Hand: Java, OOP, SQL, Datenstrukturen.</p>
-            <p class="journey-why"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.bootcamp.why">[KEVIN: Wann war dein erstes Hello World in Java, und warum hast du angefangen?]</span></p>
+            <p class="journey-why bubble"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.bootcamp.why">[KEVIN: Wann war dein erstes Hello World in Java, und warum hast du angefangen?]</span></p>
           </li>
           <li class="journey-step">
             <span class="journey-when" data-i18n="journey.first.when">[KEVIN: wann]</span>
             <p class="journey-what" data-i18n="journey.first.what">Ein Passwort-Cracker, eine Tamagotchi-App und ein Unity-Spiel, das ich nach zwei Wochen verworfen habe.</p>
-            <p class="journey-why"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.first.why">[KEVIN: warum]</span></p>
+            <p class="journey-why bubble"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.first.why">[KEVIN: warum]</span></p>
           </li>
           <li class="journey-step">
             <span class="journey-when" data-i18n="journey.yourbrand.when">Apr – Jun 2026</span>
             <p class="journey-what" data-i18n="journey.yourbrand.what">YourBrand, mein Abschlussprojekt: ein modulares White-Label-SaaS, ca. 450 h. Am Anfang stand ein „Das schaffst du nicht“.</p>
-            <p class="journey-why"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.yourbrand.why">Wollte lernen, wie man Software modular baut und ein echtes Produkt mit Businesslogik auf die Beine stellt.</span></p>
+            <p class="journey-why bubble"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.yourbrand.why">Wollte lernen, wie man Software modular baut und ein echtes Produkt mit Businesslogik auf die Beine stellt.</span></p>
           </li>
           <li class="journey-step">
             <span class="journey-when" data-i18n="journey.cert.when">Jun 2026</span>
             <p class="journey-what" data-i18n="journey.cert.what">Zertifikat Junior Developer.</p>
-            <p class="journey-why"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.cert.why">[KEVIN: was hat es dir bedeutet]</span></p>
+            <p class="journey-why bubble"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.cert.why">[KEVIN: was hat es dir bedeutet]</span></p>
           </li>
           <li class="journey-step">
             <span class="journey-when" data-i18n="journey.loadtest.when">Jul 2026</span>
             <p class="journey-what" data-i18n="journey.loadtest.what">Der Lasttest für YourBrand, erst als Bash-Skript, dann als eigener Lastgenerator in C++.</p>
-            <p class="journey-why"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.loadtest.why">Wissen statt raten, wie viel YourBrand aushält — und dabei lernen, wo ein Backend unter Last wirklich einknickt.</span></p>
+            <p class="journey-why bubble"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.loadtest.why">Wissen statt raten, wie viel YourBrand aushält — und dabei lernen, wo ein Backend unter Last wirklich einknickt.</span></p>
           </li>
           <li class="journey-step">
             <span class="journey-when" data-i18n="journey.kevdev.when">Sep 2026</span>
             <p class="journey-what" data-i18n="journey.kevdev.what">kev.dev, der sechste Anlauf auf eine eigene Seite. Dazu der Oskalizer für meinen Sohn.</p>
-            <p class="journey-why"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.kevdev.why">Ein Portfolio, das man erlebt statt liest — und in dem jedes Element einen Grund hat.</span></p>
+            <p class="journey-why bubble"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.kevdev.why">Ein Portfolio, das man erlebt statt liest — und in dem jedes Element einen Grund hat.</span></p>
           </li>
           <li class="journey-step">
             <span class="journey-when" data-i18n="journey.today.when">heute</span>
             <p class="journey-what" data-i18n="journey.today.what">[KEVIN: woran arbeitest du gerade]</p>
-            <p class="journey-why"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.today.why">[KEVIN: warum]</span></p>
+            <p class="journey-why bubble"><b data-i18n="journey.whyLabel">warum</b> <span data-i18n="journey.today.why">[KEVIN: warum]</span></p>
           </li>
         </ol>
       </section>
@@ -117,8 +117,9 @@
         </header>
         <!-- data-dg: which diagram projects.ts draws in here; without JS the
              noscript line names its parts instead -->
-        <!-- YourBrand: one "manga page" of three panels under one title;
-             proj--big/medium/small are the hooks for the panel grid -->
+        <!-- YourBrand: one "manga page" of three panels under one title,
+             proj--big/medium/small are their places in its grid. The other
+             projects follow as panels of their own grid (proj-grid). -->
         <section class="proj-group" aria-labelledby="yourbrand-title">
           <h3 id="yourbrand-title" class="proj-group-title">YourBrand</h3>
           <article class="proj proj--big">
@@ -131,11 +132,13 @@
                 <li data-i18n="proj.baukasten.b2">Neuer Mandant = neue Config, kein neuer Code</li>
                 <li data-i18n="proj.baukasten.b3">~450 h, Katalog mit 200 Endpunkten</li>
               </ul>
-              <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
-              <p data-i18n="proj.baukasten.annoyed">RolesGuard las Metadaten auf Klassenebene nicht → 16 Admin-Routen waren für jeden eingeloggten User offen. Gefunden und gefixt.</p>
+              <div class="bubble">
+                <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
+                <p data-i18n="proj.baukasten.annoyed">RolesGuard las Metadaten auf Klassenebene nicht → 16 Admin-Routen waren für jeden eingeloggten User offen. Gefunden und gefixt.</p>
+              </div>
             </div>
           </article>
-          <article class="proj proj--medium proj-flip">
+          <article class="proj proj--medium">
             <div class="proj-dg" data-dg="db"><noscript><p data-i18n="dg.db">Systemdiagramm Datenbank: Backend, Pool (20), PostgreSQL + PostGIS</p></noscript></div>
             <div class="proj-text">
               <h4 data-i18n="proj.db.title">Datenbank &amp; SQL</h4>
@@ -146,8 +149,10 @@
                 <li data-i18n="proj.db.b3">PostGIS für die Umkreissuche</li>
                 <li data-i18n="proj.db.b4">[KEVIN: 1–2 Queries mit EXPLAIN ANALYZE vorher/nachher in ms]</li>
               </ul>
-              <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
-              <p data-i18n="proj.db.annoyed">Chat-Zeitstempel kamen von der Node-Uhr statt aus der DB → unter Last Hunderte 500er. [KEVIN: Fix in einem Satz]</p>
+              <div class="bubble">
+                <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
+                <p data-i18n="proj.db.annoyed">Chat-Zeitstempel kamen von der Node-Uhr statt aus der DB → unter Last Hunderte 500er. [KEVIN: Fix in einem Satz]</p>
+              </div>
             </div>
           </article>
           <article class="proj proj--small">
@@ -162,68 +167,78 @@
                 <li data-i18n="proj.loadtest.result">Ergebnis: [KEVIN: X req/s auf Laptop, 1 Instanz] → Ziel: 50k User × 1 Klick/30 s ≈ 1.667 req/s → [KEVIN: n Instanzen]</li>
                 <li data-i18n="proj.loadtest.before">Vorher/Nachher: Admin-Route 34 MB → [KEVIN: neue Größe] pro Aufruf; Chat-500er → [KEVIN: neue Zahl]</li>
               </ul>
-              <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
-              <p data-i18n="proj.loadtest.annoyed">bcrypt beim Login blockierte den Thread-Pool und bremste alle anderen Routen mit; eine Admin-Route lieferte 34 MB pro Aufruf.</p>
+              <div class="bubble">
+                <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
+                <p data-i18n="proj.loadtest.annoyed">bcrypt beim Login blockierte den Thread-Pool und bremste alle anderen Routen mit; eine Admin-Route lieferte 34 MB pro Aufruf.</p>
+              </div>
             </div>
           </article>
         </section>
-        <article class="proj proj-flip">
-          <div class="proj-dg" data-dg="tschobbo"><noscript><p data-i18n="dg.tschobbo">Systemdiagramm TschoBBo: Jobbörsen, Scraper, Filter, Anschreiben, Review, Gmail-Entwurf</p></noscript></div>
-          <div class="proj-text">
-            <p class="sec-kicker" data-i18n="proj.tschobbo.kicker">Bewerbungs-Bot</p>
-            <h3>TschoBBo</h3>
-            <h4 data-i18n="proj.special">Was es besonders macht</h4>
-            <ul>
-              <li data-i18n="proj.tschobbo.b1">Scrapt österreichische Jobbörsen, filtert per Regex oder JEV, einem kleinen lokalen Modell</li>
-              <li data-i18n="proj.tschobbo.b2">Schreibt Anschreiben lokal mit llama.cpp und Gemma 4 — keine Cloud</li>
-              <li data-i18n="proj.tschobbo.b3">Versand bleibt bewusst manuell</li>
-              <li data-i18n="proj.tschobbo.b4">Läuft komplett lokal auf [KEVIN: Hardware], [KEVIN: X s pro Anschreiben], [KEVIN: GPU ja/nein].</li>
-            </ul>
-            <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
-            <p data-i18n="proj.tschobbo.annoyed">Ich habe viel zu lange am LLM-Filter herumprobiert, obwohl klar war, dass er für eine Aufgabe zu langsam ist, die ein Regex in Sekunden löst. Die Lehre habe ich mitgenommen: das Sprachmodell nur dort einsetzen, wo es wirklich etwas bringt — beim Anschreiben, nicht beim Filtern.</p>
-            <a class="proj-link" href="https://github.com/Saos-EBB/JoBBoT" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </article>
-        <!-- Web-Labs: slim card without a pipeline -->
-        <article class="proj proj--slim">
-          <div class="proj-text">
-            <h3>Web-Labs</h3>
-            <ul>
-              <li><b>less adhd</b> (Dark Mode): <span data-i18n="proj.labs.less">[KEVIN: welches Limit getestet, was gelernt – 1 Zeile] [KEVIN: Link]</span></li>
-              <li><b>adhd active</b> (Blue Theme): <span data-i18n="proj.labs.active">[KEVIN: welches Limit getestet, was gelernt – 1 Zeile] [KEVIN: Link]</span></li>
-            </ul>
-          </div>
-        </article>
-        <article class="proj">
-          <div class="proj-dg" data-dg="oskalizer"><noscript><p data-i18n="dg.oskalizer">Systemdiagramm Oskalizer: Tastatur + Maus, Oskalizer, Vollbild, Piper TTS</p></noscript></div>
-          <div class="proj-text">
-            <p class="sec-kicker" data-i18n="proj.oskalizer.kicker">Tastatur-Spielplatz für meinen Sohn</p>
-            <h3>Oskalizer</h3>
-            <h4 data-i18n="proj.special">Was es besonders macht</h4>
-            <ul>
-              <li data-i18n="proj.oskalizer.b1">Tastatur und Maus werden exklusiv übernommen: er hämmert, das System bleibt unangetastet</li>
-              <li data-i18n="proj.oskalizer.b2">Erst bunte Kleckse, jetzt Buchstaben mit Tier und Stimme: „A wie Affe“</li>
-              <li data-i18n="proj.oskalizer.b3">Modus Tippen: er schreibt, Enter liest es ihm vor</li>
-            </ul>
-            <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
-            <p data-i18n="proj.oskalizer.annoyed">Gehämmert wird schneller, als eine Stimme sprechen kann. Die Sprache wird pro Taste in einem eigenen Thread berechnet, jeder Auftrag bekommt eine Nummer, und was veraltet ist, wird verworfen — sonst hinkt der Ton dem Kind hinterher.</p>
-          </div>
-        </article>
-        <article class="proj proj-flip">
-          <div class="proj-dg" data-dg="aniscript"><noscript><p data-i18n="dg.aniscript">Systemdiagramm AniScript: Streaming-Seite, ScriptCat, Autoplay, Intro-Skip, Fortschritt</p></noscript></div>
-          <div class="proj-text">
-            <p class="sec-kicker" data-i18n="proj.aniscript.kicker">Userscript (adaptiert, dann neu geschrieben)</p>
-            <h3>AniScript</h3>
-            <h4 data-i18n="proj.special">Was es besonders macht</h4>
-            <ul>
-              <li data-i18n="proj.aniscript.b1">Komplett neu geschrieben: ~1000 statt ~5000 Zeilen</li>
-              <li data-i18n="proj.aniscript.b2">Autoplay, Intro-Skip, Auto-nächste-Folge, Skip-Hotkeys, Fortschritt</li>
-              <li data-i18n="proj.aniscript.b3">Jede Debug-Erkenntnis als Kommentar direkt im Code</li>
-            </ul>
-            <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
-            <p data-i18n="proj.aniscript.annoyed">Lange ein Render-Bug mit Darstellungsfehlern — Ursache war nicht das Script, sondern der Userscript-Manager unter Braves Umstieg von Manifest V2 auf V3. Der Wechsel von Violentmonkey zu ScriptCat hat's behoben, das mit MV3 sauber zurechtkam.</p>
-          </div>
-        </article>
+        <div class="proj-grid">
+          <article class="proj proj--wide">
+            <div class="proj-dg" data-dg="tschobbo"><noscript><p data-i18n="dg.tschobbo">Systemdiagramm TschoBBo: Jobbörsen, Scraper, Filter, Anschreiben, Review, Gmail-Entwurf</p></noscript></div>
+            <div class="proj-text">
+              <p class="sec-kicker" data-i18n="proj.tschobbo.kicker">Bewerbungs-Bot</p>
+              <h3>TschoBBo</h3>
+              <h4 data-i18n="proj.special">Was es besonders macht</h4>
+              <ul>
+                <li data-i18n="proj.tschobbo.b1">Scrapt österreichische Jobbörsen, filtert per Regex oder JEV, einem kleinen lokalen Modell</li>
+                <li data-i18n="proj.tschobbo.b2">Schreibt Anschreiben lokal mit llama.cpp und Gemma 4 — keine Cloud</li>
+                <li data-i18n="proj.tschobbo.b3">Versand bleibt bewusst manuell</li>
+                <li data-i18n="proj.tschobbo.b4">Läuft komplett lokal auf [KEVIN: Hardware], [KEVIN: X s pro Anschreiben], [KEVIN: GPU ja/nein].</li>
+              </ul>
+              <div class="bubble">
+                <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
+                <p data-i18n="proj.tschobbo.annoyed">Ich habe viel zu lange am LLM-Filter herumprobiert, obwohl klar war, dass er für eine Aufgabe zu langsam ist, die ein Regex in Sekunden löst. Die Lehre habe ich mitgenommen: das Sprachmodell nur dort einsetzen, wo es wirklich etwas bringt — beim Anschreiben, nicht beim Filtern.</p>
+              </div>
+              <a class="proj-link" href="https://github.com/Saos-EBB/JoBBoT" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+          <!-- Web-Labs: slim card without a pipeline -->
+          <article class="proj proj--slim">
+            <div class="proj-text">
+              <h3>Web-Labs</h3>
+              <ul>
+                <li><b>less adhd</b> (Dark Mode): <span data-i18n="proj.labs.less">[KEVIN: welches Limit getestet, was gelernt – 1 Zeile] [KEVIN: Link]</span></li>
+                <li><b>adhd active</b> (Blue Theme): <span data-i18n="proj.labs.active">[KEVIN: welches Limit getestet, was gelernt – 1 Zeile] [KEVIN: Link]</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="proj proj--left">
+            <div class="proj-dg" data-dg="oskalizer"><noscript><p data-i18n="dg.oskalizer">Systemdiagramm Oskalizer: Tastatur + Maus, Oskalizer, Vollbild, Piper TTS</p></noscript></div>
+            <div class="proj-text">
+              <p class="sec-kicker" data-i18n="proj.oskalizer.kicker">Tastatur-Spielplatz für meinen Sohn</p>
+              <h3>Oskalizer</h3>
+              <h4 data-i18n="proj.special">Was es besonders macht</h4>
+              <ul>
+                <li data-i18n="proj.oskalizer.b1">Tastatur und Maus werden exklusiv übernommen: er hämmert, das System bleibt unangetastet</li>
+                <li data-i18n="proj.oskalizer.b2">Erst bunte Kleckse, jetzt Buchstaben mit Tier und Stimme: „A wie Affe“</li>
+                <li data-i18n="proj.oskalizer.b3">Modus Tippen: er schreibt, Enter liest es ihm vor</li>
+              </ul>
+              <div class="bubble">
+                <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
+                <p data-i18n="proj.oskalizer.annoyed">Gehämmert wird schneller, als eine Stimme sprechen kann. Die Sprache wird pro Taste in einem eigenen Thread berechnet, jeder Auftrag bekommt eine Nummer, und was veraltet ist, wird verworfen — sonst hinkt der Ton dem Kind hinterher.</p>
+              </div>
+            </div>
+          </article>
+          <article class="proj proj--right">
+            <div class="proj-dg" data-dg="aniscript"><noscript><p data-i18n="dg.aniscript">Systemdiagramm AniScript: Streaming-Seite, ScriptCat, Autoplay, Intro-Skip, Fortschritt</p></noscript></div>
+            <div class="proj-text">
+              <p class="sec-kicker" data-i18n="proj.aniscript.kicker">Userscript (adaptiert, dann neu geschrieben)</p>
+              <h3>AniScript</h3>
+              <h4 data-i18n="proj.special">Was es besonders macht</h4>
+              <ul>
+                <li data-i18n="proj.aniscript.b1">Komplett neu geschrieben: ~1000 statt ~5000 Zeilen</li>
+                <li data-i18n="proj.aniscript.b2">Autoplay, Intro-Skip, Auto-nächste-Folge, Skip-Hotkeys, Fortschritt</li>
+                <li data-i18n="proj.aniscript.b3">Jede Debug-Erkenntnis als Kommentar direkt im Code</li>
+              </ul>
+              <div class="bubble">
+                <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
+                <p data-i18n="proj.aniscript.annoyed">Lange ein Render-Bug mit Darstellungsfehlern — Ursache war nicht das Script, sondern der Userscript-Manager unter Braves Umstieg von Manifest V2 auf V3. Der Wechsel von Violentmonkey zu ScriptCat hat's behoben, das mit MV3 sauber zurechtkam.</p>
+              </div>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section class="sec why" id="warum" aria-labelledby="why-title">
