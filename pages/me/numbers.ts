@@ -84,8 +84,8 @@ export const NUMBERS: NumberEntry[] = [
   },
   {
     id: "db-fk-index", panel: "db", labelKey: "num.fkNoIndex",
-    value: 39, of: 71, unit: "",
-    source: "YBalt README:830; 0904cd0",
+    from: 39, value: 0, of: 71, unit: "",
+    source: "backend/README.md:830 (Audit 2026-10-27); backend/migrations/014_fk_missing_indexes.sql (0904cd0)",
     date: "2026-10-27", env: "num.env.open", status: "belegt",
   },
   {
@@ -110,9 +110,9 @@ export const NUMBERS: NumberEntry[] = [
   },
   {
     id: "lt-under-load", panel: "loadtest", labelKey: "num.underLoad",
-    value: 101, of: 200, unit: "",
-    source: "76cc945; LT engine/cpp/README.md:71",
-    date: "2026-10-23", env: "num.env.open", status: "belegt",
+    value: 100, of: 198, unit: "",
+    source: "data/graphs/baukasten.json (YourBrand d5c628f × loadtest endpoints.tsv)",
+    date: "2026-10-23", env: "num.env.codeVsCatalog", status: "belegt",
   },
   {
     id: "lt-budgets", panel: "loadtest", labelKey: "num.budgets",
