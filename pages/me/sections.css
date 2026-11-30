@@ -186,19 +186,28 @@
 .why-line:nth-child(2) { color: var(--accent); padding-left: 6vw; }
 .why-line:nth-child(3) { padding-left: 12vw; }
 
-/* --- contact: actions + git log --- */
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s6); align-items: start; }
+/* --- contact: the calm end, on purpose ---
+   After the manga panels: no motion, no ink, no tone. Page colours, thin
+   lines, monospace and room. The kanji stands still here. */
+.contact { padding-block: calc(var(--s7) * 1.5); }
+.contact .holo-tilt, .contact .holo-glyph { animation: none; }
+/* plates (base.css) here: one quiet sheet instead of the offset-shadow blocks */
+.plates .contact .sec-head > div:not(.holo) { border-width: 1px; box-shadow: none; }
+.contact-body { max-width: 1200px; }
+.plates .contact-body { background: color-mix(in srgb, var(--bg) 90%, transparent); border: 1px solid var(--text-soft); padding: var(--s5); }
+.contact-offer { max-width: 64ch; margin-bottom: var(--s6); color: var(--text-soft); }
+.contact-offer p { margin: 0 0 var(--s3); }
+.contact-offer p:first-child { color: var(--text); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); } /* one column: the log gets the full width */
 .contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s4); }
 .contact-mail { font: 400 clamp(20px, 2.6vw, 34px)/1.1 var(--font-display); overflow-wrap: anywhere; }
-.gitlog { background: var(--surface); color: var(--on-surface); border: 4px solid var(--on-surface); padding: var(--s4); font-size: 13px; overflow: hidden; }
-.gitlog-cmd { margin: 0 0 var(--s3); opacity: 0.7; }
+/* hash  dd.mm.yyyy HH:MM  message, one line each; the message cuts off at the edge */
+.gitlog { font-size: 13px; line-height: 1.7; color: var(--text-soft); }
+.gitlog-cmd { margin: 0 0 var(--s3); color: var(--text); }
 .gitlog ol { list-style: none; margin: 0; padding: 0; }
-.gitlog li { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s2); padding: 3px 0; border-bottom: 1px dashed color-mix(in srgb, var(--on-surface) 20%, transparent); }
-.gitlog li.head { grid-template-columns: auto auto 1fr auto; }
+.gitlog li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--s3); }
 .gl-hash { color: var(--accent); }
-.gl-ref { color: var(--accent); font-weight: 700; }
-.gl-subject { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gl-date { opacity: 0.6; }
+.gl-subject { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
 
 @media (max-width: 760px) {
   .journey { --ink: 3px; --gut: 4px; --slant: 14px; }
@@ -220,9 +229,9 @@
   .sec-head { flex-direction: column; align-items: flex-start; gap: var(--s3); }
   .sec-head .holo { width: 110px; --holo-size: 84px; }
   .contact-mail { font-size: 20px; }
-  .contact-grid { grid-template-columns: 1fr; }
+  .plates .contact-body { padding: var(--s4) var(--s3); }
   .why-line:nth-child(n) { padding-left: 0; }
-  .gl-date { display: none; }
-  .gitlog li, .gitlog li.head { grid-template-columns: auto 1fr; }
-  .gl-ref { display: none; }
+  /* hash and time on one line, the message below in full */
+  .gitlog li { grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--s3); padding-bottom: var(--s3); }
+  .gl-subject { grid-column: 1 / -1; white-space: normal; overflow-wrap: anywhere; }
 }

@@ -160,6 +160,9 @@ export const de = {
   "contact.kicker": "sprechen",
   "contact.title": "Contact",
   "contact.gitlog": "Die letzten Commits dieser Seite",
+  // the names (YourBrand, Tschobbo) stay as they are in every language
+  "contact.offer": "Was ich für dich bauen kann: Plattformen auf Basis von YourBrand · Produktseiten · Automatisierung wie Tschobbo",
+  "contact.demos": "Produkt-Demos: [KEVIN: Demo-Links mit je 1 Zeile Beschreibung]",
 } as const;
 
 export type Key = keyof typeof de;
