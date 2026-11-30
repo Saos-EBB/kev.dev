@@ -44,24 +44,26 @@ body { padding-bottom: var(--bar-h); } /* at the end the footer sits below the l
 .me-bar-home { font-family: var(--font-display); letter-spacing: 0.02em; }
 .me-bar-kanji { font-family: var(--font-kanji); color: var(--glow); }
 .me-bar-copy { color: var(--text-soft); }
-.me-looks { gap: var(--s3); }
+.me-lang, .me-looks { display: flex; gap: var(--s3); }
 .me-bar-short { display: none; }
-.me-looks button::before { content: "["; }
-.me-looks button::after { content: "]"; }
-.me-looks button[aria-pressed="true"] { color: var(--accent); }
+.me-lang button::before, .me-looks button::before { content: "["; }
+.me-lang button::after, .me-looks button::after { content: "]"; }
+.me-lang button[aria-pressed="true"], .me-looks button[aria-pressed="true"] { color: var(--accent); }
 
 @media (max-width: 760px) {
   :root { --bar-h: 40px; }
   .me-bar { grid-template-columns: auto auto; justify-content: space-between; gap: var(--s3); font-size: 12px; padding: 0 var(--s3); }
   .me-bar--top .me-bar-mid, .me-bar-copy, .me-bar-long { display: none; }
   .me-bar-short { display: inline; }
-  .me-bar-mid, .me-bar-end, .me-looks { gap: var(--s2); }
+  .me-bar-mid, .me-bar-end, .me-lang, .me-looks { gap: var(--s2); }
   .me-bar a, .me-bar button { padding: 12px 2px; }
 }
 @media (max-width: 420px) {
   .me-bar { font-size: 11px; letter-spacing: 0; padding: 0 var(--s2); }
   .me-bar--top .me-bar-home { font-size: 0; } /* only the kanji */
   .me-bar-kanji { font-size: 18px; }
+  /* room for both switches on 320 px: DE/EN without brackets, the accent marks the current one */
+  .me-lang button::before, .me-lang button::after { content: none; }
 }
 
 .me-legacy { max-width: 720px; margin: 0 auto; padding: var(--s7) var(--gutter); }

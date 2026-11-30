@@ -9,6 +9,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { initLookSwitch } from "./look";
+import { applyLang, initLangSwitch } from "./i18n";
 import { initBars } from "./bars";
 import { fillHolos } from "./holo";
 import { mountHero } from "./hero";
@@ -39,6 +40,9 @@ mountJourney(page);
 mountProjects(page);
 mountWhy(page);
 mountContact(page);
+// the stored or browser language over the static German texts, generated ones included
+applyLang();
+initLangSwitch(document.querySelector(".me-lang"));
 initLookSwitch(document.querySelector(".me-looks"));
 initBars();
 // blocks sit on plates over the moving background
