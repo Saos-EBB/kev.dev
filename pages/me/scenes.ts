@@ -3,11 +3,11 @@
 // diagonals with even gutters, some bleeding off the page edge, one inset
 // overlapping the others. Each picture fills its panel completely (cropped
 // like CSS cover, the cut hides the rest). My son is never recognizable:
-// the 息子 seal sits over his face.
+// the 息子 seal sits over his face. The heading is static (index.html); the
+// panels stay generated here: geometry, cuts and the hashed asset URLs are data.
 import "./sections.css";
 import "./scenes.css";
 import gsap from "gsap";
-import { holo } from "./holo";
 // me throwing him up, drawn as a manga panel (his face under the seal, tools/assets.sh)
 import wurfTone from "../../assets/styled/wurf-drawn-tone.webp";
 import wurfAvifS from "../../assets/styled/wurf-drawn-600.avif";
@@ -168,19 +168,10 @@ function panelHtml(p: Panel) {
 }
 
 export function mountScenes(root: HTMLElement) {
-  root.insertAdjacentHTML(
-    "beforeend",
-    `<section class="sec scenes" aria-labelledby="scenes-title">
-      <header class="sec-head">
-        ${holo("遊")}
-        <div>
-          <p class="sec-kicker">遊 · asobi · spielen</p>
-          <h2 id="scenes-title">Das bin ich</h2>
-        </div>
-      </header>
-      <div class="scenes-page" style="--page-ar:${PAGE_W}/${PAGE_H}">${PANELS.map(panelHtml).join("")}</div>
-    </section>`,
-  );
+  // the heading is in index.html; the panels are laid out from the geometry above
+  const page = root.querySelector<HTMLElement>(".scenes-page")!;
+  page.style.setProperty("--page-ar", `${PAGE_W}/${PAGE_H}`);
+  page.innerHTML = PANELS.map(panelHtml).join("");
   playClips(root);
   if (calm) return;
   // panels slam in one after another, like turning to the page

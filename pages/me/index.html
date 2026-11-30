@@ -24,7 +24,194 @@
       </nav>
       <nav class="me-looks me-bar-end" aria-label="Farbwelt"></nav>
     </header>
-    <main id="me"></main>
+    <main id="me">
+      <!-- All texts live here, readable without JS. The modules only add
+           behaviour (animations, switches) and fill in what is generated:
+           the kanji holograms (data-holo, holo.ts), the project diagrams
+           (data-dg, projects.ts), the scene panels (scenes.ts) and the git
+           log (contact.ts). /mockup reuses this <main> (vite.config.ts). -->
+      <section class="hero" id="top" aria-label="Kevin Schaberl">
+        <div class="hero-text">
+          <p class="hero-kicker">我 · ware · ich</p>
+          <h1 class="hero-name">Kevin<br><span>Schaberl</span></h1>
+          <p class="hero-role">Junior Software Developer<br>Raum Linz · remote im DACH-Raum</p>
+          <a class="hero-cv" href="/cv/lebenslauf-kevin-schaberl-dark.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a>
+        </div>
+        <div class="hero-art">
+          <span data-holo="我" data-depth="14"></span>
+        </div>
+        <p class="hero-scroll" aria-hidden="true">scroll ↓</p>
+      </section>
+
+      <section class="sec scenes" id="ich" aria-labelledby="scenes-title">
+        <header class="sec-head">
+          <span data-holo="遊"></span>
+          <div>
+            <p class="sec-kicker">遊 · asobi · spielen</p>
+            <h2 id="scenes-title">Das bin ich</h2>
+          </div>
+        </header>
+        <div class="scenes-page"></div>
+      </section>
+
+      <section class="sec journey" id="weg" aria-labelledby="journey-title">
+        <header class="sec-head">
+          <span data-holo="道"></span>
+          <div>
+            <p class="sec-kicker">道 · michi · der Weg</p>
+            <h2 id="journey-title">Journey</h2>
+            <p class="sec-lead">Ich lerne. Ich baue, um zu verstehen. Ich baue, weil ich es liebe.</p>
+          </div>
+        </header>
+        <ol class="journey-line">
+          <li class="journey-step">
+            <span class="journey-when">Okt 2025</span>
+            <p class="journey-what">Full-Stack-Bootcamp bei Talent Hub – IT Ibis Acam in Linz, die Basics von Hand: Java, OOP, SQL, Datenstrukturen.</p>
+            <p class="journey-why"><b>warum</b> [KEVIN: Wann war dein erstes Hello World in Java, und warum hast du angefangen?]</p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-when">[KEVIN: wann]</span>
+            <p class="journey-what">Ein Passwort-Cracker, eine Tamagotchi-App und ein Unity-Spiel, das ich nach zwei Wochen verworfen habe.</p>
+            <p class="journey-why"><b>warum</b> [KEVIN: warum]</p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-when">Apr – Jun 2026</span>
+            <p class="journey-what">YourBrand, mein Abschlussprojekt: ein modulares White-Label-SaaS, ca. 450 h. Am Anfang stand ein „Das schaffst du nicht“.</p>
+            <p class="journey-why"><b>warum</b> Wollte lernen, wie man Software modular baut und ein echtes Produkt mit Businesslogik auf die Beine stellt.</p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-when">Jun 2026</span>
+            <p class="journey-what">Zertifikat Junior Developer.</p>
+            <p class="journey-why"><b>warum</b> [KEVIN: was hat es dir bedeutet]</p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-when">Jul 2026</span>
+            <p class="journey-what">Der Lasttest für YourBrand, erst als Bash-Skript, dann als eigener Lastgenerator in C++.</p>
+            <p class="journey-why"><b>warum</b> Wissen statt raten, wie viel YourBrand aushält — und dabei lernen, wo ein Backend unter Last wirklich einknickt.</p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-when">Sep 2026</span>
+            <p class="journey-what">kev.dev, der sechste Anlauf auf eine eigene Seite. Dazu der Oskalizer für meinen Sohn.</p>
+            <p class="journey-why"><b>warum</b> Ein Portfolio, das man erlebt statt liest — und in dem jedes Element einen Grund hat.</p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-when">heute</span>
+            <p class="journey-what">[KEVIN: woran arbeitest du gerade]</p>
+            <p class="journey-why"><b>warum</b> [KEVIN: warum]</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="sec projects" id="projekte" aria-labelledby="projects-title">
+        <header class="sec-head">
+          <span data-holo="作"></span>
+          <div>
+            <p class="sec-kicker">作 · tsukuru · machen</p>
+            <h2 id="projects-title">Projekte</h2>
+            <p class="sec-lead">[KEVIN: Auswahl bestätigen. Noch ohne Texte im Repo: SAOS Hyprland-Desktop, Zombie-Incremental (Godot), Text-Roguelike, Streaming-Userscripts]</p>
+          </div>
+        </header>
+        <!-- data-dg: which diagram projects.ts draws in here; without JS the
+             noscript line names its parts instead -->
+        <article class="proj">
+          <div class="proj-dg" data-dg="tschobbo"><noscript><p>Systemdiagramm TschoBBo: Jobbörsen, Scraper, Filter, Anschreiben, Review, Gmail-Entwurf</p></noscript></div>
+          <div class="proj-text">
+            <p class="sec-kicker">Bewerbungs-Bot</p>
+            <h3>TschoBBo</h3>
+            <h4>Was es besonders macht</h4>
+            <ul>
+              <li>Scrapt österreichische Jobbörsen, filtert per Regex oder JEV, einem kleinen lokalen Modell</li>
+              <li>Schreibt Anschreiben lokal mit llama.cpp und Gemma 4 — keine Cloud</li>
+              <li>Versand bleibt bewusst manuell</li>
+            </ul>
+            <h4>Was mich genervt hat</h4>
+            <p>Ich habe viel zu lange am LLM-Filter herumprobiert, obwohl klar war, dass er für eine Aufgabe zu langsam ist, die ein Regex in Sekunden löst. Die Lehre habe ich mitgenommen: das Sprachmodell nur dort einsetzen, wo es wirklich etwas bringt — beim Anschreiben, nicht beim Filtern.</p>
+            <a class="proj-link" href="https://github.com/Saos-EBB/JoBBoT" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+        <article class="proj proj-flip">
+          <div class="proj-dg" data-dg="loadtest"><noscript><p>Systemdiagramm Loadtest: Ziel, Engine, nginx, YourBrand, check</p></noscript></div>
+          <div class="proj-text">
+            <p class="sec-kicker">Lastgenerator in C++</p>
+            <h3>Loadtest</h3>
+            <h4>Was es besonders macht</h4>
+            <ul>
+              <li>Eigener Lastgenerator in C++17: feste Rate, epoll, keep-alive, keine Libraries</li>
+              <li>Gewichteter Nutzer-Mix über einen Katalog von 200 YourBrand-Endpunkten, 101 davon unter Last</li>
+              <li>„check“ als Regel vor jeder größeren Änderung: bestanden nur ohne 5xx und in jedem p95-Budget</li>
+            </ul>
+            <h4>Was mich genervt hat</h4>
+            <p>Die Engpässe lagen selten dort, wo ich sie vermutet habe. bcrypt beim Login blockierte den Thread-Pool und bremste alle anderen Routen mit, eine Admin-Route lieferte 34 MB pro Aufruf, und im Chat stellte die Node-Uhr Zeitstempel vor dem Datenbank-Commit aus, was unter Last Hunderte 500er erzeugte. Jeder Fix kam erst, nachdem der Lasttest das Problem sichtbar gemacht hatte.</p>
+          </div>
+        </article>
+        <article class="proj">
+          <div class="proj-dg" data-dg="aniscript"><noscript><p>Systemdiagramm AniScript: Streaming-Seite, ScriptCat, Autoplay, Intro-Skip, Fortschritt</p></noscript></div>
+          <div class="proj-text">
+            <p class="sec-kicker">Userscript (adaptiert, dann neu geschrieben)</p>
+            <h3>AniScript</h3>
+            <h4>Was es besonders macht</h4>
+            <ul>
+              <li>Komplett neu geschrieben: ~1000 statt ~5000 Zeilen</li>
+              <li>Autoplay, Intro-Skip, Auto-nächste-Folge, Skip-Hotkeys, Fortschritt</li>
+              <li>Jede Debug-Erkenntnis als Kommentar direkt im Code</li>
+            </ul>
+            <h4>Was mich genervt hat</h4>
+            <p>Lange ein Render-Bug mit Darstellungsfehlern — Ursache war nicht das Script, sondern der Userscript-Manager unter Braves Umstieg von Manifest V2 auf V3. Der Wechsel von Violentmonkey zu ScriptCat hat's behoben, das mit MV3 sauber zurechtkam.</p>
+          </div>
+        </article>
+        <article class="proj proj-flip">
+          <div class="proj-dg" data-dg="oskalizer"><noscript><p>Systemdiagramm Oskalizer: Tastatur + Maus, Oskalizer, Vollbild, Piper TTS</p></noscript></div>
+          <div class="proj-text">
+            <p class="sec-kicker">Tastatur-Spielplatz für meinen Sohn</p>
+            <h3>Oskalizer</h3>
+            <h4>Was es besonders macht</h4>
+            <ul>
+              <li>Tastatur und Maus werden exklusiv übernommen: er hämmert, das System bleibt unangetastet</li>
+              <li>Erst bunte Kleckse, jetzt Buchstaben mit Tier und Stimme: „A wie Affe“</li>
+              <li>Modus Tippen: er schreibt, Enter liest es ihm vor</li>
+            </ul>
+            <h4>Was mich genervt hat</h4>
+            <p>Gehämmert wird schneller, als eine Stimme sprechen kann. Die Sprache wird pro Taste in einem eigenen Thread berechnet, jeder Auftrag bekommt eine Nummer, und was veraltet ist, wird verworfen — sonst hinkt der Ton dem Kind hinterher.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="sec why" id="warum" aria-labelledby="why-title">
+        <header class="sec-head">
+          <span data-holo="学"></span>
+          <div>
+            <p class="sec-kicker">学 · manabu · lernen</p>
+            <h2 id="why-title">Warum ich baue</h2>
+          </div>
+        </header>
+        <div class="why-lines">
+          <p class="why-line">Ich liebe es, wenn Entscheidungen aufeinander aufbauen und trotzdem zusammenpassen müssen.</p>
+          <p class="why-line">Ich kämpfe mich in Themen rein, von denen ich gestern noch keinen Plan hatte.</p>
+          <p class="why-line">Und ich hole 100 ms raus, obwohl's keiner merkt, oder breche nach einer Pause mein eigenes System und mache es besser.</p>
+        </div>
+      </section>
+
+      <section class="sec contact" id="kontakt" aria-labelledby="contact-title">
+        <header class="sec-head">
+          <span data-holo="話"></span>
+          <div>
+            <p class="sec-kicker">話 · hanasu · sprechen</p>
+            <h2 id="contact-title">Contact</h2>
+          </div>
+        </header>
+        <div class="contact-grid">
+          <div class="contact-actions">
+            <a class="contact-mail" href="mailto:kevin.schaberl.work@gmail.com">kevin.schaberl.work<wbr>@gmail.com</a>
+            <a class="hero-cv contact-cv" href="/cv/lebenslauf-kevin-schaberl-dark.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a>
+            <a class="contact-gh" href="https://github.com/Saos-EBB" target="_blank" rel="noopener">github.com/Saos-EBB ↗</a>
+          </div>
+          <div class="gitlog" aria-label="Die letzten Commits dieser Seite">
+            <p class="gitlog-cmd">$ git log --oneline</p>
+            <ol></ol>
+          </div>
+        </div>
+      </section>
+    </main>
     <footer class="me-bar me-bar--bottom">
       <span class="me-bar-copy">© <a href="https://github.com/saos-ebb" target="_blank" rel="noopener noreferrer">saos</a> / kevin schaberl</span>
       <nav class="me-bar-mid" aria-label="Mehr">
