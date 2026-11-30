@@ -19,6 +19,8 @@ import { mountProjects } from "./projects";
 import { mountWhy } from "./why";
 import { mountContact } from "./contact";
 import { mountSmoke } from "./smoke";
+import { initKanjiCards } from "./kanji";
+import { protectMedia } from "./protect";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -45,6 +47,8 @@ applyLang();
 initLangSwitch(document.querySelector(".me-lang"));
 initLookSwitch(document.querySelector(".me-looks"));
 initBars();
+initKanjiCards(); // after everything that renders kanji (holograms, the seal)
+protectMedia();
 // blocks sit on plates over the moving background
 document.documentElement.classList.add("plates");
 if (!document.documentElement.classList.contains("mock")) mountSmoke();

@@ -41,6 +41,10 @@
 }
 .art img, .art video { position: relative; display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 .art-clip video { filter: contrast(1.05); }
+/* a clear shield over every picture: right-click, long-press and drag hit it,
+   not the image or video, so the browser offers no "save as" (protect.ts) */
+.art::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.art-clip { cursor: pointer; }
 /* the seal over my son's face (erased in the files underneath) */
 .art-seal {
   position: absolute; aspect-ratio: 1; translate: -50% -50%; rotate: -7deg;

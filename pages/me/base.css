@@ -6,6 +6,8 @@ body { margin: 0; font: var(--fs-body)/1.55 var(--font-body); -webkit-font-smoot
 a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 a:hover { color: var(--accent); }
 img { max-width: 100%; display: block; }
+/* my pictures stay on the page (protect.ts): no drag, no long-press menu */
+img, video { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* header and footer, on every look (colors only from the tokens). Shown at

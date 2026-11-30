@@ -161,4 +161,13 @@ export const en: Record<Key, string> = {
   // the names (YourBrand, Tschobbo) stay as they are in every language
   "contact.offer": "What I can build for you: platforms based on YourBrand · product pages · automation like Tschobbo",
   "contact.demos": "Product demos: [KEVIN: demo links with 1 line of description each]",
+  // kanji hovercards (kanji.ts)
+  "kanji.hint": "Kanji",
+  "kanji.ware": "I, self",
+  "kanji.asobi": "play",
+  "kanji.michi": "way, path",
+  "kanji.tsukuru": "make, create",
+  "kanji.manabu": "learn",
+  "kanji.hanasu": "speak, talk",
+  "kanji.musuko": "son",
 };

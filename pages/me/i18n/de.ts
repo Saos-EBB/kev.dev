@@ -163,6 +163,15 @@ export const de = {
   // the names (YourBrand, Tschobbo) stay as they are in every language
   "contact.offer": "Was ich für dich bauen kann: Plattformen auf Basis von YourBrand · Produktseiten · Automatisierung wie Tschobbo",
   "contact.demos": "Produkt-Demos: [KEVIN: Demo-Links mit je 1 Zeile Beschreibung]",
+  // kanji hovercards (kanji.ts): what each kanji means
+  "kanji.hint": "Kanji",
+  "kanji.ware": "ich, selbst",
+  "kanji.asobi": "spielen, Spiel",
+  "kanji.michi": "Weg, Pfad",
+  "kanji.tsukuru": "machen, erschaffen",
+  "kanji.manabu": "lernen",
+  "kanji.hanasu": "sprechen, reden",
+  "kanji.musuko": "Sohn",
 } as const;
 
 export type Key = keyof typeof de;

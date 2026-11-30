@@ -49,7 +49,8 @@ type Seal = { x: number; y: number; size: number };
 // a finished drawing: grayscale, multiplied onto paper + an accent wash
 type Drawn = { avif: [string, string]; webp: [string, string]; tone: string; w: number; h: number; label: Key; seal?: Seal };
 // a drawn frame sequence on a loop, multiplied onto paper like a drawing
-type Clip = { webm: string; mp4: string; poster: string; w: number; h: number; label: Key };
+// delay: ms before its first start, so the clips beside each other don't move in step
+type Clip = { webm: string; mp4: string; poster: string; w: number; h: number; label: Key; delay?: number };
 type Pt = [number, number];
 // Geometry in page units: the page is PAGE_W × PAGE_H, x/y may run past it
 // (bleed). box = [x, y, w, h], cut = the panel's outline (absolute points
@@ -129,7 +130,7 @@ const PANELS: Panel[] = [
     cap: [946, 1206],
     focus: [0.5, 0],
     inset: true, // laid over the corners of the others, tilted
-    clip: { webm: skate1Webm, mp4: skate1Mp4, poster: skate1Poster, w: 538, h: 488, label: "scenes.noch.alt" },
+    clip: { webm: skate1Webm, mp4: skate1Mp4, poster: skate1Poster, w: 538, h: 488, label: "scenes.noch.alt", delay: 900 },
   },
 ];
 
@@ -148,7 +149,7 @@ const drawnHtml = (d: Drawn) => `
 
 const clipHtml = (c: Clip) => `
   <div class="art art-clip" style="--ar:${c.w}/${c.h}">
-    <video muted loop playsinline preload="none" poster="${c.poster}" width="${c.w}" height="${c.h}" aria-label="${tHtml(c.label)}" data-i18n-attr="aria-label:${c.label}">
+    <video data-delay="${c.delay ?? 0}" muted loop playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noplaybackrate noremoteplayback" preload="none" poster="${c.poster}" width="${c.w}" height="${c.h}" aria-label="${tHtml(c.label)}" data-i18n-attr="aria-label:${c.label}">
       <source src="${c.webm}" type="video/webm">
       <source src="${c.mp4}" type="video/mp4">
     </video>
@@ -185,19 +186,25 @@ export function mountScenes(root: HTMLElement) {
   });
 }
 
-// the clips loop only while on screen (and load only then); with calm motion
-// they stay on their first frame and start on a click instead
+// the clips loop only while on screen (and load only then). Never a player
+// UI (no controls, nothing to download from): with calm motion, or if the
+// browser blocks autoplay, they stay on their first frame and a tap on the
+// panel starts or stops them.
 function playClips(root: HTMLElement) {
   const clips = [...root.querySelectorAll<HTMLVideoElement>(".art-clip video")];
-  if (calm) {
-    for (const v of clips) v.controls = true;
-    return;
+  for (const v of clips) {
+    v.closest<HTMLElement>(".art-clip")!.addEventListener("click", () => (v.paused ? v.play().catch(() => {}) : v.pause()));
   }
+  if (calm) return;
+  const waiting = new Map<HTMLVideoElement, number>();
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       const v = e.target as HTMLVideoElement;
-      if (e.isIntersecting) v.play().catch(() => (v.controls = true)); // autoplay blocked: offer the button
-      else v.pause();
+      clearTimeout(waiting.get(v));
+      if (!e.isIntersecting) { v.pause(); continue; }
+      // the first start waits its delay; later ones (scrolled back) go at once
+      const delay = v.played.length ? 0 : Number(v.dataset.delay);
+      waiting.set(v, setTimeout(() => v.play().catch(() => {}), delay)); // autoplay blocked: the tap above starts it
     }
   }, { rootMargin: "100px" });
   for (const v of clips) io.observe(v);
