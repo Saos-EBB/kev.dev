@@ -26,8 +26,18 @@
 .proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-items: center; margin-bottom: var(--s7); }
 .proj-flip .proj-dg { order: 2; }
 .proj-dg { background: var(--surface); border: 4px solid var(--on-surface); box-shadow: 8px 8px 0 var(--accent); padding: var(--s3); }
-.proj h3 { font: 400 clamp(28px, 3.6vw, 44px)/1 var(--font-display); text-transform: uppercase; margin: 0 0 var(--s4); }
-.proj h4 { font-size: var(--fs-small); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin: var(--s4) 0 var(--s2); font-weight: 400; }
+/* project title; inside the YourBrand group the panel titles are h4 (under
+   the group's h3) and the two sub-headings drop to h5; long words like
+   LASTGENERATOR break instead of widening the column on phones */
+.proj h3, .proj-group-title, .proj-group .proj h4 { font: 400 clamp(28px, 3.6vw, 44px)/1 var(--font-display); text-transform: uppercase; margin: 0 0 var(--s4); color: inherit; letter-spacing: normal; hyphens: auto; overflow-wrap: anywhere; }
+/* YourBrand: one frame around its three panels (the panel grid comes later) */
+.proj-group { border: 4px solid var(--on-surface); padding: var(--s5); margin-bottom: var(--s7); }
+.proj-group-title { margin-bottom: var(--s5); }
+.proj-group .proj h4 { font-size: clamp(24px, 3vw, 36px); }
+.proj-group .proj:last-child { margin-bottom: 0; }
+/* Web-Labs: text only, no diagram */
+.proj--slim { grid-template-columns: minmax(0, 1fr); }
+.proj h4, .proj h5 { font-size: var(--fs-small); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin: var(--s4) 0 var(--s2); font-weight: 400; }
 .proj ul { margin: 0; padding-left: 1.1em; }
 .proj li { margin-bottom: var(--s1); }
 .proj-text p { margin: 0; color: var(--text-soft); }

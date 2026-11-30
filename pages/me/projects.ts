@@ -14,6 +14,25 @@ type Node = { id: string; label: string; sub?: string; x: number; y: number };
 type Diagram = { nodes: Node[]; edges: [string, string][] };
 
 const DIAGRAMS: Record<string, Diagram> = {
+  // YourBrand, big panel: one set of modules, per tenant its own config, database and branding
+  baukasten: {
+    nodes: [
+      { id: "modules", label: "dg.modules", x: 110, y: 60 },
+      { id: "config", label: "Config", sub: "dg.perTenant", x: 290, y: 60 },
+      { id: "db", label: "dg.ownDb", sub: "dg.perTenant", x: 290, y: 180 },
+      { id: "brand", label: "Branding", x: 110, y: 180 },
+    ],
+    edges: [["modules", "config"], ["config", "db"], ["db", "brand"]],
+  },
+  // YourBrand, medium panel
+  db: {
+    nodes: [
+      { id: "backend", label: "Backend", x: 60, y: 120 },
+      { id: "pool", label: "Pool (20)", x: 200, y: 120 },
+      { id: "pg", label: "PostgreSQL", sub: "+ PostGIS", x: 340, y: 120 },
+    ],
+    edges: [["backend", "pool"], ["pool", "pg"]],
+  },
   tschobbo: {
     nodes: [
       { id: "boards", label: "dg.boards", x: 60, y: 60 },
@@ -25,6 +44,7 @@ const DIAGRAMS: Record<string, Diagram> = {
     ],
     edges: [["boards", "scrape"], ["scrape", "filter"], ["filter", "letter"], ["letter", "review"], ["review", "gmail"]],
   },
+  // YourBrand, small panel: the load generator
   loadtest: {
     nodes: [
       { id: "target", label: "dg.target", sub: "target.sh", x: 60, y: 60 },
