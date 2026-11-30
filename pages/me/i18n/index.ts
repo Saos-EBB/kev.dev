@@ -24,7 +24,7 @@ let lang: Lang = initialLang();
 
 const warned = new Set<string>();
 
-/** The text for `key` in the current language; a missing EN text falls back to DE (warned once per key). */
+/** The text for `key` in the current language; an empty EN text falls back to DE (warned once per key; tsc already demands every key in en.ts). */
 export function t(key: Key): string {
   if (lang === "de") return de[key];
   const text = en[key];
