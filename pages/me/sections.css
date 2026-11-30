@@ -6,21 +6,82 @@
 .sec h2 { font: 400 var(--fs-h2)/0.95 var(--font-display); text-transform: uppercase; margin: 0; }
 .sec-lead { margin: var(--s3) 0 0; color: var(--text-soft); max-width: 60ch; }
 
-/* --- journey: a line down the left, drawn by scroll (--progress) --- */
-@property --progress { syntax: "<number>"; inherits: false; initial-value: 1; }
-.journey-line { list-style: none; margin: 0; padding: 0 0 0 var(--s5); position: relative; max-width: 820px; }
-.journey-line::before, .journey-line::after { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 3px; }
-.journey-line::before { background: color-mix(in srgb, var(--text) 15%, transparent); }
-.journey-line::after { background: var(--accent); transform-origin: top; transform: scaleY(var(--progress)); }
-.journey-step { position: relative; padding: 0 0 var(--s5); }
-.journey-step::before {
-  content: ""; position: absolute; left: calc(-1 * var(--s5) + 2px); top: 4px; width: 15px; height: 15px;
-  background: var(--bg); border: 3px solid var(--accent); rotate: 45deg; z-index: 1;
+/* --- journey: a "Bruch" into manga style, then every step a panel ---
+   Ink and gutter from the tokens: paper = --surface, ink = --on-surface, and
+   a --surface gutter around the ink, so the outline reads on dark looks too. */
+.journey { overflow-x: clip; } /* the break bleeds to the edges, panels slide in from outside */
+.journey { --ink: 4px; --gut: 6px; --slant: 44px; }
+
+/* the break: a full-width band cut diagonally; screentone dots behind
+   speedlines that radiate from a clear spot. The outline is a drop-shadow on
+   the element around its clipped ::before (clip-path would cut a border). */
+.journey-break {
+  height: clamp(110px, 16vw, 220px); margin: 0 calc(-1 * var(--gutter)) var(--s6);
+  filter:
+    drop-shadow(0 var(--ink) 0 var(--on-surface)) drop-shadow(0 calc(-1 * var(--ink)) 0 var(--on-surface))
+    drop-shadow(0 var(--gut) 0 var(--surface)) drop-shadow(0 calc(-1 * var(--gut)) 0 var(--surface));
 }
-.journey-when { font: 400 22px/1 var(--font-display); color: var(--accent); }
-.journey-what { margin: var(--s2) 0 var(--s1); font-size: 1.05em; }
-.journey-why { margin: 0; color: var(--text-soft); }
-.journey-why b { font-weight: 400; font-size: var(--fs-small); letter-spacing: 0.2em; text-transform: uppercase; color: var(--text); margin-right: var(--s2); }
+.journey-break::before {
+  content: ""; display: block; height: 100%;
+  clip-path: polygon(0 38%, 100% 0, 100% 62%, 0 100%);
+  background:
+    radial-gradient(ellipse 14% 40% at 68% 50%, var(--surface) 30%, transparent 100%),
+    repeating-conic-gradient(from 0deg at 68% 50%, var(--on-surface) 0 1.4deg, transparent 1.4deg 6deg),
+    radial-gradient(circle, var(--accent) 30%, transparent 34%) 0 0 / 8px 8px,
+    var(--surface);
+}
+
+/* the panels: one under another, alternating sides and slant. Layers inside
+   each <li>: ::before ink, ::after paper (both cut by the same polygon, the
+   paper inset by --ink, so the ink shows as an outline along every edge, the
+   slanted one too); text, date label and bubble sit on top, unclipped. The
+   gutter is a drop-shadow on the <li> (on the paper it's invisible). */
+.journey-panels { list-style: none; margin: 0 auto; padding: 0; max-width: 1040px; display: grid; gap: var(--s6); }
+.journey-step {
+  --cut: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  position: relative; isolation: isolate; width: min(100%, 760px);
+  padding: var(--s5) calc(var(--s4) + var(--slant)) var(--s4) var(--s4);
+  color: var(--on-surface);
+  filter:
+    drop-shadow(var(--gut) 0 0 var(--surface)) drop-shadow(calc(-1 * var(--gut)) 0 0 var(--surface))
+    drop-shadow(0 var(--gut) 0 var(--surface)) drop-shadow(0 calc(-1 * var(--gut)) 0 var(--surface));
+}
+.journey-step:nth-child(even) {
+  --cut: polygon(0 0, 100% 0, 100% 100%, var(--slant) 100%);
+  justify-self: end; padding-left: calc(var(--s4) + var(--slant)); padding-right: var(--s4);
+}
+.journey-step::before, .journey-step::after { content: ""; position: absolute; z-index: -1; clip-path: var(--cut); }
+.journey-step::before { inset: 0; background: var(--on-surface); }
+.journey-step::after { inset: var(--ink); background: var(--surface); }
+
+/* the date: a big label stuck over the panel's top edge */
+.journey-when {
+  position: absolute; top: 0; left: calc(-1 * var(--s2)); translate: 0 -55%; rotate: -3deg;
+  font: 400 clamp(24px, 3.2vw, 38px)/1 var(--font-display); padding: var(--s1) var(--s3) var(--s2);
+  background: var(--accent); color: var(--on-accent); border: 3px solid var(--on-surface);
+}
+.journey-step:nth-child(even) .journey-when { left: auto; right: calc(-1 * var(--s2)); rotate: 3deg; }
+.journey-what { margin: var(--s2) 0 var(--s4); font-size: 1.05em; }
+
+/* "warum" as a speech bubble, the tail points up at what happened */
+.journey-why {
+  position: relative; margin: 0; padding: var(--s3) var(--s4);
+  background: var(--surface); border: 3px solid var(--on-surface); border-radius: 28px;
+}
+.journey-why::before {
+  content: ""; position: absolute; top: -11px; left: 36px; width: 18px; height: 18px; rotate: 45deg;
+  background: var(--surface); border: solid var(--on-surface); border-width: 3px 0 0 3px;
+}
+.journey-why b { font-weight: 400; font-size: var(--fs-small); letter-spacing: 0.2em; text-transform: uppercase; color: var(--on-surface); margin-right: var(--s2); }
+
+/* slide in (reveal.ts sets html.reveal-on and .is-in): odd panels from the
+   left, even ones from the right, with a small turn */
+.reveal-on .journey-step { transition: opacity 0.5s ease-out, translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.reveal-on .journey-step:not(.is-in) { opacity: 0; translate: -80px 0; rotate: -2deg; }
+.reveal-on .journey-step:nth-child(even):not(.is-in) { translate: 80px 0; rotate: 2deg; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.force-motion) .reveal-on .journey-step { transition: none; opacity: 1; translate: none; rotate: none; }
+}
 
 /* --- projects: diagram + text, alternating sides --- */
 .proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-items: center; margin-bottom: var(--s7); }
@@ -70,6 +131,11 @@
 .gl-date { opacity: 0.6; }
 
 @media (max-width: 760px) {
+  .journey { --ink: 3px; --gut: 4px; --slant: 14px; }
+  .journey-step { width: 100%; padding-top: var(--s5); padding-bottom: var(--s3); }
+  .journey-why { padding: var(--s2) var(--s3); border-radius: 20px; }
+  .reveal-on .journey-step:not(.is-in) { translate: -32px 0; }
+  .reveal-on .journey-step:nth-child(even):not(.is-in) { translate: 32px 0; }
   .sec-head { flex-direction: column; align-items: flex-start; gap: var(--s3); }
   .sec-head .holo { width: 110px; --holo-size: 84px; }
   .contact-mail { font-size: 20px; }
