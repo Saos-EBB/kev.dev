@@ -17,6 +17,7 @@ import { mountScenes } from "./scenes";
 import { mountJourney } from "./journey";
 import { mountProjects } from "./projects";
 import { mountGalleries } from "./gallery";
+import { mountLightbox } from "./lightbox";
 import { mountWhy } from "./why";
 import { mountContact } from "./contact";
 import { initKanjiCards } from "./kanji";
@@ -43,6 +44,7 @@ mountScenes(page);
 mountJourney(page);
 mountProjects(page);
 mountGalleries(page);
+mountLightbox(page);
 mountWhy(page);
 mountContact(page);
 // the stored or browser language over the static German texts, generated ones included

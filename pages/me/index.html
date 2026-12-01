@@ -329,21 +329,29 @@
                 <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
                 <p data-i18n="proj.userscripts.annoyed">Lange ein Render-Bug mit Darstellungsfehlern — Ursache war nicht das Script, sondern der Userscript-Manager unter Braves Umstieg von Manifest V2 auf V3. Der Wechsel von Violentmonkey zu ScriptCat hat's behoben, das mit MV3 sauber zurechtkam.</p>
               </div>
-              <div class="gal" data-gallery role="group" aria-label="Screens von AniScript: UI des Scripts auf einem Test-Player" data-i18n-attr="aria-label:proj.userscripts.gal">
+              <div class="gal" data-gallery role="group" aria-label="Screens von AniScript und YouTubeScript: UI der Scripts auf Test-Seiten" data-i18n-attr="aria-label:proj.userscripts.gal">
                 <div class="gal-tabs" role="tablist" aria-label="Ansicht" data-i18n-attr="aria-label:gal.views" hidden>
                   <button type="button" role="tab" id="us-tab-menu" aria-controls="us-view-menu" aria-selected="true" data-i18n="proj.userscripts.gal.menu">Menü</button>
                   <button type="button" role="tab" id="us-tab-player" aria-controls="us-view-player" aria-selected="false" tabindex="-1" data-i18n="proj.userscripts.gal.player">Player</button>
+                  <button type="button" role="tab" id="us-tab-yt" aria-controls="us-view-yt" aria-selected="false" tabindex="-1" data-i18n="proj.userscripts.gal.yt">YouTube</button>
                 </div>
                 <div class="gal-view gal-view--menu" id="us-view-menu" role="tabpanel" aria-labelledby="us-tab-menu">
                   <ul class="gal-track" tabindex="0">
                     <li class="gal-slide"><figure><img src="/projects/userscripts/aniscript-settings.webp" width="700" height="760" loading="lazy" decoding="async" alt="AniScript-Menü auf einem Test-Player, Tab Wiedergabe: Autoplay, Intro-Skip, Auto nächste Folge, Countdown" data-i18n-attr="alt:proj.userscripts.s.settings"><figcaption aria-hidden="true" data-i18n="proj.userscripts.s.settings">AniScript-Menü auf einem Test-Player, Tab Wiedergabe: Autoplay, Intro-Skip, Auto nächste Folge, Countdown</figcaption></figure></li>
-                    <li class="gal-slide"><figure><img src="/projects/userscripts/aniscript-keys.webp" width="700" height="760" loading="lazy" decoding="async" alt="AniScript-Menü, Tab Tasten &amp; Daten: Sekunden pro Sprung-Taste, Episoden-Fortschritt zurücksetzen" data-i18n-attr="alt:proj.userscripts.s.keys"><figcaption aria-hidden="true" data-i18n="proj.userscripts.s.keys">AniScript-Menü, Tab Tasten &amp; Daten: Sekunden pro Sprung-Taste, Episoden-Fortschritt zurücksetzen</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/projects/userscripts/aniscript-keys.webp" width="700" height="760" loading="lazy" decoding="async" alt="AniScript-Menü, Tab Tasten &amp; Daten: Sekunden pro Sprung-Taste (X/C/V/B), Episoden-Fortschritt zurücksetzen" data-i18n-attr="alt:proj.userscripts.s.keys"><figcaption aria-hidden="true" data-i18n="proj.userscripts.s.keys">AniScript-Menü, Tab Tasten &amp; Daten: Sekunden pro Sprung-Taste (X/C/V/B), Episoden-Fortschritt zurücksetzen</figcaption></figure></li>
                   </ul>
                 </div>
-                <div class="gal-view gal-view--strip" id="us-view-player" role="tabpanel" aria-labelledby="us-tab-player" hidden>
+                <div class="gal-view gal-view--web" id="us-view-player" role="tabpanel" aria-labelledby="us-tab-player" hidden>
                   <ul class="gal-track" tabindex="0">
-                    <li class="gal-slide gal-crop-l"><figure><img data-src="/projects/userscripts/aniscript-skip-toast.webp" width="1920" height="190" loading="lazy" decoding="async" alt="UI des Scripts auf einem Test-Player: „+30s“ nach einem Sprung per Taste" data-i18n-attr="alt:proj.userscripts.s.skip"><figcaption aria-hidden="true" data-i18n="proj.userscripts.s.skip">UI des Scripts auf einem Test-Player: „+30s“ nach einem Sprung per Taste</figcaption></figure></li>
-                    <li class="gal-slide gal-crop-r"><figure><img data-src="/projects/userscripts/aniscript-next-countdown.webp" width="1920" height="190" loading="lazy" decoding="async" alt="UI des Scripts auf einem Test-Player: Countdown zur nächsten Folge, Esc bricht ab" data-i18n-attr="alt:proj.userscripts.s.next"><figcaption aria-hidden="true" data-i18n="proj.userscripts.s.next">UI des Scripts auf einem Test-Player: Countdown zur nächsten Folge, Esc bricht ab</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/userscripts/aniscript-skip-toast.webp" width="1120" height="630" loading="lazy" decoding="async" alt="UI des Scripts auf einem Test-Player: „+30s“ nach einem Sprung per Taste" data-i18n-attr="alt:proj.userscripts.s.skip"><figcaption aria-hidden="true" data-i18n="proj.userscripts.s.skip">UI des Scripts auf einem Test-Player: „+30s“ nach einem Sprung per Taste</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/userscripts/aniscript-next-countdown.webp" width="1120" height="630" loading="lazy" decoding="async" alt="UI des Scripts auf einem Test-Player: Countdown zur nächsten Folge, Esc bricht ab" data-i18n-attr="alt:proj.userscripts.s.next"><figcaption aria-hidden="true" data-i18n="proj.userscripts.s.next">UI des Scripts auf einem Test-Player: Countdown zur nächsten Folge, Esc bricht ab</figcaption></figure></li>
+                  </ul>
+                </div>
+                <div class="gal-view gal-view--web" id="us-view-yt" role="tabpanel" aria-labelledby="us-tab-yt" hidden>
+                  <ul class="gal-track" tabindex="0">
+                    <li class="gal-slide"><figure><img data-src="/projects/userscripts/youtube-tree.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="YouTubeScript: die Startseite als Text-Baum (Strg+K) – Meine Liste mit Sleep-Timer-Verlauf, Reihen mit Kanal, Dauer und Fortschritt; Test-Seite mit erfundenen Videos" data-i18n-attr="alt:proj.userscripts.s.yttree"><figcaption aria-hidden="true" data-i18n="proj.userscripts.s.yttree">YouTubeScript: die Startseite als Text-Baum (Strg+K) – Meine Liste mit Sleep-Timer-Verlauf, Reihen mit Kanal, Dauer und Fortschritt; Test-Seite mit erfundenen Videos</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/userscripts/youtube-list.webp" width="1600" height="900" loading="lazy" decoding="async" alt="YouTubeScript, ★ Meine Liste: Weiterschauen ab Sleep-Timer, angepinnte Videos mit Fortschritt, „eingeschlafen“-Marke" data-i18n-attr="alt:proj.userscripts.s.ytlist"><figcaption aria-hidden="true" data-i18n="proj.userscripts.s.ytlist">YouTubeScript, ★ Meine Liste: Weiterschauen ab Sleep-Timer, angepinnte Videos mit Fortschritt, „eingeschlafen“-Marke</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/userscripts/youtube-side.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="YouTubeScript: Baum als Sidebar neben dem Test-Player, oben rechts läuft der Sleep-Timer (Z)" data-i18n-attr="alt:proj.userscripts.s.ytside"><figcaption aria-hidden="true" data-i18n="proj.userscripts.s.ytside">YouTubeScript: Baum als Sidebar neben dem Test-Player, oben rechts läuft der Sleep-Timer (Z)</figcaption></figure></li>
                   </ul>
                 </div>
                 <div class="gal-nav" hidden>
@@ -514,6 +522,46 @@
               <div class="bubble">
                 <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
                 <p data-i18n="proj.kevdev.annoyed">Am Handy blieben die Karten des Projekt-Karussells außerhalb des Bildschirms: ScrollTrigger hat gemessen, bevor das Layout stand. Jetzt scrollt die Seite erst, wenn sie geladen und das Intro fertig ist.</p>
+              </div>
+              <!-- screens of the two earlier start pages (/lessAdhd, /adhdActivated),
+                   desktop and phone; gallery.ts, like the other panels -->
+              <div class="gal" data-gallery role="group" aria-label="Screens der früheren Startseiten lessAdhd und adhdActivated" data-i18n-attr="aria-label:proj.kevdev.gal">
+                <div class="gal-tabs" role="tablist" aria-label="Ansicht" data-i18n-attr="aria-label:gal.views" hidden>
+                  <button type="button" role="tab" id="kd-tab-less" aria-controls="kd-view-less" aria-selected="true" tabindex="0">Less</button>
+                  <button type="button" role="tab" id="kd-tab-act" aria-controls="kd-view-act" aria-selected="false" tabindex="-1">Activated</button>
+                  <button type="button" role="tab" id="kd-tab-mobile" aria-controls="kd-view-mobile" aria-selected="false" tabindex="-1" data-i18n="proj.baukasten.gal.mobile">Mobile</button>
+                </div>
+                <div class="gal-view gal-view--web" id="kd-view-less" role="tabpanel" aria-labelledby="kd-tab-less">
+                  <ul class="gal-track" tabindex="0">
+                    <li class="gal-slide"><figure><img src="/projects/kevdev/less-hero.webp" width="1440" height="900" loading="lazy" decoding="async" alt="lessAdhd: der Hero als Tuch-Simulation, der Name wird auf den Stoff getippt" data-i18n-attr="alt:proj.kevdev.s.less.hero"><figcaption aria-hidden="true" data-i18n="proj.kevdev.s.less.hero">lessAdhd: der Hero als Tuch-Simulation, der Name wird auf den Stoff getippt</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/projects/kevdev/less-projects.webp" width="1440" height="900" loading="lazy" decoding="async" alt="lessAdhd: Projekt-Karussell, die Karte von YourBrand mit dem 3D-Handy in der Mitte" data-i18n-attr="alt:proj.kevdev.s.less.projects"><figcaption aria-hidden="true" data-i18n="proj.kevdev.s.less.projects">lessAdhd: Projekt-Karussell, die Karte von YourBrand mit dem 3D-Handy in der Mitte</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/projects/kevdev/less-contact.webp" width="1440" height="900" loading="lazy" decoding="async" alt="lessAdhd: Kontakt mit GitHub-Beitragsraster" data-i18n-attr="alt:proj.kevdev.s.less.contact"><figcaption aria-hidden="true" data-i18n="proj.kevdev.s.less.contact">lessAdhd: Kontakt mit GitHub-Beitragsraster</figcaption></figure></li>
+                  </ul>
+                </div>
+                <div class="gal-view gal-view--web" id="kd-view-act" role="tabpanel" aria-labelledby="kd-tab-act" hidden>
+                  <ul class="gal-track" tabindex="0">
+                    <li class="gal-slide"><figure><img data-src="/projects/kevdev/act-room.webp" width="1440" height="900" loading="lazy" decoding="async" alt="adhdActivated: nach PRESS der Raum mit Blut an den Wänden, die Wörter führen zu den Seiten" data-i18n-attr="alt:proj.kevdev.s.act.room"><figcaption aria-hidden="true" data-i18n="proj.kevdev.s.act.room">adhdActivated: nach PRESS der Raum mit Blut an den Wänden, die Wörter führen zu den Seiten</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/kevdev/act-about.webp" width="1440" height="900" loading="lazy" decoding="async" alt="adhdActivated: Über mich, daneben der Hammer auf der Tastatur" data-i18n-attr="alt:proj.kevdev.s.act.about"><figcaption aria-hidden="true" data-i18n="proj.kevdev.s.act.about">adhdActivated: Über mich, daneben der Hammer auf der Tastatur</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/kevdev/act-projects.webp" width="1440" height="900" loading="lazy" decoding="async" alt="adhdActivated: Projekte, ein tl;dr pro Projekt neben seinem Modell" data-i18n-attr="alt:proj.kevdev.s.act.projects"><figcaption aria-hidden="true" data-i18n="proj.kevdev.s.act.projects">adhdActivated: Projekte, ein tl;dr pro Projekt neben seinem Modell</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/kevdev/act-contact.webp" width="1440" height="900" loading="lazy" decoding="async" alt="adhdActivated: Kontakt als Piñata, die Kontaktwege fliegen heraus" data-i18n-attr="alt:proj.kevdev.s.act.contact"><figcaption aria-hidden="true" data-i18n="proj.kevdev.s.act.contact">adhdActivated: Kontakt als Piñata, die Kontaktwege fliegen heraus</figcaption></figure></li>
+                  </ul>
+                </div>
+                <div class="gal-view gal-view--mobile" id="kd-view-mobile" role="tabpanel" aria-labelledby="kd-tab-mobile" hidden>
+                  <ul class="gal-track" tabindex="0">
+                    <li class="gal-slide"><figure><img data-src="/projects/kevdev/mobile/less-hero.webp" width="585" height="1266" loading="lazy" decoding="async" alt="lessAdhd am Handy: Hero" data-i18n-attr="alt:proj.kevdev.s.m.lesshero"><figcaption aria-hidden="true" data-i18n="proj.kevdev.s.m.lesshero">lessAdhd am Handy: Hero</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/kevdev/mobile/less-projects.webp" width="585" height="1266" loading="lazy" decoding="async" alt="lessAdhd am Handy: Projekte als Liste statt Karussell" data-i18n-attr="alt:proj.kevdev.s.m.lessprojects"><figcaption aria-hidden="true" data-i18n="proj.kevdev.s.m.lessprojects">lessAdhd am Handy: Projekte als Liste statt Karussell</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/kevdev/mobile/less-contact.webp" width="585" height="1266" loading="lazy" decoding="async" alt="lessAdhd am Handy: Kontakt" data-i18n-attr="alt:proj.kevdev.s.m.lesscontact"><figcaption aria-hidden="true" data-i18n="proj.kevdev.s.m.lesscontact">lessAdhd am Handy: Kontakt</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/kevdev/mobile/act-room.webp" width="585" height="1266" loading="lazy" decoding="async" alt="adhdActivated am Handy: der Raum" data-i18n-attr="alt:proj.kevdev.s.m.actroom"><figcaption aria-hidden="true" data-i18n="proj.kevdev.s.m.actroom">adhdActivated am Handy: der Raum</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/kevdev/mobile/act-about.webp" width="585" height="1266" loading="lazy" decoding="async" alt="adhdActivated am Handy: Über mich" data-i18n-attr="alt:proj.kevdev.s.m.actabout"><figcaption aria-hidden="true" data-i18n="proj.kevdev.s.m.actabout">adhdActivated am Handy: Über mich</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/kevdev/mobile/act-projects.webp" width="585" height="1266" loading="lazy" decoding="async" alt="adhdActivated am Handy: Projekte" data-i18n-attr="alt:proj.kevdev.s.m.actprojects"><figcaption aria-hidden="true" data-i18n="proj.kevdev.s.m.actprojects">adhdActivated am Handy: Projekte</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/kevdev/mobile/act-contact.webp" width="585" height="1266" loading="lazy" decoding="async" alt="adhdActivated am Handy: Kontakt" data-i18n-attr="alt:proj.kevdev.s.m.actcontact"><figcaption aria-hidden="true" data-i18n="proj.kevdev.s.m.actcontact">adhdActivated am Handy: Kontakt</figcaption></figure></li>
+                  </ul>
+                </div>
+                <div class="gal-nav" hidden>
+                  <button type="button" class="gal-prev" aria-label="Vorheriges Bild" data-i18n-attr="aria-label:gal.prev"><span aria-hidden="true">←</span></button>
+                  <span class="gal-count" aria-live="polite"></span>
+                  <button type="button" class="gal-next" aria-label="Nächstes Bild" data-i18n-attr="aria-label:gal.next"><span aria-hidden="true">→</span></button>
+                </div>
               </div>
             </div>
             <div class="proj-xray">

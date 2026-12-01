@@ -168,14 +168,29 @@
 .gal-count { font: 700 var(--fs-small)/1 var(--font-body); letter-spacing: 0.1em; font-variant-numeric: tabular-nums; }
 @media (max-width: 520px) { .gal-view--mobile .gal-track { --per: 2; } }
 /* AniScript's menus: portrait, so a fixed width (the second one peeks in)
-   instead of the full panel width; the player strips (1920 × 190, the UI
-   sits in one corner) are cut to the half that carries it, a smaller part
-   on phones, so its text stays readable */
+   instead of the full panel width */
 .gal .gal-view--menu .gal-slide { flex-basis: min(100%, 420px); }
-.gal-view--strip img { aspect-ratio: 960 / 190; object-fit: cover; }
-.gal-crop-l img { object-position: left center; }
-.gal-crop-r img { object-position: right center; }
-@media (max-width: 520px) { .gal-view--strip img { aspect-ratio: 560 / 190; } }
+
+/* image viewer (lightbox.ts): every project screen opens big on a click */
+.lb-zoom { cursor: zoom-in; }
+.lb-zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lb {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: var(--s3);
+  display: none; flex-direction: column; gap: var(--s2); border: 0; background: rgb(0 0 0 / 0.88); color: #fff; overscroll-behavior: contain;
+}
+.lb[open] { display: flex; }
+.lb::backdrop { background: transparent; }
+.lb-fig { flex: 1; min-height: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s2); }
+.lb-img { display: block; min-height: 0; max-width: 100%; max-height: calc(100% - 4em); width: auto; height: auto; object-fit: contain; border: 3px solid var(--surface); background: var(--on-surface); }
+.lb-cap { max-width: 70ch; padding: var(--s1) var(--s2); background: var(--surface); color: var(--on-surface); border: 3px solid var(--on-surface); font: var(--fs-small)/1.35 var(--font-body); text-align: center; }
+.lb-bar { display: flex; align-items: center; justify-content: center; gap: var(--s3); }
+.lb-bar button { min-width: 48px; min-height: 44px; padding: 4px var(--s3); border: 3px solid var(--on-surface); background: var(--surface); color: var(--on-surface); font: 700 20px/1 var(--font-body); cursor: pointer; }
+.lb-bar button[hidden] { display: none; }
+.lb-bar button:disabled { opacity: 0.35; cursor: default; }
+.lb-bar button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lb-count { font: 700 var(--fs-small)/1 var(--font-body); letter-spacing: 0.1em; font-variant-numeric: tabular-nums; }
+.lb-close { margin-left: var(--s4); }
+html.lb-open { overflow: hidden; }
 .proj-scene {
   --focus: 50% 50%; --clear: 40% 30%;
   --tone: radial-gradient(circle, color-mix(in srgb, var(--on-surface) 24%, transparent) 30%, transparent 36%) 0 0 / 7px 7px;
