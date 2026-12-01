@@ -107,6 +107,8 @@
   border: 5px solid var(--on-surface); box-shadow: 10px 10px 0 var(--accent);
 }
 .proj-group-title { margin: 0; }
+/* the panels may shrink below their content (the screen rows scroll inside) */
+.proj-group > * { min-width: 0; }
 .proj--big .dg { max-width: 560px; }
 
 /* --- the two layers of a panel (projects.ts, xray.ts) ---
@@ -119,7 +121,9 @@
 .proj-manga, .proj-xray { display: flex; flex-direction: column; min-width: 0; }
 .proj-xray { gap: var(--s3); padding-top: var(--s4); border-top: 3px dashed var(--on-surface); }
 .proj-xray > :is(h4, h5) { margin-bottom: 0; }
-.proj-group-head { display: block; }
+.proj-group-head { display: flex; flex-direction: column; align-items: flex-start; }
+/* the two screens under the title and its number */
+.proj-group-head > .yb-duo { order: 1; align-self: stretch; }
 /* the big panel's manga layer fills what its text leaves with the scene */
 .projects:not(.is-xray) .proj--big .proj-manga { flex: 1; }
 
@@ -130,8 +134,39 @@
    width/height on the <img> keep the space (no layout shift) */
 .proj-shot { margin: var(--s4) 0 var(--s3); border: 3px solid var(--on-surface); background: var(--on-surface); }
 .proj-shot img { width: 100%; height: auto; }
-.proj-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s3); margin: var(--s4) 0 var(--s3); }
-.proj-shots .proj-shot { margin: 0; }
+/* YourBrand's head: admin view and member view side by side; below 700 px
+   a row to swipe, the second screen peeking in at the edge */
+.yb-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); margin: var(--s4) 0; }
+.yb-duo .proj-shot { margin: 0; }
+.proj-shot figcaption, .gal figcaption { padding: var(--s1) var(--s2); background: var(--surface); color: var(--on-surface); border-top: 3px solid var(--on-surface); font: var(--fs-small)/1.35 var(--font-body); }
+.yb-duo figcaption b { margin-right: var(--s1); padding: 0 var(--s1); background: var(--on-surface); color: var(--surface); letter-spacing: 0.1em; text-transform: uppercase; }
+@media (max-width: 700px) {
+  .yb-duo { display: flex; gap: var(--s3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: var(--s2); }
+  .yb-duo .proj-shot { flex: 0 0 86%; scroll-snap-align: start; }
+}
+
+/* screens gallery (gallery.ts): tabs as ink stamps, a row of framed screens
+   that snaps, prev/next and a counter under it */
+.gal { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; margin: var(--s4) 0 var(--s3); }
+.gal-tabs { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.gal-tabs[hidden], .gal-nav[hidden], .gal-view[hidden] { display: none; }
+.gal button { min-height: 40px; padding: 4px var(--s3); border: 3px solid var(--on-surface); background: var(--surface); color: var(--on-surface); font: 700 var(--fs-small)/1 var(--font-body); letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; }
+.gal [role="tab"][aria-selected="true"] { background: var(--on-surface); color: var(--surface); box-shadow: 4px 4px 0 var(--accent); }
+.gal :is(.gal-prev, .gal-next) { min-width: 48px; font-size: 20px; letter-spacing: 0; }
+.gal button:disabled { opacity: 0.35; cursor: default; }
+.gal button:focus-visible, .gal-track:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.gal .gal-track {
+  --per: 1; position: relative; display: flex; gap: var(--s3); margin: 0; padding: 0; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin;
+}
+.gal-view--mobile .gal-track { --per: 3; }
+.gal .gal-slide { margin: 0; flex: 0 0 calc((100% - (var(--per) - 1) * var(--s3)) / var(--per)); scroll-snap-align: start; min-width: 0; }
+.gal-slide figure { margin: 0; height: 100%; display: flex; flex-direction: column; border: 3px solid var(--on-surface); background: var(--on-surface); }
+.gal-slide img { display: block; width: 100%; height: auto; }
+.gal-slide figcaption { flex: 1; overflow-wrap: break-word; hyphens: auto; }
+.gal-nav { display: flex; align-items: center; justify-content: flex-end; gap: var(--s3); }
+.gal-count { font: 700 var(--fs-small)/1 var(--font-body); letter-spacing: 0.1em; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .gal-view--mobile .gal-track { --per: 2; } }
 .proj-scene {
   --focus: 50% 50%; --clear: 40% 30%;
   --tone: radial-gradient(circle, color-mix(in srgb, var(--on-surface) 24%, transparent) 30%, transparent 36%) 0 0 / 7px 7px;

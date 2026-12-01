@@ -18,7 +18,8 @@ export const PANELS: Record<string, Panel> = {
   // YourBrand double page: one scene over Baukasten, DB and Lastgenerator,
   // it sits in the big panel (where the speedlines already were)
   yourbrand: {},
-  baukasten: { art: { scene: true } },
+  // no scene: the screens gallery fills that place (index.html, gallery.ts)
+  baukasten: {},
   db: {},
   loadtest: {},
   tschobbo: { art: { scene: true } },

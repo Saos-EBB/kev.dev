@@ -108,6 +108,14 @@
         <section class="proj-group" data-panel="yourbrand" aria-labelledby="yourbrand-title">
           <div class="proj-manga proj-group-head">
             <h3 id="yourbrand-title" class="proj-group-title">YourBrand</h3>
+            <!-- the app from two sides: what admins see (the dashboard with
+                 moderation and figures; a screen of the separate tenant
+                 console doesn't exist yet) next to what members see. Side by
+                 side; on narrow screens a row to swipe (CSS only) -->
+            <div class="yb-duo">
+              <figure class="proj-shot"><img src="/projects/yourbrand/yourbrand/01-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Admin-Sicht: Dashboard mit Moderation, Plattform-Kennzahlen und Mitgliederwachstum für Owner und Admins" data-i18n-attr="alt:proj.yourbrand.admin"><figcaption aria-hidden="true"><b data-i18n="proj.yourbrand.admin.k">Admin</b> <span data-i18n="proj.yourbrand.admin">Admin-Sicht: Dashboard mit Moderation, Plattform-Kennzahlen und Mitgliederwachstum für Owner und Admins</span></figcaption></figure>
+              <figure class="proj-shot"><img src="/projects/yourbrand/yourbrand/02-discover.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Entdecken: Filter nach Stadt, Umkreis, Alter und Online-Status" data-i18n-attr="alt:proj.yourbrand.discover"><figcaption aria-hidden="true"><b data-i18n="proj.yourbrand.discover.k">Discover</b> <span data-i18n="proj.yourbrand.discover">Entdecken: Filter nach Stadt, Umkreis, Alter und Online-Status</span></figcaption></figure>
+            </div>
           </div>
           <article class="proj proj--big" data-panel="baukasten">
             <div class="proj-manga">
@@ -116,12 +124,59 @@
                 <h5 data-i18n="proj.annoyed">Was mich genervt hat</h5>
                 <p data-i18n="proj.baukasten.annoyed">RolesGuard las Metadaten auf Klassenebene nicht → 16 Admin-Routen waren für jeden eingeloggten User offen. Gefunden und gefixt.</p>
               </div>
-              <!-- screens: the same ones the old pages show (src/projects/projects-data.ts,
-                   tenants); two tenants side by side because "same modules,
-                   different platform" is the point of this panel -->
-              <div class="proj-shots">
-                <figure class="proj-shot"><img src="/projects/yourbrand/yourbrand/01-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async" alt="YourBrand-Dashboard: Moderations-Überblick, Plattform-Kennzahlen und Mitgliederwachstum" data-i18n-attr="alt:proj.baukasten.shot1"></figure>
-                <figure class="proj-shot"><img src="/projects/yourbrand/kiez/01-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Dashboard des Mandanten KiezConnect: dasselbe Moderations-Modul, dazu Aushänge aus der Nachbarschaft" data-i18n-attr="alt:proj.baukasten.shot2"></figure>
+              <!-- screens: a gallery (gallery.ts), three views of the same
+                   app: "Pages" = each tenant's dashboard (same modules,
+                   different platform), "Web" / "Mobile" = every screen of the
+                   tenant YourBrand on desktop / phone. Captions from the old
+                   page (src/projects/projects-data.ts, tenants). Without JS
+                   the first view shows and scrolls sideways; the others load
+                   their images only when opened (data-src). -->
+              <div class="gal" data-gallery role="group" aria-label="Screens des Baukastens" data-i18n-attr="aria-label:proj.baukasten.gal">
+                <div class="gal-tabs" role="tablist" aria-label="Ansicht" data-i18n-attr="aria-label:gal.views" hidden>
+                  <button type="button" role="tab" id="bk-tab-pages" aria-controls="bk-view-pages" aria-selected="true" tabindex="0" data-i18n="proj.baukasten.gal.pages">Pages</button>
+                  <button type="button" role="tab" id="bk-tab-web" aria-controls="bk-view-web" aria-selected="false" tabindex="-1" data-i18n="proj.baukasten.gal.web">Web</button>
+                  <button type="button" role="tab" id="bk-tab-mobile" aria-controls="bk-view-mobile" aria-selected="false" tabindex="-1" data-i18n="proj.baukasten.gal.mobile">Mobile</button>
+                </div>
+                <div class="gal-view gal-view--web" id="bk-view-pages" role="tabpanel" aria-labelledby="bk-tab-pages">
+                  <ul class="gal-track" tabindex="0">
+                    <li class="gal-slide"><figure><img src="/projects/yourbrand/yourbrand/01-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async" alt="YourBrand-Dashboard: Moderations-Überblick, Plattform-Kennzahlen und Mitgliederwachstum" data-i18n-attr="alt:proj.baukasten.shot1"><figcaption aria-hidden="true" data-i18n="proj.baukasten.shot1">YourBrand-Dashboard: Moderations-Überblick, Plattform-Kennzahlen und Mitgliederwachstum</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/projects/yourbrand/campus-match/01-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Campus Match: Dashboard mit Kennzahlen" data-i18n-attr="alt:proj.baukasten.pg.cm"><figcaption aria-hidden="true" data-i18n="proj.baukasten.pg.cm">Campus Match: Dashboard mit Kennzahlen</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/projects/yourbrand/kiez/01-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Dashboard des Mandanten KiezConnect: dasselbe Moderations-Modul, dazu Aushänge aus der Nachbarschaft" data-i18n-attr="alt:proj.baukasten.shot2"><figcaption aria-hidden="true" data-i18n="proj.baukasten.shot2">Dashboard des Mandanten KiezConnect: dasselbe Moderations-Modul, dazu Aushänge aus der Nachbarschaft</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/projects/yourbrand/miteinander/01-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Miteinander: Start — „Meine Leute“ und Kennzahlen" data-i18n-attr="alt:proj.baukasten.pg.mi"><figcaption aria-hidden="true" data-i18n="proj.baukasten.pg.mi">Miteinander: Start — „Meine Leute“ und Kennzahlen</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/projects/yourbrand/underground/01-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Underground: Leitstand — das Dashboard am Linienplan" data-i18n-attr="alt:proj.baukasten.pg.ug"><figcaption aria-hidden="true" data-i18n="proj.baukasten.pg.ug">Underground: Leitstand — das Dashboard am Linienplan</figcaption></figure></li>
+                  </ul>
+                </div>
+                <div class="gal-view gal-view--web" id="bk-view-web" role="tabpanel" aria-labelledby="bk-tab-web" hidden>
+                  <ul class="gal-track" tabindex="0">
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/00-login.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Login" data-i18n-attr="alt:proj.baukasten.s.login"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.login">Login</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/01-dashboard.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Dashboard — Moderation, Plattform-Kennzahlen und Mitgliederwachstum für Owner und Admins" data-i18n-attr="alt:proj.baukasten.s.dashboard"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.dashboard">Dashboard — Moderation, Plattform-Kennzahlen und Mitgliederwachstum für Owner und Admins</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/02-discover.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Entdecken — Filter nach Stadt, Umkreis, Alter und Online-Status" data-i18n-attr="alt:proj.baukasten.s.discover"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.discover">Entdecken — Filter nach Stadt, Umkreis, Alter und Online-Status</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/03-matches.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Matching per Swipe, gemeinsame Interessen markiert" data-i18n-attr="alt:proj.baukasten.s.matches"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.matches">Matching per Swipe, gemeinsame Interessen markiert</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/04-chat.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Chat-Übersicht" data-i18n-attr="alt:proj.baukasten.s.chat"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.chat">Chat-Übersicht</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/05-chat-conversation.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Chat" data-i18n-attr="alt:proj.baukasten.s.conv"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.conv">Chat</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/06-notifications.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Benachrichtigungen" data-i18n-attr="alt:proj.baukasten.s.notif"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.notif">Benachrichtigungen</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/07-profile.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Profil — Interessen und rote Flaggen" data-i18n-attr="alt:proj.baukasten.s.profile"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.profile">Profil — Interessen und rote Flaggen</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/08-settings.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Einstellungen — Design &amp; Barrierefreiheit, Sichtbarkeit, Konto, Sicherheit" data-i18n-attr="alt:proj.baukasten.s.settings"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.settings">Einstellungen — Design &amp; Barrierefreiheit, Sichtbarkeit, Konto, Sicherheit</figcaption></figure></li>
+                  </ul>
+                </div>
+                <div class="gal-view gal-view--mobile" id="bk-view-mobile" role="tabpanel" aria-labelledby="bk-tab-mobile" hidden>
+                  <ul class="gal-track" tabindex="0">
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/mobile/00-login.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Login" data-i18n-attr="alt:proj.baukasten.s.login"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.login">Login</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/mobile/01-dashboard.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Dashboard — Moderation, Plattform-Kennzahlen und Mitgliederwachstum für Owner und Admins" data-i18n-attr="alt:proj.baukasten.s.dashboard"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.dashboard">Dashboard — Moderation, Plattform-Kennzahlen und Mitgliederwachstum für Owner und Admins</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/mobile/02-discover.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Entdecken — Filter nach Stadt, Umkreis, Alter und Online-Status" data-i18n-attr="alt:proj.baukasten.s.discover"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.discover">Entdecken — Filter nach Stadt, Umkreis, Alter und Online-Status</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/mobile/03-matches.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Matching per Swipe, gemeinsame Interessen markiert" data-i18n-attr="alt:proj.baukasten.s.matches"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.matches">Matching per Swipe, gemeinsame Interessen markiert</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/mobile/04-chat.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Chat-Übersicht" data-i18n-attr="alt:proj.baukasten.s.chat"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.chat">Chat-Übersicht</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/mobile/05-chat-conversation.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Chat" data-i18n-attr="alt:proj.baukasten.s.conv"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.conv">Chat</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/mobile/06-notifications.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Benachrichtigungen" data-i18n-attr="alt:proj.baukasten.s.notif"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.notif">Benachrichtigungen</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/mobile/07-profile.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Profil — Interessen und rote Flaggen" data-i18n-attr="alt:proj.baukasten.s.profile"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.profile">Profil — Interessen und rote Flaggen</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img data-src="/projects/yourbrand/yourbrand/mobile/08-settings.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Einstellungen — Design &amp; Barrierefreiheit, Sichtbarkeit, Konto, Sicherheit" data-i18n-attr="alt:proj.baukasten.s.settings"><figcaption aria-hidden="true" data-i18n="proj.baukasten.s.settings">Einstellungen — Design &amp; Barrierefreiheit, Sichtbarkeit, Konto, Sicherheit</figcaption></figure></li>
+                  </ul>
+                </div>
+                <div class="gal-nav" hidden>
+                  <button type="button" class="gal-prev" aria-label="Vorheriges Bild" data-i18n-attr="aria-label:gal.prev"><span aria-hidden="true">←</span></button>
+                  <span class="gal-count" aria-live="polite"></span>
+                  <button type="button" class="gal-next" aria-label="Nächstes Bild" data-i18n-attr="aria-label:gal.next"><span aria-hidden="true">→</span></button>
+                </div>
               </div>
             </div>
             <div class="proj-xray">
@@ -131,6 +186,8 @@
                 <li data-i18n="proj.baukasten.b1">Modular: aus denselben Modulen entsteht Dating-App, Community oder Vereinsplattform</li>
                 <li data-i18n="proj.baukasten.b2">Neuer Mandant = neue Config, kein neuer Code</li>
                 <li data-i18n="proj.baukasten.b3">~450 h, Katalog mit 198 Endpunkten</li>
+                <li data-i18n="proj.baukasten.b4">Starkes Admin-Tool: eine eigene Mandanten-Console mit Status-Übersicht, tenant.json-Editor mit Prüfung und Auto-Commit, Farb-Tokens mit Live-Vorschau und WCAG-Kontrastcheck, Logo-Upload samt Favicon, Neustart und Analytics (KPIs, Funnel, Heatmap, jede Grafik auch als Tabelle)</li>
+                <li data-i18n="proj.baukasten.b5">Barrierefreiheit von Anfang an mitgedacht (WCAG-orientiert): Leichte Sprache, Kontrast- und Schriftgrößen-Optionen, ein Mandant mit hohem Kontrast. Noch nicht fertig: jeder Mandant unterschreitet AA in mindestens einem Modus, der Kontrastcheck der Console zeigt wo</li>
               </ul>
               <h5 data-i18n="proj.decisions">Entscheidungen</h5>
               <dl class="proj-dec">
