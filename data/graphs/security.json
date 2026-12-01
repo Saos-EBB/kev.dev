@@ -3,8 +3,9 @@
     "source": "YourBrand",
     "repo": "github.com/Saos-EBB/YourBrand (public)",
     "ref": "origin/fix/security-from-myweblib",
+    "mergedIntoMain": "2026-12-01 (fast-forward origin/main 18c19df..d5c628f)",
     "commit": "d5c628f",
-    "base": "origin/main",
+    "base": "18c19df (origin/main before the merge)",
     "date": "2026-11-28",
     "howCounted": "git log origin/main..d5c628f = 51 commits, all dated 2026-11-28. 50 sorted into areas below by their conventional-commit scope; 125b43f (adapts the imported fixes to YourBrand, no fix of its own) left out. Each hash appears once.",
     "handWritten": "by hand from `git show <commit>` / `git show d5c628f:<path>`; file:line refer to d5c628f"

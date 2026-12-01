@@ -98,7 +98,7 @@ function tenants({ modules, tenants }: TenantsJson) {
 // security.json is written by hand (no script): every area lists its commit
 // hashes, every item its file:line / commit sources. Source is the public
 // repo github.com/Saos-EBB/YourBrand, branch origin/fix/security-from-myweblib
-// at d5c628f (the commit the other two blocks use), compared to origin/main.
+// at d5c628f (the commit the other two blocks use), compared to origin/main before the merge (18c19df); merged into main on 2026-12-01.
 // Only fixed findings are on it, described as "what was wrong → the fix".
 type SecurityJson = {
   areas: { id: string; commits: string[] }[];

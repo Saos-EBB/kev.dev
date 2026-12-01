@@ -355,7 +355,7 @@ export const en: Record<Key, string> = {
   "xc.sec.gdpr.layer": "GDPR",
   "xc.sec.gdpr.was": "a withdrawal between check and save left health data in place",
   "xc.sec.gdpr.fix": "the check locks the consent (FOR SHARE), reproduced in a throwaway DB",
-  "xc.sec.note": "All fixed on the branch fix/security-from-myweblib in the public repo, not yet in main.",
+  "xc.sec.note": "All fixed and merged into main (public repo, 2026-12-01).",
   "num.concurrent": "concurrent users passed (load test)",
   "num.ybCapacity": "throughput, user mix",
   "num.commits": "commits on 71 active days",

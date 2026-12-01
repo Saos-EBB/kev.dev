@@ -362,7 +362,7 @@ export const de = {
   "xc.sec.gdpr.layer": "DSGVO",
   "xc.sec.gdpr.was": "ein Widerruf zwischen Prüfung und Speichern ließ Gesundheitsdaten stehen",
   "xc.sec.gdpr.fix": "die Prüfung sperrt die Einwilligung (FOR SHARE), in einer Wegwerf-DB nachgestellt",
-  "xc.sec.note": "Alles gefixt auf dem Branch fix/security-from-myweblib im öffentlichen Repo, noch nicht in main.",
+  "xc.sec.note": "Alles gefixt und in main gemergt (öffentliches Repo, 01.12.2026).",
   "num.concurrent": "gleichzeitige User bestanden (Lasttest)",
   "num.ybCapacity": "Durchsatz im Nutzer-Mix",
   "num.commits": "Commits an 71 aktiven Tagen",
