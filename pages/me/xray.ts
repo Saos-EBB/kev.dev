@@ -42,7 +42,8 @@ function layoutTop(el: HTMLElement) {
   return y;
 }
 
-export function initXray(section: HTMLElement) {
+/** `onSwitch`: told the state at start and after every switch (projects.ts loads the graphs on the first "on"). */
+export function initXray(section: HTMLElement, onSwitch?: (on: boolean) => void) {
   section.classList.add("has-xray");
 
   // a zero-height bar right under the head: the button hangs from it and
@@ -58,6 +59,7 @@ export function initXray(section: HTMLElement) {
   const apply = (on: boolean) => {
     section.classList.toggle("is-xray", on);
     button.setAttribute("aria-pressed", String(on));
+    onSwitch?.(on);
   };
 
   apply(stored());

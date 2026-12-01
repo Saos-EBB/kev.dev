@@ -313,3 +313,14 @@
   .gitlog li { grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--s3); padding-bottom: var(--s3); }
   .gl-subject { grid-column: 1 / -1; white-space: normal; overflow-wrap: anywhere; }
 }
+
+/* the graph of a big panel (graph.ts draws into it, lazily; without JS it
+   stays empty and takes no room): framed like .proj-dg, on screentone */
+.proj-graph {
+  --tone: radial-gradient(circle, color-mix(in srgb, var(--on-surface) 24%, transparent) 30%, transparent 36%) 0 0 / 7px 7px;
+  border: 3px solid var(--on-surface); padding: var(--s3); background: var(--tone), var(--surface);
+}
+.proj-graph:empty { display: none; }
+@media (max-width: 760px) {
+  .proj-graph { margin-inline: calc(var(--ink) - var(--pad)); padding: var(--s3) var(--s2); border-width: 3px 0; }
+}

@@ -6,10 +6,14 @@
 // generated, the same way for every panel (no per-panel code):
 // - the system diagrams (SVG nodes + paths, the connections light up while
 //   you scroll, stroke-dashoffset): each <div data-dg="…"> gets DIAGRAMS[…]
+// - the graphs of the big panels (konzept 7b): each <div data-graph="…">,
+//   lazily, via graphs.ts + graph.ts (DIAGRAMS.baukasten/db/tschobbo/kevdev stay as data,
+//   no longer drawn on the page)
 // - per [data-panel]: scene frame or kanji (panels.ts), teaser and number
 //   bar (numbers.ts, with its rules: live only "belegt", bar from 2 on)
 import "./sections.css";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { calm } from "./motion";
 import { reveal } from "./reveal";
 import { t, tHtml, isKey, currentLang, LANG_EVENT, type Key } from "./i18n";
@@ -236,6 +240,36 @@ function fillArt(el: HTMLElement) {
   else manga.insertAdjacentHTML("beforeend", html);
 }
 
+// --- graphs (graph.ts, graphs.ts; konzept 7) ---
+// The big panels show a graph instead of the diagram. Renderer, adapters and
+// JSON are lazy chunks: nothing of it loads for the manga view at the top.
+
+/** Draws the graphs into `hosts` (each once; graphs.ts skips what's done). */
+function loadGraphs(hosts: HTMLElement[]) {
+  if (!hosts.length) return;
+  import("./graphs").then(async ({ loadGraph }) => {
+    await Promise.all(hosts.map(loadGraph));
+    // the panels got taller (when the X-ray is on): everything below moved
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  });
+}
+
+/** Loads a graph once its panel is within a screen height of the view. */
+function watchGraphs(hosts: HTMLElement[]) {
+  const panelOf = new Map(hosts.map((h) => [h.closest(".proj") ?? h, h]));
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        io.unobserve(e.target);
+        loadGraphs([panelOf.get(e.target)!]);
+      }
+    },
+    { rootMargin: "100% 0px" },
+  );
+  panelOf.forEach((_, panel) => io.observe(panel));
+}
+
 export function mountProjects(root: HTMLElement) {
   const section = root.querySelector<HTMLElement>(".projects");
   if (!section) return;
@@ -244,10 +278,14 @@ export function mountProjects(root: HTMLElement) {
     const missing = [...new Set(NUMBERS.map((n) => n.panel))].filter((p) => !section.querySelector(`[data-panel="${p}"]`));
     if (missing.length) console.info(`[numbers] no panel yet for: ${missing.join(", ")}`);
   }
+  const graphHosts = [...section.querySelectorAll<HTMLElement>(".proj-graph[data-graph]")];
   const panels = section.querySelectorAll<HTMLElement>("[data-panel]");
   panels.forEach((el) => { fillArt(el); fillNumbers(el); });
   document.addEventListener(LANG_EVENT, () => panels.forEach(fillNumbers));
-  initXray(section);
+  initXray(section, (on) => { if (on) loadGraphs(graphHosts); });
+  // a graph panel coming near loads its graph already (hidden while the
+  // X-ray is off, so the switch finds it drawn and only flips the class)
+  watchGraphs(graphHosts);
 
   // every panel rises in once it is reached (the start state is in sections.css);
   // panels are tall, so 10 % on screen is enough

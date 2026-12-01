@@ -1,0 +1,112 @@
+/* The X-ray graphs of #projekte (graph.ts): ink, outlines, screentone.
+   One DOM, two looks:
+   - from 700 px: layered graph. .graph-stage reserves --rows × --row-h,
+     the SVG edges fill it, each node button is placed absolutely over it
+     (left = --x %, top = middle of row --row). Open details flow below.
+   - under 700 px: vertical tree. No SVG; the buttons fall back into the
+     list, indented by --depth, each with its edge targets (.graph-to) and,
+     when open, its details right under it.
+   Nothing animates here (step 5). */
+
+.graph {
+  --row-h: 70px;
+  position: relative; /* the node buttons are placed against the figure */
+  margin: 0;
+  font: 400 var(--fs-small)/1.35 var(--font-body);
+  color: var(--on-surface);
+}
+
+/* --- desktop: the layered graph ------------------------------------------ */
+
+.graph-stage { height: calc(var(--rows) * var(--row-h)); }
+.graph-edges { display: block; width: 100%; height: 100%; overflow: visible; }
+.graph-edge {
+  fill: none; stroke: var(--on-surface); stroke-linecap: round;
+  vector-effect: non-scaling-stroke; /* the viewBox is stretched: keep strokes as set */
+  opacity: 0.75;
+}
+
+.graph .graph-nodes { list-style: none; margin: 0; padding: 0; }
+.graph .graph-node { margin: 0; }
+
+.graph-btn {
+  position: absolute; z-index: 1;
+  left: calc(var(--x) * 1%); top: calc((var(--row) + 0.5) * var(--row-h));
+  translate: -50% -50%;
+  /* never wider than its column (100 % / --cols): the count wraps under the name rather than overlap */
+  width: max-content; max-width: calc(100% / var(--cols) - 8px); padding: 4px 7px;
+  font: 700 var(--fs-small)/1.2 var(--font-body); letter-spacing: 0.02em; text-align: center;
+  color: var(--on-surface); background: var(--surface);
+  border: 2px solid var(--on-surface); box-shadow: 3px 3px 0 var(--on-surface);
+  overflow-wrap: break-word;
+  display: inline-block; /* a node without details is a <span>: same box as a button (tree) */
+}
+button.graph-btn { cursor: pointer; }
+.graph-count { font-weight: 400; white-space: nowrap; }
+/* a marked node (GraphNode.mark, e.g. an external package): dashed, its sign tight to the name */
+.graph-node.is-marked > .graph-btn { border-style: dashed; }
+.graph-btn .graph-mark { width: auto; margin-right: 0.3em; }
+button.graph-btn:hover { box-shadow: 3px 3px 0 var(--accent); }
+/* open: inked in, like a filled panel */
+.graph-btn[aria-expanded="true"] { background: var(--on-surface); color: var(--surface); box-shadow: 3px 3px 0 var(--accent); }
+.graph-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; z-index: 2; }
+
+/* the edge targets: written out in the tree, on desktop for screen readers only */
+.graph-to, .graph-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* --- details (open nodes) ------------------------------------------------- */
+
+.graph-detail {
+  margin-top: var(--s3); padding: var(--s2) var(--s3);
+  background: var(--surface); border: 2px solid var(--on-surface); border-left-width: 6px;
+}
+.graph-detail-title { margin: 0 0 var(--s2); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.graph .graph-items, .graph .graph-items ul { list-style: none; margin: 0; padding: 0; }
+.graph .graph-items ul { padding-left: var(--s3); margin-bottom: var(--s1); }
+.graph .graph-item { margin: 0; }
+.graph-item { display: block; overflow-wrap: anywhere; }
+.graph-item code { font: inherit; }
+.graph-item-sub { color: color-mix(in srgb, var(--on-surface) 70%, transparent); }
+.graph-item.is-hot > code { color: var(--accent); font-weight: 700; }
+.graph-mark { display: inline-block; width: 1.4em; }
+.graph-mark.is-hot { color: var(--accent); }
+
+.graph .graph-legend {
+  list-style: none; margin: var(--s3) 0 0; padding: var(--s2) 0 0;
+  border-top: 2px solid var(--on-surface);
+  display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4);
+}
+.graph .graph-legend li { margin: 0; }
+
+/* a very long flat list (over 40 lines, e.g. 70 routes) flows into columns on
+   desktop instead of one tall strip; shorter lists stay one column */
+@media (min-width: 700px) {
+  .graph .graph-items:has(> .graph-item:nth-child(41)) { columns: 17rem; column-gap: var(--s4); }
+  .graph .graph-items:has(> .graph-item:nth-child(41)) > .graph-item { break-inside: avoid; }
+}
+
+/* --- under 700 px: the vertical tree ---------------------------------------- */
+
+@media (max-width: 699.98px) {
+  .graph-stage { display: none; }
+  .graph .graph-nodes { border-left: 2px solid var(--on-surface); margin-left: var(--s1); }
+  .graph .graph-node {
+    position: relative;
+    margin: 0 0 var(--s2); padding-left: calc(var(--s3) + var(--depth) * var(--s3));
+  }
+  /* the branch from the trunk to the node */
+  .graph-node::before {
+    content: ""; position: absolute; left: 0; top: 1.1em;
+    width: calc(var(--s3) + var(--depth) * var(--s3) - 4px); border-top: 2px solid var(--on-surface);
+  }
+  /* deep layers indent far: the node wraps inside its row instead of running out of the panel */
+  .graph-btn { position: static; translate: none; max-width: 100%; text-align: left; }
+  .graph-to {
+    position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+    display: block; margin-top: 5px; /* clear of the button's 3px shadow */ color: color-mix(in srgb, var(--on-surface) 75%, transparent);
+  }
+  .graph-detail { margin-top: var(--s2); }
+}

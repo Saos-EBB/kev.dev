@@ -128,7 +128,12 @@
              it is switched on; without JS both layers show, one under the
              other. data-panel: the panel's id in panels.ts and numbers.ts.
              data-dg: which diagram projects.ts draws in; without JS the
-             noscript line names its parts instead. -->
+             noscript line names its parts instead.
+             data-graph (the big panels, konzept 7b): a graph from
+             data/graphs/ instead of the diagram, drawn by graph.ts once the
+             X-ray is on or the panel comes near; it needs JS (the data is
+             JSON), so without JS it stays empty and the bullets carry the
+             facts. -->
         <!-- YourBrand: one "manga page" of three panels under one title,
              proj--big/medium/small are their places in its grid. The other
              projects follow as panels of their own grid (proj-grid). -->
@@ -145,7 +150,7 @@
               </div>
             </div>
             <div class="proj-xray">
-              <div class="proj-dg" data-dg="baukasten"><noscript><p data-i18n="dg.baukasten">Systemdiagramm Baukasten: Module, Config pro Mandant, eigene DB pro Mandant, Branding</p></noscript></div>
+              <div class="proj-graph" data-graph="baukasten"></div>
               <h5 data-i18n="proj.special">Was es besonders macht</h5>
               <ul>
                 <li data-i18n="proj.baukasten.b1">Modular: aus denselben Modulen entsteht Dating-App, Community oder Vereinsplattform</li>
@@ -178,7 +183,7 @@
               </div>
             </div>
             <div class="proj-xray">
-              <div class="proj-dg" data-dg="db"><noscript><p data-i18n="dg.db">Systemdiagramm Datenbank: Backend, Pool (20), PostgreSQL + PostGIS</p></noscript></div>
+              <div class="proj-graph" data-graph="db"></div>
               <h5 data-i18n="proj.special">Was es besonders macht</h5>
               <ul>
                 <li data-i18n="proj.db.b1">Bulk-Seed scheiterte am Postgres-Limit von 65.535 Parametern (~9.360 User) → Chunking</li>
@@ -316,7 +321,7 @@
               <a class="proj-link" href="https://github.com/Saos-EBB/JoBBoT" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
             <div class="proj-xray">
-              <div class="proj-dg" data-dg="tschobbo"><noscript><p data-i18n="dg.tschobbo">Systemdiagramm TschoBBo: Jobbörsen, Scraper, Filter, Anschreiben, Review, Gmail-Entwurf</p></noscript></div>
+              <div class="proj-graph" data-graph="tschobbo"></div>
               <h4 data-i18n="proj.special">Was es besonders macht</h4>
               <ul>
                 <li data-i18n="proj.tschobbo.b1">Scrapt österreichische Jobbörsen, filtert per Regex oder JEV, einem kleinen lokalen Modell</li>
@@ -413,7 +418,7 @@
               </div>
             </div>
             <div class="proj-xray">
-              <div class="proj-dg" data-dg="kevdev"><noscript><p data-i18n="dg.kevdev">Systemdiagramm kev.dev: vite.config (PAGES), Rollup, /me, main.ts, Module, numbers.ts</p></noscript></div>
+              <div class="proj-graph" data-graph="kevdev"></div>
               <h4 data-i18n="proj.special">Was es besonders macht</h4>
               <ul>
                 <li data-i18n="proj.kevdev.b1">Kein Framework: Vanilla TypeScript und Vite, jede Seite ein eigener Einstieg, eine Zeile in der PAGES-Tabelle</li>
