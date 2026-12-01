@@ -8,6 +8,12 @@
 //   otherwise it is left out entirely
 // - a panel's teaser (manga layer) is its first "belegt" number in this
 //   array, otherwise its SFX word (panels.ts)
+// - `mangaBar`: the entry also shows in the manga layer, under the teaser, as
+//   a small before → after bar pair (fills the room the narrow panels have
+//   next to a big one). Only "belegt", never the teaser itself, and only when
+//   `from` and `value` both read as numbers ("~75" counts, "3–4 min" doesn't)
+//   in units that can be compared (MB vs KB yes, ms vs req/s no). It stays in
+//   the X-ray number bar as well.
 // - under every number in the X-ray layer: date + environment, small
 //
 // The order in the array is the display order. A panel id that has no panel
@@ -44,6 +50,8 @@ export type NumberEntry = {
   status: Status;
   /** only the teaser, not part of the panel's number bar */
   teaserOnly?: boolean;
+  /** also a before → after bar pair in the manga layer, under the teaser (rules above) */
+  mangaBar?: true;
 };
 
 export const NUMBERS: NumberEntry[] = [
@@ -89,13 +97,13 @@ export const NUMBERS: NumberEntry[] = [
     date: "2026-10-28", env: "num.env.ltStack", status: "belegt",
   },
   {
-    id: "db-fk-index", panel: "db", labelKey: "num.fkNoIndex",
+    id: "db-fk-index", panel: "db", labelKey: "num.fkNoIndex", mangaBar: true,
     from: 39, value: 0, of: 71, unit: "",
     source: "backend/README.md:830 (Audit 2026-10-27); backend/migrations/014_fk_missing_indexes.sql (0904cd0)",
     date: "2026-10-27", env: "num.env.open", status: "belegt",
   },
   {
-    id: "db-media-pending", panel: "db", labelKey: "num.mediaPending",
+    id: "db-media-pending", panel: "db", labelKey: "num.mediaPending", mangaBar: true,
     from: 34, fromUnit: "MB", value: 11, unit: "KB",
     source: "0904cd0",
     date: "2026-10-27", env: "num.env.testRows", status: "belegt",
@@ -109,13 +117,13 @@ export const NUMBERS: NumberEntry[] = [
     date: "2026-10-22 → 2026-11-13", env: "num.env.laptop", status: "belegt",
   },
   {
-    id: "lt-stack", panel: "loadtest", labelKey: "num.stack",
+    id: "lt-stack", panel: "loadtest", labelKey: "num.stack", mangaBar: true,
     from: 500, value: 1400, unit: "req/s",
     source: "YBalt audit.html:90-91; a587999; 785f347",
     date: "2026-10-27 → 2026-10-28", env: "num.env.laptopSameHost", status: "belegt",
   },
   {
-    id: "lt-concurrent", panel: "loadtest", labelKey: "num.concurrent",
+    id: "lt-concurrent", panel: "loadtest", labelKey: "num.concurrent", mangaBar: true,
     from: 7000, value: 22500, unit: "User",
     source: "YBalt backend/scripts/loadtest/k6/k6-logs/compare-20261201-032959 (phases.log, sweetspot-*/results.tsv); docs/perf/2026-12-01-lasttest-gleichzeitige-user.md; Branch perf/scale-10k @ e12a7c2 (nicht gemergt)",
     date: "2026-12-01", env: "num.env.laptopK6Branch", status: "belegt",
@@ -212,6 +220,35 @@ const ofPanel = (panel: string) => NUMBERS.filter((n) => n.panel === panel);
 
 /** The panel's teaser: its first "belegt" number, or null (then the SFX word). */
 export const teaserOf = (panel: string) => ofPanel(panel).find((n) => n.status === "belegt") ?? null;
+
+// --- the bar pairs in the manga layer (`mangaBar`) ---
+
+/** An amount as a plain number for a bar length: "~75" → 75; text that isn't a number → null. */
+export const numeric = (a: Amount | null | undefined) => {
+  if (a === null || a === undefined) return null;
+  if (typeof a === "number") return a;
+  const n = Number(a.replace("~", "").trim());
+  return a.trim() !== "" && Number.isFinite(n) ? n : null;
+};
+
+/** Units that only differ by a factor, to compare 34 MB with 11 KB (decimal prefixes). */
+const UNIT_FACTOR: Record<string, number> = { Bytes: 1, B: 1, KB: 1e3, MB: 1e6, GB: 1e9, µs: 1e-3, ms: 1, s: 1e3 };
+
+/** Before and after in the same base unit, or null when they can't be compared. */
+export function barPair(n: NumberEntry): { from: number; to: number } | null {
+  const from = numeric(n.from), to = numeric(n.value);
+  if (from === null || to === null) return null;
+  const fromUnit = n.fromUnit ?? n.unit;
+  if (fromUnit === n.unit) return { from, to }; // same unit: nothing to convert
+  const a = UNIT_FACTOR[fromUnit], b = UNIT_FACTOR[n.unit];
+  return a && b ? { from: from * a, to: to * b } : null;
+}
+
+/** The manga layer's bar pairs: flagged, "belegt", comparable, and not already the teaser. */
+export const mangaBarsOf = (panel: string) => {
+  const teaser = teaserOf(panel);
+  return ofPanel(panel).filter((n) => n.mangaBar && n.status === "belegt" && n !== teaser && barPair(n));
+};
 
 /** The entries of the panel's number bar: live only "belegt", in dev all (the others get marked). */
 export const barOf = (panel: string, dev: boolean) =>

@@ -17,7 +17,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { calm } from "./motion";
 import { reveal } from "./reveal";
 import { t, tHtml, isKey, currentLang, LANG_EVENT, type Key } from "./i18n";
-import { NUMBERS, teaserOf, barOf, barIsLive, isOpen, type Amount, type NumberEntry } from "./numbers";
+import { NUMBERS, teaserOf, barOf, barIsLive, isOpen, mangaBarsOf, barPair, type Amount, type NumberEntry } from "./numbers";
 import { PANELS } from "./panels";
 import { initXray } from "./xray";
 
@@ -193,6 +193,40 @@ function teaserHtml(panel: string) {
   return DEV ? `<p class="proj-teaser is-dev" title="kein belegter Wert, kein SFX-Wort (panels.ts)">[KEVIN: SFX]</p>` : "";
 }
 
+/** One side of a bar pair: the value as amount() writes it (formatted, unit, "of 71"). */
+const sideValue = (a: Amount, u: string | undefined, n: NumberEntry) =>
+  `${fmt(a)}${n.of === undefined ? "" : ` <small class="num-unit">${tHtml("num.of")} ${fmt(n.of)}</small>`}${unit(u)}`;
+
+/** A bar's width: linear against the bigger side; anything above 0 stays visible (2px), 0 is an empty track. */
+const barWidth = (v: number, max: number) => (v <= 0 || max <= 0 ? "0px" : `max(2px, ${(v / max) * 100}%)`);
+
+/**
+ * The bar pairs under the teaser (manga layer, `mangaBar` in numbers.ts):
+ * per number its label, then "before" muted and "after" in the accent, each a
+ * track plus the value as written. The bars are decoration (aria-hidden); the
+ * visible values carry the content, with a hidden "before/after" word for
+ * screen readers. Works without JS the same way as the teaser (rendered here).
+ */
+function mangaBarsHtml(panel: string) {
+  const entries = mangaBarsOf(panel);
+  if (!entries.length) return "";
+  const items = entries.map((n) => {
+    const { from, to } = barPair(n)!; // mangaBarsOf only lets comparable pairs through
+    const max = Math.max(from, to);
+    const row = (side: "before" | "after", w: string, value: string) =>
+      `<span class="mbar-row mbar-row--${side}">
+        <span class="mbar-track" aria-hidden="true"><span class="mbar-fill" style="--w: ${w}"></span></span>
+        <span class="mbar-val"><span class="mbar-sr">${tHtml(`num.${side}`)} </span>${value}</span>
+      </span>`;
+    return `<li class="mbar">
+      <span class="mbar-label">${tHtml(n.labelKey)}</span>
+      ${row("before", barWidth(from, max), sideValue(n.from!, n.fromUnit ?? n.unit, n))}
+      ${row("after", barWidth(to, max), sideValue(n.value!, n.unit, n))}
+    </li>`;
+  });
+  return `<ul class="mbars" aria-label="${tHtml("num.more")}">${items.join("")}</ul>`;
+}
+
 /** The number bar (X-ray layer): only from 2 "belegt" values on; in dev everything, marked. */
 function barHtml(panel: string) {
   const live = barIsLive(panel);
@@ -211,7 +245,7 @@ function barHtml(panel: string) {
 // the panel's direct layers (a group's nested panels have their own)
 const layer = (el: Element, name: string) => el.querySelector<HTMLElement>(`:scope > .proj-${name}`);
 
-/** Teaser at the end of the manga layer, bar at the end of the X-ray layer; again on every language switch. */
+/** Teaser (+ its bar pairs) at the end of the manga layer, bar at the end of the X-ray layer; again on every language switch. */
 function fillNumbers(el: HTMLElement) {
   const panel = el.dataset.panel!;
   el.querySelectorAll(`:scope > * > [data-gen="num"]`).forEach((g) => g.remove());
@@ -221,6 +255,7 @@ function fillNumbers(el: HTMLElement) {
     target.lastElementChild!.setAttribute("data-gen", "num");
   };
   add(layer(el, "manga"), teaserHtml(panel));
+  add(layer(el, "manga"), mangaBarsHtml(panel));
   add(layer(el, "xray"), barHtml(panel));
 }
 

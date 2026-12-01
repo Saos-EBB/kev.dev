@@ -310,6 +310,10 @@ export const de = {
   "graph.kevdev.legend": "Linie = Import (oben nutzt unten) · PAGES (vite.config.ts) öffnen: alle Seiten des Builds",
   // numbers (numbers.ts): what each number is, and where it was measured
   "num.of": "von",
+  // the small before/after bars under the teaser (projects.ts mangaBarsHtml)
+  "num.more": "Weitere Zahlen",
+  "num.before": "vorher",
+  "num.after": "nachher",
   "num.concurrent": "gleichzeitige User bestanden (Lasttest)",
   "num.ybCapacity": "Durchsatz im Nutzer-Mix",
   "num.commits": "Commits an 71 aktiven Tagen",

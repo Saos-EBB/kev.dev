@@ -197,6 +197,36 @@
 .num-unit { font-size: 0.5em; font-family: var(--font-body); }
 .num-arrow { color: var(--accent); }
 
+/* the bar pairs under the teaser (projects.ts mangaBarsHtml): per number a
+   label, then before (muted) and after (accent, like .num-arrow) as inked
+   tracks with the value next to them. The fill's width comes from the
+   inline --w (linear, min. 2px, 0 = empty track). */
+.proj .mbars { list-style: none; margin: var(--s2) 0 0; padding: 0; display: grid; gap: var(--s2); }
+/* one grid per number: tracks left, values right. Both rows share the
+   columns (display: contents), so before and after tracks are equally long
+   and their fills compare; minmax(0, …) keeps a long value from pushing the
+   panel wider on a phone */
+.proj .mbar { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px var(--s2); min-width: 0; }
+.mbar-label { grid-column: 1 / -1; font: 700 11px/1.25 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; }
+.mbar-row { display: contents; }
+.mbar-track { height: 10px; border: 2px solid var(--on-surface); background: var(--surface); overflow: hidden; }
+.mbar-fill { display: block; height: 100%; width: var(--w); }
+.mbar-row--before .mbar-fill { background: color-mix(in srgb, var(--on-surface) 35%, transparent); }
+.mbar-row--after .mbar-fill { background: var(--accent); }
+.mbar-val { font: 700 12px/1.2 var(--font-body); white-space: nowrap; }
+.mbar-row--before .mbar-val { opacity: 0.7; }
+.mbar-val .num-unit { font-size: 0.85em; font-weight: 400; }
+/* screen readers only: "before" / "after" in front of each value */
+.mbar-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* the bars grow once their panel is revealed (reveal.ts; with `calm` there's no
+   .reveal-on, so they simply stand at full length) */
+.reveal-on .mbar-fill { transition: width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s; }
+.reveal-on .proj:not(.is-in) .mbar-fill { width: 0; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.force-motion) .reveal-on .mbar-fill { transition: none; }
+  :root:not(.force-motion) .reveal-on .proj:not(.is-in) .mbar-fill { width: var(--w); }
+}
+
 /* the number bar: up to three values side by side, date + environment small below each */
 .proj .proj-nums { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--s3); }
 .proj .num { margin: 0; padding-top: var(--s2); border-top: 3px solid var(--on-surface); display: flex; flex-direction: column; gap: 2px; }

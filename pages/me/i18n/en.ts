@@ -303,6 +303,10 @@ export const en: Record<Key, string> = {
   "graph.kevdev.legend": "line = import (top uses bottom) · open PAGES (vite.config.ts): every page of the build",
   // numbers (numbers.ts): what each number is, and where it was measured
   "num.of": "of",
+  // the small before/after bars under the teaser (projects.ts mangaBarsHtml)
+  "num.more": "More numbers",
+  "num.before": "before",
+  "num.after": "after",
   "num.concurrent": "concurrent users passed (load test)",
   "num.ybCapacity": "throughput, user mix",
   "num.commits": "commits on 71 active days",
