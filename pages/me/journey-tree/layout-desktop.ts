@@ -1,7 +1,7 @@
 // Journey tree, desktop layout (≥ 700 px): a structure tree, no time axis
 // (concept #1). Depth = y (one row per generation, equal spacing), x from the
 // width of each subtree; no library. Mobile gets its own layout function on
-// the same TreeNode (step 3).
+// the same TreeNode (layout-mobile.ts).
 //
 // x: every subtree knows, per row, how far it reaches left and right of its
 // root (its "contour": nodes, labels, branch tags). Siblings are set side by

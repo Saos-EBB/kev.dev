@@ -4,7 +4,7 @@
 //     data/journey/history.json into the virtual module "virtual:journey",
 //     and listHtml() writes the no-JS list into index.html at build time;
 //   - by the page (render.ts): buildTree() per level, then a layout function
-//     (layout-desktop.ts now, a mobile one in step 3) on the same tree.
+//     (layout-desktop.ts ≥ 700 px, layout-mobile.ts below) on the same tree.
 // So this file must run in Node too: no DOM, no import.meta.env, no i18n/index.ts
 // (that one reads localStorage at import); only the plain dictionaries.
 // Concept: docs/konzept-journey.md (sections 1–3).

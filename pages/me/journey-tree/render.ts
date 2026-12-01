@@ -1,12 +1,14 @@
-// Journey tree (#weg), step 2: the desktop SVG and the global +/- switch
+// Journey tree (#weg), steps 2 + 3: the SVG and the global +/- switch
 // (level 1 ↔ 2, concept #3). index.html already holds the tree as a nested
 // list (written at build time by vite.config.ts, "journey-tree"), so without
-// JS it reads as a list. With JS:
-//   - ≥ 700 px the SVG tree is shown, the list stays for screen readers
-//     (visually hidden; the SVG is aria-hidden);
-//   - < 700 px the list stays visible for now, the SVG hidden (step 3 brings
-//     the git-log-style mobile graph).
-// Both are redrawn from the same TreeNode on every switch and language change.
+// JS it reads as a list. With JS the SVG tree is shown and the list stays for
+// screen readers (visually hidden; the SVG is aria-hidden):
+//   - ≥ 700 px the structure tree (layout-desktop.ts);
+//   - < 700 px the git-log-style graph (layout-mobile.ts, concept #15), which
+//     always starts at level 1 (concept #16).
+// Both are redrawn from the same TreeNode on every switch and language change,
+// on crossing 700 px (resize, rotating) and, on mobile, on a width change
+// (the labels wrap to the width).
 // Later steps hook in here: step 4 (cards, unfolding commits: `expanded` in
 // draw()), step 6 (growing: the data-depth / data-to attributes below).
 import "./journey-tree.css";
@@ -15,6 +17,10 @@ import { reveal } from "../reveal";
 import { currentLang, LANG_EVENT } from "../i18n";
 import { buildTree, esc, listHtml, tr, type JourneyData, type Lang, type NodeTyp } from "./data";
 import { layoutDesktop, RADIUS, type Placed, type Run } from "./layout-desktop";
+import { edgePathMobile, layoutMobile } from "./layout-mobile";
+
+/** The mobile layout's breakpoint (journey-tree.css uses the same 699/700 px). */
+const MOBILE = window.matchMedia("(max-width: 699px)");
 
 const data = raw as JourneyData;
 
@@ -74,7 +80,7 @@ function node(p: Placed): string {
   const frame = `translate(${l.x} ${l.y})${l.turned ? " rotate(90)" : ""}`;
   return (
     `<g class="${cls}" data-id="${esc(n.id)}" data-depth="${p.t.depth}">` +
-    `<g transform="translate(${p.x} ${p.y})">${shape(n.typ)}</g>` +
+    `<g transform="translate(${p.x} ${p.y})">${shape(n.typ, p.r)}</g>` +
     `<g class="jt-label" transform="${frame}">${l.runs.map(run).join("")}</g></g>`
   );
 }
@@ -97,14 +103,19 @@ function tag(p: Placed): string {
   );
 }
 
-function svg(level: 1 | 2, lang: Lang): string {
+/** The tree as SVG; `mobileWidth`: the container's width on mobile (the git-log layout fills it), null on desktop. */
+function svg(level: 1 | 2, lang: Lang, mobileWidth: number | null): string {
   const tree = buildTree(data.knoten, { level });
-  const { nodes, width, height } = layoutDesktop(tree, lang);
+  const mobile = mobileWidth !== null;
+  const { nodes, width, height } = mobile ? layoutMobile(tree, lang, mobileWidth) : layoutDesktop(tree, lang);
   const kids = nodes.filter((p) => p.parent);
+  const edgeOf = mobile
+    ? (p: Placed) => `<path class="jt-edge" data-to="${esc(p.t.node.id)}" d="${edgePathMobile(p)}"/>`
+    : edge;
   return (
-    `<svg class="jt-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" ` +
+    `<svg class="jt-svg${mobile ? " jt-svg--m" : ""}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" ` +
     `style="max-width:${width}px" aria-hidden="true" focusable="false">` +
-    `<g class="jt-edges">${kids.map(edge).join("")}</g>` +
+    `<g class="jt-edges">${kids.map(edgeOf).join("")}</g>` +
     `<g class="jt-tags">${kids.map(tag).join("")}</g>` +
     `<g class="jt-nodes">${nodes.map(node).join("")}</g>` +
     `</svg>`
@@ -144,9 +155,11 @@ export function mountJourneyTree(host: HTMLElement) {
   host.classList.add("jtree--js");
 
   let level: 1 | 2 = 1;
+  let drawnWidth = 0; // the width the mobile graph was laid out for
   const draw = () => {
     const lang = currentLang();
-    canvas.innerHTML = svg(level, lang);
+    drawnWidth = canvas.clientWidth;
+    canvas.innerHTML = svg(level, lang, MOBILE.matches ? Math.max(240, drawnWidth) : null);
     list.innerHTML = listHtml(buildTree(data.knoten, { level }), lang);
     keyList.innerHTML = legend(lang);
     toggle.setAttribute("aria-pressed", String(level === 2));
@@ -160,6 +173,20 @@ export function mountJourneyTree(host: HTMLElement) {
     draw();
   });
   document.addEventListener(LANG_EVENT, draw);
+  // across 700 px (resize, rotating): the other layout; mobile starts at level 1 again (concept #16)
+  MOBILE.addEventListener("change", () => {
+    if (MOBILE.matches) level = 1;
+    draw();
+  });
+  // on mobile the labels wrap to the width: relayout when it changes (once per frame)
+  let pending = 0;
+  new ResizeObserver(() => {
+    if (pending || !MOBILE.matches) return;
+    pending = requestAnimationFrame(() => {
+      pending = 0;
+      if (canvas.clientWidth !== drawnWidth) draw();
+    });
+  }).observe(canvas);
   draw();
   // comes in once, like the panels (reduced motion: reveal() does nothing)
   reveal([host], { threshold: 0.1 });

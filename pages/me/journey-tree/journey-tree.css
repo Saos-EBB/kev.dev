@@ -1,7 +1,7 @@
-/* Journey tree (#weg), step 2. The page's manga style: an ink-framed panel on
+/* Journey tree (#weg), steps 2 + 3. The page's manga style: an ink-framed panel on
    screentone (like .proj-graph), everything drawn in ink (--on-surface) on
    paper (--surface), the accent only for milestones, branch labels and the
-   switch. Sizes in the SVG match layout-desktop.ts (FS_TITLE, FS_DATE, FS_TAG). */
+   switch. Sizes in the SVG match layout-desktop.ts / layout-mobile.ts (FS_TITLE, FS_DATE, FS_TAG). */
 
 .jtree {
   --tone: radial-gradient(circle, color-mix(in srgb, var(--on-surface) 22%, transparent) 30%, transparent 36%) 0 0 / 7px 7px;
@@ -51,7 +51,7 @@
 .jtree-legend li { display: flex; align-items: center; gap: var(--s1); }
 .jtree-legend svg { overflow: visible; }
 
-/* --- the list: the tree without JS (and with JS under 700 px, until step 3) ---
+/* --- the list: the tree without JS ---
    nested, one ink line per branch; the marker before each title echoes the
    node's shape */
 .jtree-list, .jtree-list ul { list-style: none; margin: 0; padding: 0; }
@@ -67,17 +67,22 @@
 .jl-date { font-size: var(--fs-small); opacity: 0.75; }
 .jl-badge { white-space: nowrap; font-size: var(--fs-small); font-weight: 700; padding: 0 4px; background: var(--on-surface); color: var(--surface); }
 
-/* with JS on wide screens the SVG shows the tree; the list stays for screen readers */
-@media (min-width: 700px) {
-  .jtree--js .jtree-list {
-    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-  }
+/* with JS the SVG shows the tree; the list stays for screen readers */
+.jtree--js .jtree-list {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
-/* step 3: the git-log-style mobile graph. Until then: the list, no SVG */
+
+/* --- under 700 px: the git-log-style graph (layout-mobile.ts), smaller shapes, thinner ink --- */
 @media (max-width: 699px) {
-  .jtree-canvas, .jtree-legend { display: none; }
-  .jtree { padding: var(--s5) var(--s3) var(--s3); box-shadow: 5px 5px 0 var(--accent); }
+  .jtree { padding: var(--s5) var(--s2) var(--s3); box-shadow: 5px 5px 0 var(--accent); }
+  .jtree-canvas { justify-content: flex-start; }
+  .jtree-toggle { width: 44px; height: 44px; font-size: 28px; }
+  .jtree-legend { margin-inline: var(--s1); }
 }
+.jt-svg--m .jt-edge { stroke-width: 2; }
+.jt-svg--m .jt-shape { stroke-width: 2; }
+.jt-svg--m .jt-node--meilenstein .jt-shape { stroke-width: 1.5; }
+.jt-svg--m .jt-node--pregit .jt-shape { stroke-dasharray: 2.5 2; }
 
 /* comes in once (reveal.ts); reduced motion: there from the start */
 .reveal-on .jtree { transition: opacity 0.5s ease-out, translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
