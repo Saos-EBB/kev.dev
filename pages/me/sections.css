@@ -167,11 +167,24 @@
 .gal-nav { display: flex; align-items: center; justify-content: flex-end; gap: var(--s3); }
 .gal-count { font: 700 var(--fs-small)/1 var(--font-body); letter-spacing: 0.1em; font-variant-numeric: tabular-nums; }
 @media (max-width: 520px) { .gal-view--mobile .gal-track { --per: 2; } }
+/* AniScript's menus: portrait, so a fixed width (the second one peeks in)
+   instead of the full panel width; the player strips (1920 × 190, the UI
+   sits in one corner) are cut to the half that carries it, a smaller part
+   on phones, so its text stays readable */
+.gal .gal-view--menu .gal-slide { flex-basis: min(100%, 420px); }
+.gal-view--strip img { aspect-ratio: 960 / 190; object-fit: cover; }
+.gal-crop-l img { object-position: left center; }
+.gal-crop-r img { object-position: right center; }
+@media (max-width: 520px) { .gal-view--strip img { aspect-ratio: 560 / 190; } }
 .proj-scene {
   --focus: 50% 50%; --clear: 40% 30%;
   --tone: radial-gradient(circle, color-mix(in srgb, var(--on-surface) 24%, transparent) 30%, transparent 36%) 0 0 / 7px 7px;
   min-height: 200px; flex: 1;
 }
+/* the scene with its picture: the image framed in ink on the same speedlines */
+.proj-scene--shot { display: grid; place-items: center; padding: var(--s4); }
+.proj-scene--shot img { width: 100%; height: auto; border: 3px solid var(--on-surface); }
+@media (max-width: 760px) { .proj-scene--shot { padding: var(--s2); } }
 .proj-kanji {
   --tone: radial-gradient(circle, color-mix(in srgb, var(--on-surface) 24%, transparent) 30%, transparent 36%) 0 0 / 7px 7px;
   padding: var(--s4); text-align: center; background: var(--tone), var(--surface);

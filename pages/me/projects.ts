@@ -230,8 +230,13 @@ function fillArt(el: HTMLElement) {
   const manga = layer(el, "manga");
   if (!art || !manga) return;
   let html = "";
-  // a scene: until step 6 an empty frame (speedlines on screentone)
+  // a scene: an empty frame (speedlines on screentone) until it gets its picture
   if ("scene" in art) html = `<div class="proj-art proj-scene" aria-hidden="true"></div>`;
+  // the scene filled: the picture on the same speedlines, sized up front (no layout shift)
+  else if ("shot" in art) {
+    const s = art.shot;
+    html = `<figure class="proj-art proj-scene proj-scene--shot"><img src="${s.src}" width="${s.w}" height="${s.h}" loading="lazy" decoding="async" alt="${tHtml(s.alt)}" data-i18n-attr="alt:${s.alt}"></figure>`;
+  }
   else if (art.kanji) html = `<p class="proj-art proj-kanji" lang="ja">${art.kanji}</p>`;
   else if (DEV) html = `<p class="proj-art proj-kanji is-dev" title="Kanji fehlt (panels.ts)">[KEVIN: Kanji]</p>`;
   if (!html) return;

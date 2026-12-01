@@ -291,6 +291,7 @@
                 <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
                 <p data-i18n="proj.agenttile.annoyed">[KEVIN: was dich genervt hat – 1–2 Sätze]</p>
               </div>
+              <figure class="proj-shot"><img src="/projects/agenttile/agent-tile.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Agent Tile: links claude.ai, rechts zwei Terminals mit Claude-Code-Sessions, darunter das Agents-Panel mit einer Erlaubnis-Rückfrage (Ja / Nein)" data-i18n-attr="alt:proj.agenttile.shot"></figure>
               <a class="proj-link" href="https://github.com/Saos-EBB/claudeWindowsTile" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
             <div class="proj-xray">
@@ -319,6 +320,29 @@
               <div class="bubble">
                 <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
                 <p data-i18n="proj.userscripts.annoyed">Lange ein Render-Bug mit Darstellungsfehlern — Ursache war nicht das Script, sondern der Userscript-Manager unter Braves Umstieg von Manifest V2 auf V3. Der Wechsel von Violentmonkey zu ScriptCat hat's behoben, das mit MV3 sauber zurechtkam.</p>
+              </div>
+              <div class="gal" data-gallery role="group" aria-label="Screens von AniScript: UI des Scripts auf einem Test-Player" data-i18n-attr="aria-label:proj.userscripts.gal">
+                <div class="gal-tabs" role="tablist" aria-label="Ansicht" data-i18n-attr="aria-label:gal.views" hidden>
+                  <button type="button" role="tab" id="us-tab-menu" aria-controls="us-view-menu" aria-selected="true" data-i18n="proj.userscripts.gal.menu">Menü</button>
+                  <button type="button" role="tab" id="us-tab-player" aria-controls="us-view-player" aria-selected="false" tabindex="-1" data-i18n="proj.userscripts.gal.player">Player</button>
+                </div>
+                <div class="gal-view gal-view--menu" id="us-view-menu" role="tabpanel" aria-labelledby="us-tab-menu">
+                  <ul class="gal-track" tabindex="0">
+                    <li class="gal-slide"><figure><img src="/projects/userscripts/aniscript-settings.webp" width="700" height="760" loading="lazy" decoding="async" alt="AniScript-Menü auf einem Test-Player, Tab Wiedergabe: Autoplay, Intro-Skip, Auto nächste Folge, Countdown" data-i18n-attr="alt:proj.userscripts.s.settings"><figcaption aria-hidden="true" data-i18n="proj.userscripts.s.settings">AniScript-Menü auf einem Test-Player, Tab Wiedergabe: Autoplay, Intro-Skip, Auto nächste Folge, Countdown</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/projects/userscripts/aniscript-keys.webp" width="700" height="760" loading="lazy" decoding="async" alt="AniScript-Menü, Tab Tasten &amp; Daten: Sekunden pro Sprung-Taste, Episoden-Fortschritt zurücksetzen" data-i18n-attr="alt:proj.userscripts.s.keys"><figcaption aria-hidden="true" data-i18n="proj.userscripts.s.keys">AniScript-Menü, Tab Tasten &amp; Daten: Sekunden pro Sprung-Taste, Episoden-Fortschritt zurücksetzen</figcaption></figure></li>
+                  </ul>
+                </div>
+                <div class="gal-view gal-view--strip" id="us-view-player" role="tabpanel" aria-labelledby="us-tab-player" hidden>
+                  <ul class="gal-track" tabindex="0">
+                    <li class="gal-slide gal-crop-l"><figure><img data-src="/projects/userscripts/aniscript-skip-toast.webp" width="1920" height="190" loading="lazy" decoding="async" alt="UI des Scripts auf einem Test-Player: „+30s“ nach einem Sprung per Taste" data-i18n-attr="alt:proj.userscripts.s.skip"><figcaption aria-hidden="true" data-i18n="proj.userscripts.s.skip">UI des Scripts auf einem Test-Player: „+30s“ nach einem Sprung per Taste</figcaption></figure></li>
+                    <li class="gal-slide gal-crop-r"><figure><img data-src="/projects/userscripts/aniscript-next-countdown.webp" width="1920" height="190" loading="lazy" decoding="async" alt="UI des Scripts auf einem Test-Player: Countdown zur nächsten Folge, Esc bricht ab" data-i18n-attr="alt:proj.userscripts.s.next"><figcaption aria-hidden="true" data-i18n="proj.userscripts.s.next">UI des Scripts auf einem Test-Player: Countdown zur nächsten Folge, Esc bricht ab</figcaption></figure></li>
+                  </ul>
+                </div>
+                <div class="gal-nav" hidden>
+                  <button type="button" class="gal-prev" aria-label="Vorheriges Bild" data-i18n-attr="aria-label:gal.prev"><span aria-hidden="true">←</span></button>
+                  <span class="gal-count" aria-live="polite"></span>
+                  <button type="button" class="gal-next" aria-label="Nächstes Bild" data-i18n-attr="aria-label:gal.next"><span aria-hidden="true">→</span></button>
+                </div>
               </div>
               <a class="proj-link" href="https://github.com/Saos-EBB/AniScript" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
@@ -350,7 +374,20 @@
                 <h4 data-i18n="proj.annoyed">Was mich genervt hat</h4>
                 <p data-i18n="proj.tschobbo.annoyed">Erst wollte ich mit einem LLM filtern – viel zu langsam, also Regex. Dann bin ich auf JEV gestoßen, ein kleines lokales Modell, hab's ausprobiert und optimiert. Jetzt bewerte ich die gefilterten Jobs selbst: Damit wird JEV besser, und mit denselben Bewertungen schärfe ich den Regex nach, weil der immer noch viel schneller ist.</p>
               </div>
-              <figure class="proj-shot"><img src="/projects/jobbot/inbox.webp" width="2160" height="1350" loading="lazy" decoding="async" alt="TschoBBo-Posteingang: gefilterte Stellen nach Fit (Match/Offstack), ein Inserat geöffnet" data-i18n-attr="alt:proj.tschobbo.shot"></figure>
+              <div class="gal" data-gallery role="group" aria-label="Screens von TschoBBo" data-i18n-attr="aria-label:proj.tschobbo.gal">
+                <div class="gal-view">
+                  <ul class="gal-track" tabindex="0">
+                    <li class="gal-slide"><figure><img src="/projects/jobbot/inbox.webp" width="2160" height="1350" loading="lazy" decoding="async" alt="TschoBBo-Posteingang: gefilterte Stellen nach Fit (Match/Offstack), ein Inserat geöffnet" data-i18n-attr="alt:proj.tschobbo.shot"><figcaption aria-hidden="true" data-i18n="proj.tschobbo.shot">TschoBBo-Posteingang: gefilterte Stellen nach Fit (Match/Offstack), ein Inserat geöffnet</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/projects/jobbot/aussortiert.webp" width="2160" height="1350" loading="lazy" decoding="async" alt="Liste „Aussortiert“: 17 Stellen, Fit-Filter Match/Offstack/Brutal, ein Inserat geöffnet" data-i18n-attr="alt:proj.tschobbo.shot2"><figcaption aria-hidden="true" data-i18n="proj.tschobbo.shot2">Liste „Aussortiert“: 17 Stellen, Fit-Filter Match/Offstack/Brutal, ein Inserat geöffnet</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/projects/jobbot/suche.webp" width="2160" height="1350" loading="lazy" decoding="async" alt="Suche: Suchbegriffe und Suchgebiet pro Jobbörse, wirken ab dem nächsten Lauf ohne Neustart" data-i18n-attr="alt:proj.tschobbo.shot3"><figcaption aria-hidden="true" data-i18n="proj.tschobbo.shot3">Suche: Suchbegriffe und Suchgebiet pro Jobbörse, wirken ab dem nächsten Lauf ohne Neustart</figcaption></figure></li>
+                  </ul>
+                </div>
+                <div class="gal-nav" hidden>
+                  <button type="button" class="gal-prev" aria-label="Vorheriges Bild" data-i18n-attr="aria-label:gal.prev"><span aria-hidden="true">←</span></button>
+                  <span class="gal-count" aria-live="polite"></span>
+                  <button type="button" class="gal-next" aria-label="Nächstes Bild" data-i18n-attr="aria-label:gal.next"><span aria-hidden="true">→</span></button>
+                </div>
+              </div>
               <a class="proj-link" href="https://github.com/Saos-EBB/JoBBoT" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
             <div class="proj-xray">
@@ -419,6 +456,23 @@
           <article class="proj proj--right" data-panel="labs">
             <div class="proj-manga">
               <h3>Web-Labs</h3>
+              <div class="gal" data-gallery role="group" aria-label="Demo-Seiten aus kevdev-casual: erfundene Produkte und Betriebe" data-i18n-attr="aria-label:proj.labs.gal">
+                <div class="gal-view">
+                  <ul class="gal-track" tabindex="0">
+                    <li class="gal-slide"><figure><img src="/lab/casual/kern.webp" width="960" height="600" loading="lazy" decoding="async" alt="Kern 14 · Laptop: Beim Scrollen zerlegt sich der Laptop, jedes Teil wird einzeln erklärt." data-i18n-attr="alt:proj.labs.cas.kern"><figcaption aria-hidden="true" data-i18n="proj.labs.cas.kern">Kern 14 · Laptop: Beim Scrollen zerlegt sich der Laptop, jedes Teil wird einzeln erklärt.</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/lab/casual/halde.webp" width="960" height="600" loading="lazy" decoding="async" alt="Halde · Kaffeefilter: Filter und Becher fahren auseinander, dann tropft der Kaffee. Die Glasur wählst du." data-i18n-attr="alt:proj.labs.cas.halde"><figcaption aria-hidden="true" data-i18n="proj.labs.cas.halde">Halde · Kaffeefilter: Filter und Becher fahren auseinander, dann tropft der Kaffee. Die Glasur wählst du.</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/lab/casual/zirbn.webp" width="960" height="600" loading="lazy" decoding="async" alt="Zirbn · Limo: Die Dose dreht sich, pro Sorte wechseln Etikett und Farbe der ganzen Seite." data-i18n-attr="alt:proj.labs.cas.zirbn"><figcaption aria-hidden="true" data-i18n="proj.labs.cas.zirbn">Zirbn · Limo: Die Dose dreht sich, pro Sorte wechseln Etikett und Farbe der ganzen Seite.</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/lab/casual/schneiderei.webp" width="960" height="600" loading="lazy" decoding="async" alt="Nadel &amp; Kreide · Schneiderei: Maßanzug mit verknüpften Anproben buchen, Aufträge bis zur Abholung verfolgen." data-i18n-attr="alt:proj.labs.cas.schneiderei"><figcaption aria-hidden="true" data-i18n="proj.labs.cas.schneiderei">Nadel &amp; Kreide · Schneiderei: Maßanzug mit verknüpften Anproben buchen, Aufträge bis zur Abholung verfolgen.</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/lab/casual/parkett.webp" width="960" height="600" loading="lazy" decoding="async" alt="Lindner · Parkett: Fischgrät live gezeichnet, Aufmaß online buchen, Pflegemittel bestellen." data-i18n-attr="alt:proj.labs.cas.parkett"><figcaption aria-hidden="true" data-i18n="proj.labs.cas.parkett">Lindner · Parkett: Fischgrät live gezeichnet, Aufmaß online buchen, Pflegemittel bestellen.</figcaption></figure></li>
+                    <li class="gal-slide"><figure><img src="/lab/casual/supra.webp" width="960" height="600" loading="lazy" decoding="async" alt="Supra · Restaurant: Speisekarte mit Allergenen, Lieferung nach PLZ, ein Board für eingehende Bestellungen." data-i18n-attr="alt:proj.labs.cas.supra"><figcaption aria-hidden="true" data-i18n="proj.labs.cas.supra">Supra · Restaurant: Speisekarte mit Allergenen, Lieferung nach PLZ, ein Board für eingehende Bestellungen.</figcaption></figure></li>
+                  </ul>
+                </div>
+                <div class="gal-nav" hidden>
+                  <button type="button" class="gal-prev" aria-label="Vorheriges Bild" data-i18n-attr="aria-label:gal.prev"><span aria-hidden="true">←</span></button>
+                  <span class="gal-count" aria-live="polite"></span>
+                  <button type="button" class="gal-next" aria-label="Nächstes Bild" data-i18n-attr="aria-label:gal.next"><span aria-hidden="true">→</span></button>
+                </div>
+              </div>
             </div>
             <div class="proj-xray">
               <h4>less adhd <small>(Dark Mode)</small></h4>
