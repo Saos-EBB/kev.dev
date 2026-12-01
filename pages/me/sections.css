@@ -126,6 +126,12 @@
 /* scene frame (until the illustrations come in step 6: speedlines on
    screentone) and the big kanji of the small panels */
 .proj-art { border: 3px solid var(--on-surface); margin: 0 0 var(--s4); }
+/* screens of the real apps (index.html): a framed panel inside the panel,
+   width/height on the <img> keep the space (no layout shift) */
+.proj-shot { margin: var(--s4) 0 var(--s3); border: 3px solid var(--on-surface); background: var(--on-surface); }
+.proj-shot img { width: 100%; height: auto; }
+.proj-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s3); margin: var(--s4) 0 var(--s3); }
+.proj-shots .proj-shot { margin: 0; }
 .proj-scene {
   --focus: 50% 50%; --clear: 40% 30%;
   --tone: radial-gradient(circle, color-mix(in srgb, var(--on-surface) 24%, transparent) 30%, transparent 36%) 0 0 / 7px 7px;
