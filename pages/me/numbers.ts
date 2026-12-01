@@ -49,6 +49,12 @@ export type NumberEntry = {
 export const NUMBERS: NumberEntry[] = [
   // --- YourBrand double page: the teaser under its title ---
   {
+    id: "yb-concurrent", panel: "yourbrand", labelKey: "num.concurrent", teaserOnly: true,
+    from: 7000, value: 22500, unit: "User",
+    source: "YBalt backend/scripts/loadtest/k6/k6-logs/compare-20261201-032959 (phases.log, sweetspot-*/results.tsv); docs/perf/2026-12-01-lasttest-gleichzeitige-user.md; Branch perf/scale-10k @ e12a7c2 (nicht gemergt)",
+    date: "2026-12-01", env: "num.env.laptopK6Branch", status: "belegt",
+  },
+  {
     id: "yb-capacity", panel: "yourbrand", labelKey: "num.ybCapacity", teaserOnly: true,
     from: 500, value: 1400, unit: "req/s",
     source: "YBalt audit.html:90-91; a587999; 785f347",
@@ -107,6 +113,12 @@ export const NUMBERS: NumberEntry[] = [
     from: 500, value: 1400, unit: "req/s",
     source: "YBalt audit.html:90-91; a587999; 785f347",
     date: "2026-10-27 → 2026-10-28", env: "num.env.laptopSameHost", status: "belegt",
+  },
+  {
+    id: "lt-concurrent", panel: "loadtest", labelKey: "num.concurrent",
+    from: 7000, value: 22500, unit: "User",
+    source: "YBalt backend/scripts/loadtest/k6/k6-logs/compare-20261201-032959 (phases.log, sweetspot-*/results.tsv); docs/perf/2026-12-01-lasttest-gleichzeitige-user.md; Branch perf/scale-10k @ e12a7c2 (nicht gemergt)",
+    date: "2026-12-01", env: "num.env.laptopK6Branch", status: "belegt",
   },
   {
     id: "lt-under-load", panel: "loadtest", labelKey: "num.underLoad",

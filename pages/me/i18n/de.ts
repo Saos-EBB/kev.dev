@@ -263,6 +263,7 @@ export const de = {
   "graph.kevdev.legend": "Linie = Import (oben nutzt unten) · PAGES (vite.config.ts) öffnen: alle Seiten des Builds",
   // numbers (numbers.ts): what each number is, and where it was measured
   "num.of": "von",
+  "num.concurrent": "gleichzeitige User bestanden (Lasttest)",
   "num.ybCapacity": "Durchsatz im Nutzer-Mix",
   "num.commits": "Commits an 71 aktiven Tagen",
   "num.endpoints": "API-Endpunkte",
@@ -290,6 +291,7 @@ export const de = {
   "num.env.open": "[KEVIN: Umgebung]",
   "num.env.laptop": "Laptop T14 Gen 2a",
   "num.env.laptopSameHost": "Laptop T14 Gen 2a, Generator + App auf demselben Host",
+  "num.env.laptopK6Branch": "Laptop Ryzen 7 PRO 5850U, k6 auf demselben Rechner, simulierte User (80 % idle / 20 % aktiv); bestanden = API-Fehler < 1 % und p95 < 500 ms; nachher = Branch perf/scale-10k, noch nicht gemergt",
   "num.env.ltStack": "Loadtest-Stack",
   "num.env.testRows": "150.000 Testzeilen",
   "num.env.tschobboBefore": "Laptop T14 Gen 2a · vorher Ollama + mistral-small3.2, nachher gemma4-26b-cpu",

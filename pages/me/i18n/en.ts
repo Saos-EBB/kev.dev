@@ -258,6 +258,7 @@ export const en: Record<Key, string> = {
   "graph.kevdev.legend": "line = import (top uses bottom) · open PAGES (vite.config.ts): every page of the build",
   // numbers (numbers.ts): what each number is, and where it was measured
   "num.of": "of",
+  "num.concurrent": "concurrent users passed (load test)",
   "num.ybCapacity": "throughput, user mix",
   "num.commits": "commits on 71 active days",
   "num.endpoints": "API endpoints",
@@ -285,6 +286,7 @@ export const en: Record<Key, string> = {
   "num.env.open": "[KEVIN: environment]",
   "num.env.laptop": "laptop T14 Gen 2a",
   "num.env.laptopSameHost": "laptop T14 Gen 2a, generator + app on the same host",
+  "num.env.laptopK6Branch": "laptop Ryzen 7 PRO 5850U, k6 on the same machine, simulated users (80 % idle / 20 % active); passed = API errors < 1 % and p95 < 500 ms; after = branch perf/scale-10k, not merged yet",
   "num.env.ltStack": "load-test stack",
   "num.env.testRows": "150,000 test rows",
   "num.env.tschobboBefore": "laptop T14 Gen 2a · before Ollama + mistral-small3.2, after gemma4-26b-cpu",
