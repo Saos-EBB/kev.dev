@@ -147,6 +147,31 @@ export const NUMBERS: NumberEntry[] = [
     date: "2026-10-19/20", env: "num.env.nimble", status: "belegt",
   },
 
+  // Kevin's own figures (2026-12-01), not derivable from files. Teaser-only so
+  // the number bar keeps its 3 values (konzept 4a). Backed by files:
+  // 535 cover letters (instantJobbot data/anschreiben/*.md without test/, pdf/,
+  // log, backup-*; lower bound, older ones were overwritten) and 4 models
+  // (Gemma 4 26B, Mistral Small 3.2 24B, Qwen3-0.6B, Bespoke Nimble 9B;
+  // config/llama-models.ini, data/*bench*/results.md, docs/build-log.md).
+  {
+    id: "tb-letters", panel: "tschobbo", labelKey: "num.letters", teaserOnly: true,
+    value: 800, unit: "",
+    source: "Kevin, 2026-12-01 (eigene Angabe)",
+    date: "2026-12-01", env: "num.env.local", status: "belegt",
+  },
+  {
+    id: "tb-models", panel: "tschobbo", labelKey: "num.models", teaserOnly: true,
+    value: 6, unit: "",
+    source: "Kevin, 2026-12-01 (eigene Angabe)",
+    date: "2026-12-01", env: "num.env.local", status: "belegt",
+  },
+  {
+    id: "tb-fullsend", panel: "tschobbo", labelKey: "num.fullsend", teaserOnly: true,
+    value: 79, unit: "",
+    source: "IJ data/fullsend-monitor-2026-11-15 (verlauf.log \"Ende: 79 gesendet/Postausgang\", gesendet.log 79 Zeilen)",
+    date: "2026-11-15", env: "num.env.local", status: "belegt",
+  },
+
   // --- kev.dev ---
   {
     id: "kd-cloth", panel: "kevdev", labelKey: "num.cloth",

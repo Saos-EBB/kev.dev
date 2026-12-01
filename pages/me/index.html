@@ -333,7 +333,7 @@
                 <li data-i18n="proj.tschobbo.b1">Scrapt österreichische Jobbörsen, filtert per Regex oder JEV, einem kleinen lokalen Modell</li>
                 <li data-i18n="proj.tschobbo.b2">Schreibt Anschreiben lokal mit llama.cpp und Gemma 4 — keine Cloud</li>
                 <li data-i18n="proj.tschobbo.adapters">12 Jobbörsen-Adapter, 11 aktiv</li>
-                <li data-i18n="proj.tschobbo.b3">Versand bleibt bewusst manuell</li>
+                <li data-i18n="proj.tschobbo.b3">Versendet automatisch (fullSend), z.B. 79 Bewerbungen in einem Lauf am 15.11.2026.</li>
                 <li data-i18n="proj.tschobbo.b4">Läuft komplett lokal auf [KEVIN: Hardware], [KEVIN: X s pro Anschreiben], [KEVIN: GPU ja/nein].</li>
               </ul>
               <h4 data-i18n="proj.decisions">Entscheidungen</h4>
@@ -353,6 +353,10 @@
                 <div>
                   <dt data-i18n="proj.tschobbo.dec4">nur LLM vs. nur Regex</dt>
                   <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.tschobbo.dec4.pick">beides, mit Feedback-Schleife</b> <span data-i18n="proj.tschobbo.dec4.why">Meine Bewertungen machen JEV besser und schärfen den Regex nach; der Regex bleibt, weil er deutlich schneller ist.</span></dd>
+                </div>
+                <div>
+                  <dt data-i18n="proj.tschobbo.dec5">Jede Bewerbung manuell prüfen vs. automatisch senden</dt>
+                  <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.tschobbo.dec5.pick">automatisch</b> <span data-i18n="proj.tschobbo.dec5.why">Nach mindestens 800 Anschreiben und mindestens 6 getesteten Modellen ist die Qualität stabil. Schlimmster Fall: eine Bewerbung auf eine Stelle, für die ich nicht perfekt passe – kann trotzdem was werden.</span></dd>
                 </div>
               </dl>
             </div>
