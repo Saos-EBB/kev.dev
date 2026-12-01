@@ -27,7 +27,7 @@ import "./journey-tree.css";
 import raw from "virtual:journey";
 import { reveal } from "../reveal";
 import { calm } from "../motion";
-import { frameOf, growTiming, switchTree, type Frame, type Pos } from "./grow";
+import { boxIn, frameIn, frameOf, growTiming, switchTree, type Frame, type Pos } from "./grow";
 import { currentLang, LANG_EVENT } from "../i18n";
 import { scrollToEl } from "../scroll";
 import { buildTree, dateLabel, esc, listHtml, titleOf, tr, type JNode, type JourneyData, type Lang, type NodeTyp } from "./data";
@@ -135,12 +135,12 @@ function tag(p: Placed, delay: number): string {
  * The tree as SVG, plus every node's place (for the switch animation, grow.ts);
  * `mobileWidth`: the container's width on mobile (the git-log layout fills it), null on desktop.
  */
-function svg(level: 1 | 2, expanded: ReadonlySet<string>, lang: Lang, mobileWidth: number | null): { html: string; pos: Map<string, Pos> } {
+function svg(level: 1 | 2, expanded: ReadonlySet<string>, lang: Lang, mobileWidth: number | null): { html: string; pos: Map<string, Pos>; width: number } {
   const tree = buildTree(data.knoten, { level, expanded });
   const mobile = mobileWidth !== null;
   const { nodes, width, height } = mobile ? layoutMobile(tree, lang, mobileWidth) : layoutDesktop(tree, lang);
   const kids = nodes.filter((p) => p.parent);
-  const pos = new Map(nodes.map((p) => [p.t.node.id, { x: p.x, y: p.y, parent: p.parent?.t.node.id ?? null }]));
+  const pos = new Map(nodes.map((p) => [p.t.node.id, { x: p.x, y: p.y, r: p.r, parent: p.parent?.t.node.id ?? null }]));
   // first sight (CSS): each edge grows from its parent's row to its child's,
   // the node pops when it's reached, the branch tag shows once the edge is there
   const time = growTiming(nodes.map((p) => p.y));
@@ -159,7 +159,7 @@ function svg(level: 1 | 2, expanded: ReadonlySet<string>, lang: Lang, mobileWidt
     `<g class="jt-nodes">${nodes.map((p) => node(p, lang, expanded, time.node(p.y))).join("")}</g>` +
     `</svg>`
   );
-  return { html, pos };
+  return { html, pos, width };
 }
 
 // the key to the shapes, under the tree
@@ -174,6 +174,29 @@ function legend(lang: Lang): string {
     item("version", "jtree.legend.version") +
     item("projekt", "jtree.preGit", " jt-node--pregit")
   );
+}
+
+/** Runs `fn` once the next frame has been painted (so a click's own frame stays short); returns its cancel. */
+function afterPaint(fn: () => void): () => void {
+  let t = 0;
+  const raf = requestAnimationFrame(() => (t = window.setTimeout(fn, 0)));
+  return () => (cancelAnimationFrame(raf), clearTimeout(t));
+}
+
+/** Runs `fn` when the browser has nothing else to do (Safari has no requestIdleCallback). */
+const whenIdle = (fn: () => void) =>
+  typeof requestIdleCallback === "function" ? requestIdleCallback(fn, { timeout: 1000 }) : setTimeout(fn, 200);
+
+/** svg() per state: +/- goes back and forth between the same few drawings, and the next one is laid out ahead (warm()) */
+const drawings = new Map<string, ReturnType<typeof svg>>();
+function svgCached(level: 1 | 2, expanded: ReadonlySet<string>, lang: Lang, mobileWidth: number | null) {
+  const key = `${level}|${lang}|${mobileWidth}|${[...expanded].sort().join(",")}`;
+  let d = drawings.get(key);
+  if (!d) {
+    if (drawings.size >= 12) drawings.clear();
+    drawings.set(key, (d = svg(level, expanded, lang, mobileWidth)));
+  }
+  return d;
 }
 
 export function mountJourneyTree(host: HTMLElement) {
@@ -198,35 +221,95 @@ export function mountJourneyTree(host: HTMLElement) {
   const expanded = new Set<string>(); // nodes whose commits are unfolded
   let drawnWidth = 0; // the width the mobile graph was laid out for
   let drawnPos = new Map<string, Pos>(); // where the current drawing's nodes are
+  let drawnLang: Lang | null = null; // the language the legend was written in
+  let quiet = false; // focus handed back to a node (Esc, close, redraw): no new tip from focusin
+  let cancelList = () => {}; // the screen-reader list's pending rebuild (after the paint)
   const card = new NodeCard(host);
-  /** `animate`: +/- and stufe 3 play from the old drawing into the new one (grow.ts); language, resize: at once */
+  let cancelSettle = () => {}; // the pending focus/card placement before the paint
+  let refocusing: string | null = null; // the node the focus goes back to there
+  /**
+   * `animate`: +/- and stufe 3 play from the old drawing into the new one (grow.ts); language, resize: at once.
+   * A click's work is kept short so its frame is painted soon (INP): the old
+   * drawing is read first, then everything is written, and nothing in the
+   * click itself forces a layout. The new drawing's place on screen is worked
+   * out (frameIn), the focus goes back and the card is placed in the next
+   * frame right before its paint (one layout for all of it), the legend only
+   * changes with the language, and the screen-reader list is rebuilt just
+   * after the paint (it's hidden, nobody sees it late).
+   */
   const draw = (animate = false) => {
     const lang = currentLang();
     // the focus sits on a node: back onto the same node after redrawing
-    const focused = (document.activeElement as Element | null)?.closest?.(".jt-node")?.getAttribute("data-id");
+    // (or is still to go back there: a second redraw within the same frame)
+    const focused = refocusing ?? (document.activeElement as Element | null)?.closest?.(".jt-node")?.getAttribute("data-id");
     // the old drawing as it is on screen, before it's replaced (only once the
     // tree has grown in: before that nobody has seen it)
     const oldSvg = canvas.querySelector<SVGSVGElement>(".jt-svg");
     const old: Frame | null = animate && !calm && oldSvg && host.classList.contains("is-in") ? frameOf(oldSvg, drawnPos) : null;
+    const box = animate ? canvas.getBoundingClientRect() : null;
     drawnWidth = canvas.clientWidth;
-    const drawn = svg(level, expanded, lang, MOBILE.matches ? Math.max(240, drawnWidth) : null);
+    const drawn = svgCached(level, expanded, lang, MOBILE.matches ? Math.max(240, drawnWidth) : null);
     canvas.innerHTML = drawn.html;
     drawnPos = drawn.pos;
-    list.innerHTML = listHtml(buildTree(data.knoten, { level, expanded }), lang);
-    if (focused) nodeEl(focused)?.focus({ preventScroll: true });
-    // an open card follows its node (new text, new place), or closes when the node is gone
-    if (card.open) {
-      if (nodeEl(card.nodeId!)) openCard(card.nodeId!, card.mode);
+    toggle.setAttribute("aria-pressed", String(level === 2));
+    toggle.innerHTML = `<span aria-hidden="true">${level === 1 ? "+" : "−"}</span>`;
+    if (lang !== drawnLang) {
+      drawnLang = lang;
+      keyList.innerHTML = legend(lang);
+      toggle.setAttribute("aria-label", tr(lang, "jtree.more"));
+      toggle.title = tr(lang, "jtree.more");
+    }
+    cancelList();
+    const writeList = () => (list.innerHTML = listHtml(buildTree(data.knoten, { level, expanded }), lang));
+    if (animate) cancelList = afterPaint(writeList);
+    else writeList();
+    // the card: an open one follows its node (new text, new place), or closes
+    // when the node is gone; the refocused node gets its tip as focusin gave it
+    const refocused = focused ? nodeEl(focused) : null;
+    let follow: [string, CardMode] | null = null;
+    if (refocused && HOVER.matches && !(card.open && card.mode !== "tip" && card.nodeId === focused)) follow = [focused!, "tip"];
+    else if (card.open) {
+      if (nodeEl(card.nodeId!)) follow = [card.nodeId!, card.mode];
       else closeCard();
     }
-    keyList.innerHTML = legend(lang);
-    toggle.setAttribute("aria-pressed", String(level === 2));
-    toggle.setAttribute("aria-label", tr(lang, "jtree.more"));
-    toggle.title = tr(lang, "jtree.more");
-    toggle.innerHTML = `<span aria-hidden="true">${level === 1 ? "+" : "−"}</span>`;
-    // last, so the card above was placed at the nodes' final places
-    const newSvg = canvas.querySelector<SVGSVGElement>(".jt-svg");
-    if (old && newSvg) switchTree(old, frameOf(newSvg, drawnPos));
+    const refocus = () => {
+      quiet = true; // the card is settled here, not by focusin
+      refocused?.focus({ preventScroll: true });
+      quiet = false;
+    };
+    cancelSettle();
+    refocusing = null;
+    if (!box) {
+      // language, resize: at once, measured
+      refocus();
+      if (follow) openCard(...follow);
+    } else {
+      // a click: the card filled now (render.ts and card.ts see it open), placed
+      // at the node's final place before the paint; the switch starts now
+      const now = frameIn(canvas.querySelector<SVGSVGElement>(".jt-svg")!, box, !MOBILE.matches, drawn.width, drawnPos);
+      if (follow) openCard(follow[0], follow[1], false);
+      if (old) switchTree(old, now);
+      const id = follow?.[0];
+      refocusing = refocused ? focused! : null;
+      const raf = requestAnimationFrame(() => {
+        refocusing = null;
+        if (refocused?.isConnected) refocus();
+        if (id && card.nodeId === id && nodeEl(id)) {
+          card.place(boxIn(now, id));
+          // the pointer "moved" (the drawing changed under it) while the focus
+          // was away: a keyboard tip stays, as it did with the focus never gone
+          if (card.mode === "tip" && nodeEl(id)!.matches(":focus-visible")) cancelClose();
+        }
+      });
+      cancelSettle = () => cancelAnimationFrame(raf);
+    }
+    warm(level === 1 ? 2 : 1, expanded); // what +/- will draw next
+  };
+  /** lays out a drawing the next click may need, while the page is idle (so the click doesn't) */
+  const warm = (lvl: 1 | 2, exp: ReadonlySet<string>) => {
+    const lang = currentLang();
+    const width = MOBILE.matches ? Math.max(240, drawnWidth) : null;
+    whenIdle(() => svgCached(lvl, exp, lang, width));
   };
 
   // --- the info card (step 4) ---------------------------------------------
@@ -247,18 +330,24 @@ export function mountJourneyTree(host: HTMLElement) {
     if (card.nodeId) nodeEl(card.nodeId)?.removeAttribute("aria-describedby");
     card.hide();
   }
-  /** Opens (or refreshes) the card on node `id`; false when there's nothing to show. */
-  function openCard(id: string, mode: CardMode): boolean {
+  /** Opens (or refreshes) the card on node `id`; false when there's nothing to show. `place` false: draw() places it. */
+  function openCard(id: string, mode: CardMode, place = true): boolean {
     const n = byId.get(id);
     const g = nodeEl(id);
     if (!n || !g) return false;
     cancelClose();
     if (card.nodeId && card.nodeId !== id) nodeEl(card.nodeId)?.removeAttribute("aria-describedby");
-    const ok = card.show(n, g.querySelector(".jt-shape") ?? g, {
+    const ok = card.show(n, place ? (g.querySelector(".jt-shape") ?? g) : null, {
       data, lang: currentLang(), hasCommits: WITH_COMMITS.has(id), expanded: expanded.has(id), panel: panelOf(n),
     }, mode);
     if (ok && mode === "tip") g.setAttribute("aria-describedby", card.el.id);
     else g.removeAttribute("aria-describedby");
+    // a node with commits: its card is open, the next thing may be unfolding them
+    if (WITH_COMMITS.has(id)) {
+      const next = new Set(expanded);
+      if (!next.delete(id)) next.add(id);
+      warm(level, next);
+    }
     return ok;
   }
   const toggleCommits = (id: string) => {
@@ -305,7 +394,6 @@ export function mountJourneyTree(host: HTMLElement) {
   });
 
   // focus: the same tip for the keyboard
-  let quiet = false; // focus handed back to a node (Esc, close): no new tip
   const focusNode = (id: string) => {
     quiet = true;
     nodeEl(id)?.focus();

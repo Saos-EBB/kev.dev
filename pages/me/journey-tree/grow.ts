@@ -28,10 +28,11 @@
 // Reduced motion (motion.ts `calm`): render.ts never calls switch(), and
 // reveal() doesn't set html.reveal-on, so the CSS start state never applies.
 
-/** a node's centre in the SVG's user units, and its parent's id */
+/** a node's centre and radius in the SVG's user units, and its parent's id */
 export interface Pos {
   x: number;
   y: number;
+  r: number;
   parent: string | null;
 }
 
@@ -55,6 +56,25 @@ export function frameOf(svg: SVGSVGElement, pos: Map<string, Pos>): Frame {
   const r = svg.getBoundingClientRect();
   const vbw = svg.viewBox.baseVal.width || r.width;
   return { svg, left: r.left, top: r.top, k: r.width / vbw, pos };
+}
+
+/**
+ * A drawing just written, before the browser has laid it out: where it will
+ * sit, worked out from its container's box (measured before the write) rather
+ * than measured, which would force a layout inside the click. The SVG is
+ * `width: 100%; max-width: <its width>px` (journey-tree.css), centred on
+ * desktop, at the left on mobile.
+ */
+export function frameIn(svg: SVGSVGElement, box: DOMRect, centred: boolean, width: number, pos: Map<string, Pos>): Frame {
+  const w = Math.min(box.width, width);
+  return { svg, left: box.left + (centred ? (box.width - w) / 2 : 0), top: box.top, k: w / width, pos };
+}
+
+/** a node's shape on screen in a frame (its fill box, as getBoundingClientRect would give it once it has landed) */
+export function boxIn(f: Frame, id: string) {
+  const p = f.pos.get(id)!;
+  const x = f.left + f.k * p.x, y = f.top + f.k * p.y, r = f.k * p.r;
+  return { left: x - r, right: x + r, top: y - r, bottom: y + r, width: 2 * r, height: 2 * r };
 }
 
 /**

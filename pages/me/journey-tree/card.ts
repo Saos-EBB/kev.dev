@@ -116,6 +116,9 @@ export function cardHtml(n: JNode, ctx: CardCtx, mode: CardMode): string | null 
   );
 }
 
+/** where the card points: the node's shape, or its box on screen (render.ts, while the node is still flying in) */
+export type Anchor = Element | { left: number; right: number; top: number; bottom: number; width: number; height: number };
+
 const MARGIN = 8; // to the viewport's edge
 const GAP = 12; // node → card
 
@@ -141,8 +144,12 @@ export class NodeCard {
     return this.nodeId !== null;
   }
 
-  /** Fills the card for `n` and puts it next to `anchor` (the node's shape). false: nothing to show, the card stays closed. */
-  show(n: JNode, anchor: Element, ctx: CardCtx, mode: CardMode): boolean {
+  /**
+   * Fills the card for `n` and puts it next to `anchor` (the node's shape, or
+   * its screen box); `anchor` null: filled and shown, placed later by the
+   * caller (place()). false: nothing to show, the card stays closed.
+   */
+  show(n: JNode, anchor: Anchor | null, ctx: CardCtx, mode: CardMode): boolean {
     const html = cardHtml(n, ctx, mode);
     if (html === null) {
       this.hide();
@@ -160,7 +167,7 @@ export class NodeCard {
       this.el.setAttribute("aria-label", titleOf(n, ctx.lang));
     }
     this.el.hidden = false;
-    this.place(anchor);
+    if (anchor) this.place(anchor);
     return true;
   }
 
@@ -181,8 +188,8 @@ export class NodeCard {
    * below the node, at the bottom edge above it; both slide back in where
    * they'd still stick out.
    */
-  place(anchor: Element) {
-    const a = anchor.getBoundingClientRect();
+  place(anchor: Anchor) {
+    const a = anchor instanceof Element ? anchor.getBoundingClientRect() : anchor;
     const h0 = this.host.getBoundingClientRect();
     const vw = document.documentElement.clientWidth;
     const vh = window.innerHeight;

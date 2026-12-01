@@ -81,15 +81,21 @@
 }
 .jcard--bubble.is-flipped::before { top: auto; bottom: -11px; border-bottom: 0; border-top: 10px solid var(--on-surface); }
 
-/* --- the switch: + / −, stuck over the panel's top right edge like a date label --- */
+/* --- the switch: + / −, stuck over the panel's top right edge like a date label.
+   Sticky: while the tree scrolls by it stays below the page's fixed top bar
+   (never under it, and +/- stays at hand on the long tree). Pulled up over
+   the edge by its margin, not by translate (sticky must see it); the margins
+   add up to no height, so the tree stays where it was. --- */
 .jtree-toggle {
-  position: absolute; top: 0; right: var(--s4); translate: 0 -55%; z-index: 1;
-  width: 52px; height: 52px; padding: 0; cursor: pointer;
+  --size: 52px; --pad: var(--s3); /* --pad: the panel's padding on that side */
+  position: sticky; top: calc(var(--bar-h) + var(--s2)); z-index: 1; display: block;
+  width: var(--size); height: var(--size); padding: 0; cursor: pointer;
+  margin: calc(-1 * (var(--s5) + 0.55 * var(--size))) calc(var(--s4) - var(--pad)) calc(var(--s5) - 0.45 * var(--size)) auto;
   font: 400 32px/1 var(--font-display); color: var(--on-accent); background: var(--accent);
   border: 3px solid var(--on-surface); box-shadow: 4px 4px 0 var(--on-surface);
 }
-.jtree-toggle:hover { translate: -2px calc(-55% - 2px); box-shadow: 6px 6px 0 var(--on-surface); }
-.jtree-toggle:active { translate: 2px calc(-55% + 2px); box-shadow: 2px 2px 0 var(--on-surface); }
+.jtree-toggle:hover { translate: -2px -2px; box-shadow: 6px 6px 0 var(--on-surface); }
+.jtree-toggle:active { translate: 2px 2px; box-shadow: 2px 2px 0 var(--on-surface); }
 .jtree-toggle:focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
 .jtree-toggle[aria-pressed="true"] { background: var(--on-surface); color: var(--surface); box-shadow: 4px 4px 0 var(--accent); }
 
@@ -126,7 +132,7 @@
 @media (max-width: 699px) {
   .jtree { padding: var(--s5) var(--s2) var(--s3); box-shadow: 5px 5px 0 var(--accent); }
   .jtree-canvas { justify-content: flex-start; }
-  .jtree-toggle { width: 44px; height: 44px; font-size: 28px; }
+  .jtree-toggle { --size: 44px; --pad: var(--s2); font-size: 28px; }
   .jtree-legend { margin-inline: var(--s1); }
 }
 .jt-svg--m .jt-edge { stroke-width: 2; }
