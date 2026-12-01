@@ -1,0 +1,4584 @@
+{
+ "stand": "2026-12-01",
+ "hinweis": "nur eigene Commits (Autor = eigene Adresse); Autor „Claude“ separat gezählt, nicht enthalten",
+ "repos": [
+  {
+   "id": "java-learning",
+   "name": "java-learning",
+   "path": [
+    "~/dev/java-learning"
+   ],
+   "remote": "https://github.com/Saos-EBB/java-learning.git",
+   "sichtbarkeit": "public",
+   "firstCommit": "2026-01-22",
+   "lastCommit": "2026-10-27",
+   "commitCount": 27,
+   "activeDays": 9,
+   "commitsProMonat": {
+    "2026-01": 7,
+    "2026-03": 17,
+    "2026-08": 1,
+    "2026-10": 2
+   },
+   "sprachen": [
+    {
+     "ext": "java",
+     "anteil": 98
+    },
+    {
+     "ext": "xml",
+     "anteil": 1
+    },
+    {
+     "ext": "java\"",
+     "anteil": 1
+    }
+   ],
+   "track": "java",
+   "trackGrund": "java 98 %",
+   "adaptiertVon": "Pokémon-Spieldaten (CSV) fremd",
+   "claudeCommitsNichtGezaehlt": 5,
+   "notiz": "Sammel-Repo vom 2026-10-26; alte Repos mit Historie hineingemergt; frühester Commit 0b6b6cd = Web-Upload-Import, Dateien älter"
+  },
+  {
+   "id": "saos.me",
+   "name": "SAOS.ME",
+   "path": [
+    "~/dev/SAOS.ME"
+   ],
+   "remote": "https://github.com/Saos-EBB/SAOS.ME.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-03-28",
+   "lastCommit": "2026-04-07",
+   "commitCount": 20,
+   "activeDays": 6,
+   "commitsProMonat": {
+    "2026-03": 15,
+    "2026-04": 5
+   },
+   "sprachen": [
+    {
+     "ext": "js",
+     "anteil": 27
+    },
+    {
+     "ext": "css",
+     "anteil": 25
+    },
+    {
+     "ext": "html",
+     "anteil": 16
+    }
+   ],
+   "track": "web",
+   "trackGrund": "html/css/js-Portfolio",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": "erster Website-Anlauf mit Git (build-log.md:176)"
+  },
+  {
+   "id": "rpn-calculator",
+   "name": "RPN-Calculator",
+   "path": [
+    "~/dev/_archive/ReUseAble/RPN-Calculator"
+   ],
+   "remote": "git@github.com:Saos-EBB/RPN-Calculator.git",
+   "sichtbarkeit": "public",
+   "firstCommit": "2026-03-28",
+   "lastCommit": "2026-03-28",
+   "commitCount": 1,
+   "activeDays": 1,
+   "commitsProMonat": {
+    "2026-03": 1
+   },
+   "sprachen": [
+    {
+     "ext": "java",
+     "anteil": 100
+    }
+   ],
+   "track": "java",
+   "trackGrund": "java 100 %",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 1,
+   "notiz": null
+  },
+  {
+   "id": "releasewatcher",
+   "name": "ReleaseWatcher",
+   "path": [
+    "~/dev/ReleaseWatcher"
+   ],
+   "remote": "https://github.com/Saos-EBB/ReleaseWatcher.git",
+   "sichtbarkeit": "public",
+   "firstCommit": "2026-04-14",
+   "lastCommit": "2026-11-29",
+   "commitCount": 52,
+   "activeDays": 13,
+   "commitsProMonat": {
+    "2026-04": 10,
+    "2026-06": 20,
+    "2026-07": 5,
+    "2026-09": 14,
+    "2026-10": 2,
+    "2026-11": 1
+   },
+   "sprachen": [
+    {
+     "ext": "ts",
+     "anteil": 93
+    },
+    {
+     "ext": "sh",
+     "anteil": 3
+    },
+    {
+     "ext": "html",
+     "anteil": 3
+    }
+   ],
+   "track": "ts",
+   "trackGrund": "ts 93 %",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 12,
+   "notiz": null
+  },
+  {
+   "id": "aniscript",
+   "name": "AniScript (Userscripts)",
+   "path": [
+    "~/dev/AniScript"
+   ],
+   "remote": "https://github.com/Saos-EBB/AniScript.git",
+   "sichtbarkeit": "public",
+   "firstCommit": "2026-04-15",
+   "lastCommit": "2026-07-09",
+   "commitCount": 23,
+   "activeDays": 9,
+   "commitsProMonat": {
+    "2026-04": 14,
+    "2026-06": 6,
+    "2026-07": 3
+   },
+   "sprachen": [
+    {
+     "ext": "js",
+     "anteil": 100
+    }
+   ],
+   "track": "js",
+   "trackGrund": "js 100 %, ScriptCat-Userscripts",
+   "adaptiertVon": "AniworldAddon v0.7 (Root d9bdeb1 „initial release : AniworldAddon v0.7“)",
+   "claudeCommitsNichtGezaehlt": 8,
+   "notiz": "Herkunft v0.7 klären"
+  },
+  {
+   "id": "yourbrand",
+   "name": "YourBrand (alt, NestJS)",
+   "path": [
+    "~/YourBrand",
+    "~/dev/YourBrand-old",
+    "~/YourBrand-5375b08"
+   ],
+   "remote": "https://github.com/Saos-EBB/YourBrand.git",
+   "sichtbarkeit": "public",
+   "firstCommit": "2026-04-20",
+   "lastCommit": "2026-11-28",
+   "commitCount": 581,
+   "activeDays": 71,
+   "commitsProMonat": {
+    "2026-04": 9,
+    "2026-05": 169,
+    "2026-06": 109,
+    "2026-07": 33,
+    "2026-08": 32,
+    "2026-09": 63,
+    "2026-10": 110,
+    "2026-11": 56
+   },
+   "sprachen": [
+    {
+     "ext": "ts",
+     "anteil": 63
+    },
+    {
+     "ext": "tsx",
+     "anteil": 20
+    },
+    {
+     "ext": "sql",
+     "anteil": 10
+    }
+   ],
+   "track": "ts",
+   "trackGrund": "ts 63 %, tsx 20 %, sql 10 % – NestJS/Next.js",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 13,
+   "notiz": "3 Wurzeln: enthält Historie von XXX (86e6537) und XXX-Frontend (c5ac4cd), Merge-Root f30f518"
+  },
+  {
+   "id": "xxx",
+   "name": "XXX (YourBrand-Backend, Vorgänger)",
+   "path": [
+    "~/dev/XXX"
+   ],
+   "remote": "https://github.com/Saos-EBB/XXX.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-04-20",
+   "lastCommit": "2026-06-02",
+   "commitCount": 81,
+   "activeDays": 23,
+   "commitsProMonat": {
+    "2026-04": 9,
+    "2026-05": 70,
+    "2026-06": 2
+   },
+   "sprachen": [
+    {
+     "ext": "ts",
+     "anteil": 83
+    },
+    {
+     "ext": "sql",
+     "anteil": 15
+    },
+    {
+     "ext": "lnk",
+     "anteil": 1
+    }
+   ],
+   "track": "sql",
+   "trackGrund": "ts 83 %, sql 15 % – Schema/Auth-Backend, Stufe-1 „YourBrand DB“",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": "Historie in yourbrand enthalten (Commits doppelt gezählt)"
+  },
+  {
+   "id": "xxx-frontend",
+   "name": "XXX-Frontend (Vorgänger)",
+   "path": [
+    "~/dev/XXX-Frontend"
+   ],
+   "remote": "https://github.com/Saos-EBB/XXX-Frontend.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-05-05",
+   "lastCommit": "2026-06-02",
+   "commitCount": 103,
+   "activeDays": 20,
+   "commitsProMonat": {
+    "2026-05": 99,
+    "2026-06": 4
+   },
+   "sprachen": [
+    {
+     "ext": "tsx",
+     "anteil": 62
+    },
+    {
+     "ext": "ts",
+     "anteil": 36
+    },
+    {
+     "ext": "mjs",
+     "anteil": 2
+    }
+   ],
+   "track": "ts",
+   "trackGrund": "tsx 62 %, ts 36 %",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": "Historie in yourbrand enthalten (Commits doppelt gezählt)"
+  },
+  {
+   "id": "b2b-cv",
+   "name": "b2b-cv",
+   "path": [
+    "~/dev/b2b-cv"
+   ],
+   "remote": "https://github.com/Saos-EBB/b2b-cv.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-06-09",
+   "lastCommit": "2026-11-29",
+   "commitCount": 294,
+   "activeDays": 25,
+   "commitsProMonat": {
+    "2026-06": 218,
+    "2026-07": 11,
+    "2026-08": 39,
+    "2026-09": 24,
+    "2026-10": 1,
+    "2026-11": 1
+   },
+   "sprachen": [
+    {
+     "ext": "tsx",
+     "anteil": 46
+    },
+    {
+     "ext": "ts",
+     "anteil": 36
+    },
+    {
+     "ext": "bin",
+     "anteil": 5
+    }
+   ],
+   "track": "ts",
+   "trackGrund": "tsx 46 %, ts 36 %",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": null
+  },
+  {
+   "id": "jobbot",
+   "name": "JoBBoT (alt)",
+   "path": [
+    "~/dev/JoBBoT"
+   ],
+   "remote": "https://github.com/Saos-EBB/jobbotMaiia.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-06-27",
+   "lastCommit": "2026-09-30",
+   "commitCount": 371,
+   "activeDays": 30,
+   "commitsProMonat": {
+    "2026-06": 51,
+    "2026-07": 154,
+    "2026-08": 33,
+    "2026-09": 133
+   },
+   "sprachen": [
+    {
+     "ext": "ts",
+     "anteil": 87
+    },
+    {
+     "ext": "html",
+     "anteil": 6
+    },
+    {
+     "ext": "tsx",
+     "anteil": 3
+    }
+   ],
+   "track": "llm",
+   "trackGrund": "Job-Bot mit LLM-Anschreiben, ts 87 %",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 7,
+   "notiz": "Remote jobbotMaiia; gleicher Root 6e376b8 wie instantJobbot"
+  },
+  {
+   "id": "instantjobbot",
+   "name": "instantJobbot",
+   "path": [
+    "~/dev/instantJobbot"
+   ],
+   "remote": "https://github.com/Saos-EBB/instantJobbot.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-06-27",
+   "lastCommit": "2026-11-25",
+   "commitCount": 855,
+   "activeDays": 47,
+   "commitsProMonat": {
+    "2026-06": 51,
+    "2026-07": 302,
+    "2026-08": 65,
+    "2026-09": 270,
+    "2026-10": 97,
+    "2026-11": 70
+   },
+   "sprachen": [
+    {
+     "ext": "ts",
+     "anteil": 91
+    },
+    {
+     "ext": "html",
+     "anteil": 4
+    },
+    {
+     "ext": "tsx",
+     "anteil": 3
+    }
+   ],
+   "track": "llm",
+   "trackGrund": "Scraper + LLM-Anschreiben (llama.cpp), ts 91 %",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 7,
+   "notiz": "enthält JoBBoT-Historie (gleicher Root); Stufe 3 nur Commits, die nicht in JoBBoT sind"
+  },
+  {
+   "id": "renderder",
+   "name": "Renderder",
+   "path": [
+    "~/dev/Renderder"
+   ],
+   "remote": "https://github.com/Saos-EBB/Renderder.git",
+   "sichtbarkeit": "public",
+   "firstCommit": "2026-08-08",
+   "lastCommit": "2026-10-29",
+   "commitCount": 46,
+   "activeDays": 6,
+   "commitsProMonat": {
+    "2026-08": 43,
+    "2026-10": 3
+   },
+   "sprachen": [
+    {
+     "ext": "js",
+     "anteil": 92
+    },
+    {
+     "ext": "py",
+     "anteil": 4
+    },
+    {
+     "ext": "html",
+     "anteil": 4
+    }
+   ],
+   "track": "js",
+   "trackGrund": "js 92 %",
+   "adaptiertVon": "Tsoding-Video „One Formula That Demystifies 3D Graphics“ (README)",
+   "claudeCommitsNichtGezaehlt": 1,
+   "notiz": null
+  },
+  {
+   "id": "oskalizer",
+   "name": "Oskalizer",
+   "path": [
+    "~/dev/oskalizer"
+   ],
+   "remote": "https://github.com/Saos-EBB/oskalizer.git",
+   "sichtbarkeit": "public",
+   "firstCommit": "2026-09-05",
+   "lastCommit": "2026-11-19",
+   "commitCount": 34,
+   "activeDays": 12,
+   "commitsProMonat": {
+    "2026-09": 6,
+    "2026-10": 17,
+    "2026-11": 11
+   },
+   "sprachen": [
+    {
+     "ext": "py",
+     "anteil": 46
+    },
+    {
+     "ext": "js",
+     "anteil": 46
+    },
+    {
+     "ext": "html",
+     "anteil": 8
+    }
+   ],
+   "track": "python",
+   "trackGrund": "py 46 % / js 46 %, Tastatur-Grab in Python",
+   "adaptiertVon": "CC0-Tierfotos (6462467)",
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": null
+  },
+  {
+   "id": "kev.dev",
+   "name": "kev.dev",
+   "path": [
+    "~/dev/kev.dev"
+   ],
+   "remote": "https://github.com/Saos-EBB/kev.dev.git",
+   "sichtbarkeit": "public",
+   "firstCommit": "2026-09-18",
+   "lastCommit": "2026-12-01",
+   "commitCount": 384,
+   "activeDays": 41,
+   "commitsProMonat": {
+    "2026-09": 118,
+    "2026-10": 200,
+    "2026-11": 61,
+    "2026-12": 5
+   },
+   "sprachen": [
+    {
+     "ext": "ts",
+     "anteil": 53
+    },
+    {
+     "ext": "css",
+     "anteil": 14
+    },
+    {
+     "ext": "java",
+     "anteil": 8
+    }
+   ],
+   "track": "web",
+   "trackGrund": "Portfolio-Seiten, ts 53 %, css 14 %",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 94,
+   "notiz": "94 Commits mit Autor „Claude“ nicht gezählt"
+  },
+  {
+   "id": "learn-cpp",
+   "name": "learn-cpp",
+   "path": [
+    "~/dev/learn-cpp"
+   ],
+   "remote": "https://github.com/Saos-EBB/learn-cpp.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-10-05",
+   "lastCommit": "2026-11-29",
+   "commitCount": 9,
+   "activeDays": 3,
+   "commitsProMonat": {
+    "2026-10": 8,
+    "2026-11": 1
+   },
+   "sprachen": [
+    {
+     "ext": "cpp",
+     "anteil": 89
+    },
+    {
+     "ext": "h",
+     "anteil": 11
+    }
+   ],
+   "track": "cpp",
+   "trackGrund": "cpp 89 %",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": null
+  },
+  {
+   "id": "python-uebung",
+   "name": "python-uebung",
+   "path": [
+    "~/dev/_archive/TryPy/python-uebung"
+   ],
+   "remote": "https://github.com/Saos-EBB/python-uebung.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-10-14",
+   "lastCommit": "2026-10-14",
+   "commitCount": 1,
+   "activeDays": 1,
+   "commitsProMonat": {
+    "2026-10": 1
+   },
+   "sprachen": [
+    {
+     "ext": "py",
+     "anteil": 100
+    }
+   ],
+   "track": "python",
+   "trackGrund": "py 100 %",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": "Commit „wip found while cleaning up“ = Import älterer Dateien"
+  },
+  {
+   "id": "kevdev-casual",
+   "name": "kevdev-casual",
+   "path": [
+    "~/dev/kevdev-casual"
+   ],
+   "remote": "https://github.com/Saos-EBB/kevdev-casual.git",
+   "sichtbarkeit": "public",
+   "firstCommit": "2026-10-19",
+   "lastCommit": "2026-10-28",
+   "commitCount": 13,
+   "activeDays": 2,
+   "commitsProMonat": {
+    "2026-10": 13
+   },
+   "sprachen": [
+    {
+     "ext": "ts",
+     "anteil": 67
+    },
+    {
+     "ext": "html",
+     "anteil": 19
+    },
+    {
+     "ext": "css",
+     "anteil": 14
+    }
+   ],
+   "track": "web",
+   "trackGrund": "Vite-Seite ts/html/css",
+   "adaptiertVon": "three.js/Fonts laut NOTICE",
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": null
+  },
+  {
+   "id": "kevdev-engineering",
+   "name": "kevdev-engineering",
+   "path": [
+    "~/dev/kevdev-engineering"
+   ],
+   "remote": "https://github.com/Saos-EBB/kevdev-engineering.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-10-19",
+   "lastCommit": "2026-11-12",
+   "commitCount": 20,
+   "activeDays": 5,
+   "commitsProMonat": {
+    "2026-10": 19,
+    "2026-11": 1
+   },
+   "sprachen": [
+    {
+     "ext": "ts",
+     "anteil": 81
+    },
+    {
+     "ext": "html",
+     "anteil": 8
+    },
+    {
+     "ext": "css",
+     "anteil": 8
+    }
+   ],
+   "track": "web",
+   "trackGrund": "Vite-Seite, ts 81 %",
+   "adaptiertVon": "Fonts/3D-Modell laut NOTICE",
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": null
+  },
+  {
+   "id": "loadtest",
+   "name": "Lastgenerator C++ (loadtest)",
+   "path": [
+    "~/dev/loadtest"
+   ],
+   "remote": "https://github.com/Saos-EBB/loadtest.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-10-22",
+   "lastCommit": "2026-10-29",
+   "commitCount": 17,
+   "activeDays": 7,
+   "commitsProMonat": {
+    "2026-10": 17
+   },
+   "sprachen": [
+    {
+     "ext": "js",
+     "anteil": 43
+    },
+    {
+     "ext": "sh",
+     "anteil": 27
+    },
+    {
+     "ext": "cpp",
+     "anteil": 12
+    }
+   ],
+   "track": "cpp",
+   "trackGrund": "Name/Engine C++ (feat(cpp) d2e8c6d); Dateien: js 43 %, sh 27 %, cpp 12 %",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": "aus YourBrand/backend/scripts/loadtest herausgelöst"
+  },
+  {
+   "id": "shop",
+   "name": "Shop „Maschenwerk“ (shop00)",
+   "path": [
+    "~/dev/shop",
+    "~/dev/crochet-shop",
+    "~/dev/shopOmi"
+   ],
+   "remote": "https://github.com/Saos-EBB/shop00.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-10-22",
+   "lastCommit": "2026-11-20",
+   "commitCount": 67,
+   "activeDays": 6,
+   "commitsProMonat": {
+    "2026-10": 52,
+    "2026-11": 15
+   },
+   "sprachen": [
+    {
+     "ext": "ts",
+     "anteil": 67
+    },
+    {
+     "ext": "tsx",
+     "anteil": 23
+    },
+    {
+     "ext": "sql",
+     "anteil": 4
+    }
+   ],
+   "track": "ts",
+   "trackGrund": "ts 67 %, tsx 23 %",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 1,
+   "notiz": "3 Checkouts, gleicher Root 62dd537; shopOmi ohne Remote; Shop-Modul aus YourBrand"
+  },
+  {
+   "id": "yourbrand.0.1",
+   "name": "YourBrand.0.1 (Rebuild)",
+   "path": [
+    "~/dev/YourBrand.0.1"
+   ],
+   "remote": "git@github.com:Saos-EBB/YourBrand.0.1.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-10-27",
+   "lastCommit": "2026-11-29",
+   "commitCount": 243,
+   "activeDays": 7,
+   "commitsProMonat": {
+    "2026-10": 240,
+    "2026-11": 3
+   },
+   "sprachen": [
+    {
+     "ext": "py",
+     "anteil": 72
+    },
+    {
+     "ext": "tsx",
+     "anteil": 13
+    },
+    {
+     "ext": "ts",
+     "anteil": 5
+    }
+   ],
+   "track": "python",
+   "trackGrund": "py 72 % – Django-Neubau",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": "Root 4a272e6 mit Autorname „Kevin“ (gleiche Adresse wie eigene, trotzdem bestätigen)"
+  },
+  {
+   "id": "saos-desktop",
+   "name": "saos-desktop",
+   "path": [
+    "~/dev/saos-desktop"
+   ],
+   "remote": "https://github.com/Saos-EBB/saos-desktop.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-10-27",
+   "lastCommit": "2026-11-30",
+   "commitCount": 71,
+   "activeDays": 13,
+   "commitsProMonat": {
+    "2026-10": 38,
+    "2026-11": 33
+   },
+   "sprachen": [
+    {
+     "ext": "js",
+     "anteil": 22
+    },
+    {
+     "ext": "css",
+     "anteil": 19
+    },
+    {
+     "ext": "conf",
+     "anteil": 16
+    }
+   ],
+   "track": "shell",
+   "trackGrund": "Hyprland-Dotfiles conf/css/js",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": null
+  },
+  {
+   "id": "horror",
+   "name": "horror",
+   "path": [
+    "~/dev/horror"
+   ],
+   "remote": "https://github.com/Saos-EBB/horror.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-10-29",
+   "lastCommit": "2026-11-03",
+   "commitCount": 25,
+   "activeDays": 5,
+   "commitsProMonat": {
+    "2026-10": 23,
+    "2026-11": 2
+   },
+   "sprachen": [
+    {
+     "ext": "ts",
+     "anteil": 79
+    },
+    {
+     "ext": "html",
+     "anteil": 7
+    },
+    {
+     "ext": "gzbin",
+     "anteil": 7
+    }
+   ],
+   "track": "ts",
+   "trackGrund": "ts 79 %",
+   "adaptiertVon": "Libs/Fonts laut NOTICE.md",
+   "claudeCommitsNichtGezaehlt": 1,
+   "notiz": "erster Commit von Claude (2026-10-01), eigene ab 2026-10-29"
+  },
+  {
+   "id": "frost-grind",
+   "name": "frost-grind (AoeGrinder)",
+   "path": [
+    "~/dev/frost-grind"
+   ],
+   "remote": "https://github.com/Saos-EBB/AoeGrinder.git",
+   "sichtbarkeit": "public",
+   "firstCommit": "2026-10-31",
+   "lastCommit": "2026-11-13",
+   "commitCount": 629,
+   "activeDays": 13,
+   "commitsProMonat": {
+    "2026-10": 85,
+    "2026-11": 544
+   },
+   "sprachen": [
+    {
+     "ext": "ts",
+     "anteil": 91
+    },
+    {
+     "ext": "html",
+     "anteil": 5
+    },
+    {
+     "ext": "css",
+     "anteil": 3
+    }
+   ],
+   "track": "ts",
+   "trackGrund": "ts 91 %",
+   "adaptiertVon": "Credits nicht geprüft",
+   "claudeCommitsNichtGezaehlt": 9,
+   "notiz": "~/dev/fg-bliz = gleicher Checkout; 6 Tags sind backup/*-Tags"
+  },
+  {
+   "id": "hyperland-tiles",
+   "name": "hyperland-tiles",
+   "path": [
+    "~/dev/hyperland-tiles"
+   ],
+   "remote": "https://github.com/Saos-EBB/hyperland-tiles-.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-11-03",
+   "lastCommit": "2026-11-30",
+   "commitCount": 19,
+   "activeDays": 8,
+   "commitsProMonat": {
+    "2026-11": 19
+   },
+   "sprachen": [
+    {
+     "ext": "js",
+     "anteil": 31
+    },
+    {
+     "ext": "sh",
+     "anteil": 25
+    },
+    {
+     "ext": "css",
+     "anteil": 12
+    }
+   ],
+   "track": "shell",
+   "trackGrund": "sh/js",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": "enthält Kopie agent-tile bd2ac83"
+  },
+  {
+   "id": "agent-tile",
+   "name": "Agent Tile",
+   "path": [
+    "~/dev/agent-tile"
+   ],
+   "remote": "https://github.com/Saos-EBB/agent-tile.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-11-10",
+   "lastCommit": "2026-11-22",
+   "commitCount": 24,
+   "activeDays": 5,
+   "commitsProMonat": {
+    "2026-11": 24
+   },
+   "sprachen": [
+    {
+     "ext": "sh",
+     "anteil": 38
+    },
+    {
+     "ext": "js",
+     "anteil": 25
+    },
+    {
+     "ext": "css",
+     "anteil": 12
+    }
+   ],
+   "track": "shell",
+   "trackGrund": "sh 38 %, js 25 % – Electron/Hyprland",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": "öffentliche Version Saos-EBB/claudeWindowsTile nicht lokal"
+  },
+  {
+   "id": "local-tile",
+   "name": "local-tile",
+   "path": [
+    "~/dev/local-tile"
+   ],
+   "remote": "https://github.com/Saos-EBB/local-tile.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-11-10",
+   "lastCommit": "2026-11-22",
+   "commitCount": 28,
+   "activeDays": 5,
+   "commitsProMonat": {
+    "2026-11": 28
+   },
+   "sprachen": [
+    {
+     "ext": "js",
+     "anteil": 45
+    },
+    {
+     "ext": "sh",
+     "anteil": 18
+    },
+    {
+     "ext": "html",
+     "anteil": 9
+    }
+   ],
+   "track": "llm",
+   "trackGrund": "lokale Modelle/llama-router",
+   "adaptiertVon": "agent-tile (eigener Fork)",
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": "Stufe 3 nur Commits, die nicht in agent-tile sind"
+  },
+  {
+   "id": "myweblib",
+   "name": "myWebLib",
+   "path": [
+    "~/dev/myWebLib",
+    "~/agent-tile/worktrees/myWebLib@20261122-0035"
+   ],
+   "remote": "https://github.com/Saos-EBB/myWebLib.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-11-19",
+   "lastCommit": "2026-12-01",
+   "commitCount": 98,
+   "activeDays": 6,
+   "commitsProMonat": {
+    "2026-11": 94,
+    "2026-12": 4
+   },
+   "sprachen": [
+    {
+     "ext": "ts",
+     "anteil": 68
+    },
+    {
+     "ext": "tsx",
+     "anteil": 20
+    },
+    {
+     "ext": "sql",
+     "anteil": 9
+    }
+   ],
+   "track": "ts",
+   "trackGrund": "ts 68 %, tsx 20 %",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 24,
+   "notiz": "Worktree unter ~/agent-tile/worktrees = gleiches Repo"
+  },
+  {
+   "id": "stufftoresuse",
+   "name": "StuffToResuse",
+   "path": [
+    "~/dev/StuffToResuse"
+   ],
+   "remote": "https://github.com/Saos-EBB/StuffToResuse.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-11-22",
+   "lastCommit": "2026-11-25",
+   "commitCount": 108,
+   "activeDays": 2,
+   "commitsProMonat": {
+    "2026-11": 108
+   },
+   "sprachen": [
+    {
+     "ext": "ts",
+     "anteil": 35
+    },
+    {
+     "ext": "py",
+     "anteil": 12
+    },
+    {
+     "ext": "java",
+     "anteil": 8
+    }
+   ],
+   "track": "ts",
+   "trackGrund": "gemischt, ts 35 %",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 44,
+   "notiz": "44 Claude-Commits nicht gezählt"
+  },
+  {
+   "id": "game03",
+   "name": "game03 (incrementTry, Godot)",
+   "path": [
+    "~/dev/game03"
+   ],
+   "remote": "https://github.com/Saos-EBB/incrementTry.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-11-26",
+   "lastCommit": "2026-11-29",
+   "commitCount": 108,
+   "activeDays": 4,
+   "commitsProMonat": {
+    "2026-11": 108
+   },
+   "sprachen": [
+    {
+     "ext": "uid",
+     "anteil": 48
+    },
+    {
+     "ext": "gd",
+     "anteil": 41
+    },
+    {
+     "ext": "gdshader",
+     "anteil": 6
+    }
+   ],
+   "track": "unity",
+   "trackGrund": "Game-Engine (Godot/GDScript) – kein eigener Track, „unity“ als Engine-Ast",
+   "adaptiertVon": "Kenney City-Kits (Zips im Repo)",
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": null
+  },
+  {
+   "id": "achievement-farm",
+   "name": "achievement-farm",
+   "path": [
+    "~/achievement-farm"
+   ],
+   "remote": "https://github.com/Saos-EBB/achievement-farm.git",
+   "sichtbarkeit": "private",
+   "firstCommit": "2026-11-28",
+   "lastCommit": "2026-11-28",
+   "commitCount": 17,
+   "activeDays": 1,
+   "commitsProMonat": {
+    "2026-11": 17
+   },
+   "sprachen": [],
+   "track": "shell",
+   "trackGrund": "nur f1–f16.txt-Dummy-Commits",
+   "adaptiertVon": null,
+   "claudeCommitsNichtGezaehlt": 0,
+   "notiz": "kein Lernprojekt im engeren Sinn"
+  }
+ ],
+ "knoten": [
+  {
+   "id": "bootcamp-start",
+   "stufe": 2,
+   "typ": "meilenstein",
+   "titel": "Bootcamp-Start (Talent Hub – IT Ibis Acam Linz)",
+   "datum": "2025-10",
+   "repo": null,
+   "track": "java",
+   "parent": "hello-world",
+   "quelle": "kev.dev pages/me/i18n/de.ts:57; b2b-cv career.ts:23-29",
+   "unsicher": "nur Monat; Quelle Text, kein Commit"
+  },
+  {
+   "id": "hello-world",
+   "stufe": 1,
+   "typ": "projekt",
+   "titel": "Hello World",
+   "datum": "2026-01-22",
+   "repo": "java-learning",
+   "track": "java",
+   "parent": null,
+   "quelle": "Import-Commit „Add files via upload“; Zuordnung per Main.java (13 Zeilen)",
+   "hash": "0b6b6cd",
+   "unsicher": "Upload-Datum, Datei älter; Zuordnung unsicher"
+  },
+  {
+   "id": "pw-cracker",
+   "stufe": 1,
+   "typ": "projekt",
+   "titel": "PW-Cracker",
+   "datum": "2026-01-22",
+   "repo": "java-learning",
+   "track": "java",
+   "parent": "hello-world",
+   "quelle": "first-steps-in-java/src/cybersec.java, Import-Commit",
+   "hash": "0b6b6cd",
+   "unsicher": "Upload-Datum; 2. Kandidat hydra/hydra.java (66a8646, 2026-08-18)"
+  },
+  {
+   "id": "mastermind",
+   "stufe": 1,
+   "typ": "projekt",
+   "titel": "Mastermind",
+   "datum": "2026-01-22",
+   "repo": "java-learning",
+   "track": "java",
+   "parent": "pw-cracker",
+   "quelle": "MasterMind.java, Import-Commit; eigene Version d3b3105 (2026-03-24)",
+   "hash": "0b6b6cd",
+   "unsicher": "Upload-Datum"
+  },
+  {
+   "id": "minesweeper",
+   "stufe": 1,
+   "typ": "projekt",
+   "titel": "Minesweeper",
+   "datum": "2026-01-22",
+   "repo": "java-learning",
+   "track": "java",
+   "parent": "mastermind",
+   "quelle": "MinesweaperV2.java, Import-Commit; games/MineSweaper 508506c (2026-03-24)",
+   "hash": "0b6b6cd",
+   "ast": true,
+   "unsicher": "Upload-Datum; V1 fehlt"
+  },
+  {
+   "id": "ausbildung-uebungen",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "Ausbildungs-Übungen (LinkedLists, Shapes, Unit-Tests)",
+   "datum": "2026-01-22",
+   "repo": "java-learning",
+   "track": "java",
+   "parent": "hello-world",
+   "quelle": "„UnitTests. not fully finished“",
+   "hash": "dccddb5"
+  },
+  {
+   "id": "p-java-learning",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "java-learning",
+   "datum": "2026-01-22",
+   "repo": "java-learning",
+   "track": "java",
+   "parent": "hello-world",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Sammel-Repo der Java-Projekte",
+   "adaptiertVon": "Pokémon-Spieldaten (CSV) fremd"
+  },
+  {
+   "id": "c-java-learning-0b6b6cd",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Add files via upload",
+   "datum": "2026-01-22",
+   "repo": "java-learning",
+   "hash": "0b6b6cd",
+   "parent": "p-java-learning",
+   "quelle": "git log (diffstat)",
+   "track": "java"
+  },
+  {
+   "id": "c-java-learning-dccddb5",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "UnitTests. not fully finished",
+   "datum": "2026-01-22",
+   "repo": "java-learning",
+   "hash": "dccddb5",
+   "parent": "p-java-learning",
+   "quelle": "git log (diffstat)",
+   "track": "java"
+  },
+  {
+   "id": "c-java-learning-52820de",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "changes : Tests, Main, Inputs.",
+   "datum": "2026-01-22",
+   "repo": "java-learning",
+   "hash": "52820de",
+   "parent": "p-java-learning",
+   "quelle": "git log (diffstat)",
+   "track": "java"
+  },
+  {
+   "id": "pokemon",
+   "stufe": 1,
+   "typ": "projekt",
+   "titel": "Pokémon",
+   "datum": "2026-03-23",
+   "repo": "java-learning",
+   "track": "java",
+   "parent": "mastermind",
+   "quelle": "„initial commit - Pkmn battle simulator“ (1068 Zeilen auf einmal)",
+   "hash": "c28049f",
+   "adaptiertVon": "Pokémon-Spieldaten (CSV) fremd",
+   "unsicher": "vermutlich Import"
+  },
+  {
+   "id": "c-java-learning-c28049f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "initial commit - Pkmn battle simulator",
+   "datum": "2026-03-23",
+   "repo": "java-learning",
+   "hash": "c28049f",
+   "parent": "p-java-learning",
+   "quelle": "git log (diffstat)",
+   "track": "java"
+  },
+  {
+   "id": "game-of-life",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "Game of Life",
+   "datum": "2026-03-24",
+   "repo": "java-learning",
+   "track": "java",
+   "parent": "minesweeper",
+   "quelle": "games/GameOfLife",
+   "hash": "b17339e",
+   "unsicher": "im Bootcamp entstanden (b2b-cv content.ts:238); Datum = Upload"
+  },
+  {
+   "id": "custom-datastructures",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "Custom-Datastructures (DoublyLinkedList)",
+   "datum": "2026-03-24",
+   "repo": "java-learning",
+   "track": "java",
+   "parent": "pokemon",
+   "quelle": "custom-datastructures",
+   "hash": "a059b55"
+  },
+  {
+   "id": "personal-management",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "PersonalManagement",
+   "datum": "2026-03-24",
+   "repo": "java-learning",
+   "track": "java",
+   "parent": "pokemon",
+   "quelle": "personal-management",
+   "hash": "8db2d2a"
+  },
+  {
+   "id": "c-java-learning-d3b3105",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "init: add Mastermind with README",
+   "datum": "2026-03-24",
+   "repo": "java-learning",
+   "hash": "d3b3105",
+   "parent": "p-java-learning",
+   "quelle": "git log (diffstat)",
+   "track": "java"
+  },
+  {
+   "id": "c-java-learning-a059b55",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "init :  DoublylinkedList",
+   "datum": "2026-03-24",
+   "repo": "java-learning",
+   "hash": "a059b55",
+   "parent": "p-java-learning",
+   "quelle": "git log (diffstat)",
+   "track": "java"
+  },
+  {
+   "id": "c-java-learning-508506c",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "init: add Minesweaper V2 with README",
+   "datum": "2026-03-24",
+   "repo": "java-learning",
+   "hash": "508506c",
+   "parent": "p-java-learning",
+   "quelle": "git log (diffstat)",
+   "track": "java"
+  },
+  {
+   "id": "saos-me",
+   "stufe": 1,
+   "typ": "version",
+   "titel": "saos.me",
+   "datum": "2026-03-28",
+   "repo": "saos.me",
+   "track": "web",
+   "parent": "webstuff",
+   "quelle": "„feat: initial portfolio — SaoS animation …“",
+   "hash": "fa2986e",
+   "unsicher": "liegt zeitlich vor ToDo (2026-04-02) und vor „Webstuff“"
+  },
+  {
+   "id": "anlauf-04",
+   "stufe": 2,
+   "typ": "version",
+   "titel": "Website-Anlauf 04 = SAOS.ME",
+   "datum": "2026-03-28",
+   "repo": "saos.me",
+   "track": "web",
+   "parent": "saos-me",
+   "quelle": "build-log.md:176 „erste mit Git“",
+   "hash": "fa2986e"
+  },
+  {
+   "id": "p-rpn-calculator",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "RPN-Calculator",
+   "datum": "2026-03-28",
+   "repo": "rpn-calculator",
+   "track": "java",
+   "parent": "pokemon",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Java-Übung, 2026-03-28"
+  },
+  {
+   "id": "c-rpn-calculator-b8b420e",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "init: add RPN with README",
+   "datum": "2026-03-28",
+   "repo": "rpn-calculator",
+   "hash": "b8b420e",
+   "parent": "p-rpn-calculator",
+   "quelle": "git log (diffstat)",
+   "track": "java"
+  },
+  {
+   "id": "c-java-learning-c4adefe",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "init: add RPN with README",
+   "datum": "2026-03-28",
+   "repo": "java-learning",
+   "hash": "c4adefe",
+   "parent": "p-java-learning",
+   "quelle": "git log (diffstat)",
+   "track": "java"
+  },
+  {
+   "id": "c-saos.me-fa2986e",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: initial portfolio — SaoS animation, raygun social b…",
+   "datum": "2026-03-28",
+   "repo": "saos.me",
+   "hash": "fa2986e",
+   "parent": "saos-me",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-saos.me-545e8ad",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: subtitle font token, portfolio card, physics settli…",
+   "datum": "2026-03-29",
+   "repo": "saos.me",
+   "hash": "545e8ad",
+   "parent": "saos-me",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-saos.me-791a18b",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix: mobile overflow + card width in repo.css, decouple n…",
+   "datum": "2026-03-29",
+   "repo": "saos.me",
+   "hash": "791a18b",
+   "parent": "saos-me",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-saos.me-a17c35b",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: contact page video bg, budget selector, glass form,…",
+   "datum": "2026-03-29",
+   "repo": "saos.me",
+   "hash": "a17c35b",
+   "parent": "saos-me",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-saos.me-d30025b",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: move pics/ and Music/ to project root",
+   "datum": "2026-03-29",
+   "repo": "saos.me",
+   "hash": "d30025b",
+   "parent": "saos-me",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-saos.me-6ddc1a5",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: add hidden playground page with easter egg system",
+   "datum": "2026-03-30",
+   "repo": "saos.me",
+   "hash": "6ddc1a5",
+   "parent": "saos-me",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-saos.me-73791ce",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: add easter eggs greedisgood + was bruder, refactor…",
+   "datum": "2026-03-30",
+   "repo": "saos.me",
+   "hash": "73791ce",
+   "parent": "saos-me",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "todo-liste",
+   "stufe": 1,
+   "typ": "projekt",
+   "titel": "ToDo-Liste (JS)",
+   "datum": "2026-04-02",
+   "repo": "saos.me",
+   "track": "js",
+   "parent": "pokemon",
+   "quelle": "SAOS.ME „added TODO“ (jQuery)",
+   "hash": "4977829"
+  },
+  {
+   "id": "c-saos.me-4977829",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "added TODO",
+   "datum": "2026-04-02",
+   "repo": "saos.me",
+   "hash": "4977829",
+   "parent": "saos-me",
+   "quelle": "git log (diffstat)",
+   "track": "web"
+  },
+  {
+   "id": "p-releasewatcher",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "ReleaseWatcher",
+   "datum": "2026-04-14",
+   "repo": "releasewatcher",
+   "track": "ts",
+   "parent": "webstuff",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "API + Web-UI"
+  },
+  {
+   "id": "p-aniscript",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "AniScript (Userscripts)",
+   "datum": "2026-04-15",
+   "repo": "aniscript",
+   "track": "js",
+   "parent": "todo-liste",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Browser-DOM/JS-Userscripts",
+   "adaptiertVon": "AniworldAddon v0.7 (Root d9bdeb1 „initial release : AniworldAddon v0.7“)"
+  },
+  {
+   "id": "c-aniscript-d9bdeb1",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "initial release : AniworldAddon v0.7",
+   "datum": "2026-04-15",
+   "repo": "aniscript",
+   "hash": "d9bdeb1",
+   "parent": "p-aniscript",
+   "quelle": "git log (numbers-recon)",
+   "track": "js"
+  },
+  {
+   "id": "c-aniscript-44e3489",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "v0.8 release",
+   "datum": "2026-04-15",
+   "repo": "aniscript",
+   "hash": "44e3489",
+   "parent": "p-aniscript",
+   "quelle": "git log (diffstat)",
+   "track": "js"
+  },
+  {
+   "id": "c-aniscript-74def48",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "added : Notificaton before skip / autoplay on skip to nex…",
+   "datum": "2026-04-16",
+   "repo": "aniscript",
+   "hash": "74def48",
+   "parent": "p-aniscript",
+   "quelle": "git log (diffstat)",
+   "track": "js"
+  },
+  {
+   "id": "yourbrand-db",
+   "stufe": 1,
+   "typ": "projekt",
+   "titel": "YourBrand DB (TS)",
+   "datum": "2026-04-20",
+   "repo": "xxx",
+   "track": "sql",
+   "parent": "coffee-db",
+   "quelle": "XXX „feat : auth module - register , login , refresh . logout“",
+   "hash": "86e6537",
+   "unsicher": "DB-Phase = YourBrand-Schema (konzept-projekte.md:21)"
+  },
+  {
+   "id": "p-yourbrand",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "YourBrand (alt, NestJS)",
+   "datum": "2026-04-20",
+   "repo": "yourbrand",
+   "track": "ts",
+   "parent": "yourbrand-db",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Merge von XXX + XXX-Frontend"
+  },
+  {
+   "id": "c-xxx-86e6537",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat : auth module - register , login , refresh . logout",
+   "datum": "2026-04-20",
+   "repo": "xxx",
+   "hash": "86e6537",
+   "parent": "yourbrand-db",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "sql"
+  },
+  {
+   "id": "c-aniscript-8d09418",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "deleted dead code, made watched episode marking dynamic a…",
+   "datum": "2026-04-23",
+   "repo": "aniscript",
+   "hash": "8d09418",
+   "parent": "p-aniscript",
+   "quelle": "git log (diffstat)",
+   "track": "js"
+  },
+  {
+   "id": "c-xxx-41c3a74",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: add chat, notifications, moderation, payment module…",
+   "datum": "2026-04-23",
+   "repo": "xxx",
+   "hash": "41c3a74",
+   "parent": "yourbrand-db",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "sql"
+  },
+  {
+   "id": "c-xxx-0ae4533",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: interests, search, sensitive data, block/unblock, a…",
+   "datum": "2026-04-29",
+   "repo": "xxx",
+   "hash": "0ae4533",
+   "parent": "yourbrand-db",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "sql"
+  },
+  {
+   "id": "c-xxx-798a293",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: strikes, ban check at login, DSGVO pseudonymization…",
+   "datum": "2026-04-30",
+   "repo": "xxx",
+   "hash": "798a293",
+   "parent": "yourbrand-db",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "sql"
+  },
+  {
+   "id": "p-xxx-frontend",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "XXX-Frontend (Vorgänger)",
+   "datum": "2026-05-05",
+   "repo": "xxx-frontend",
+   "track": "ts",
+   "parent": "yourbrand-db",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Frontend zum Schema-Backend"
+  },
+  {
+   "id": "c-xxx-frontend-47e274c",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: chat WebSocket, discover, requests, auth provider,…",
+   "datum": "2026-05-07",
+   "repo": "xxx-frontend",
+   "hash": "47e274c",
+   "parent": "p-xxx-frontend",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-xxx-frontend-3f749c7",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: partner nicknames, profile page, settings/accessibi…",
+   "datum": "2026-05-07",
+   "repo": "xxx-frontend",
+   "hash": "3f749c7",
+   "parent": "p-xxx-frontend",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-xxx-frontend-a8003f1",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: chat previews, real-time updates, notification cent…",
+   "datum": "2026-05-13",
+   "repo": "xxx-frontend",
+   "hash": "a8003f1",
+   "parent": "p-xxx-frontend",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-xxx-frontend-db7a264",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: light/dark theme, TopNav status dot, settings refac…",
+   "datum": "2026-05-20",
+   "repo": "xxx-frontend",
+   "hash": "db7a264",
+   "parent": "p-xxx-frontend",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-xxx-5d83177",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: profile visibility flags, admin module, RLS, audio…",
+   "datum": "2026-05-21",
+   "repo": "xxx",
+   "hash": "5d83177",
+   "parent": "yourbrand-db",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "sql"
+  },
+  {
+   "id": "c-xxx-frontend-d28a132",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: settings accordion, visibility toggles, admin panel…",
+   "datum": "2026-05-21",
+   "repo": "xxx-frontend",
+   "hash": "d28a132",
+   "parent": "p-xxx-frontend",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-xxx-frontend-bcde20d",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: swipe media review, useConnectionAction hook, onboa…",
+   "datum": "2026-05-23",
+   "repo": "xxx-frontend",
+   "hash": "bcde20d",
+   "parent": "p-xxx-frontend",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-xxx-17ab03b",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: subscription prices, system-settings controller, ow…",
+   "datum": "2026-05-26",
+   "repo": "xxx",
+   "hash": "17ab03b",
+   "parent": "yourbrand-db",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "sql"
+  },
+  {
+   "id": "c-xxx-frontend-14e4fb5",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: subscription prices UI, i18n expansion, settings su…",
+   "datum": "2026-05-26",
+   "repo": "xxx-frontend",
+   "hash": "14e4fb5",
+   "parent": "p-xxx-frontend",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-xxx-f0d3378",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: hidden zone — beef/coin/teeth/badge modules, chicke…",
+   "datum": "2026-05-27",
+   "repo": "xxx",
+   "hash": "f0d3378",
+   "parent": "yourbrand-db",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "sql"
+  },
+  {
+   "id": "c-xxx-frontend-d6005ce",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: AuthProvider hook extraction, beef socket events, c…",
+   "datum": "2026-05-29",
+   "repo": "xxx-frontend",
+   "hash": "d6005ce",
+   "parent": "p-xxx-frontend",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "yourbrand-b2b",
+   "stufe": 1,
+   "typ": "projekt",
+   "titel": "YourBrand B2B",
+   "datum": "2026-05-31",
+   "repo": "yourbrand",
+   "track": "web",
+   "parent": "saos-me",
+   "quelle": "„feat(b2b): add b2b i18n section…“",
+   "hash": "4a010b9",
+   "ast": true
+  },
+  {
+   "id": "zertifikat",
+   "stufe": 2,
+   "typ": "meilenstein",
+   "titel": "Zertifikat Junior Developer",
+   "datum": "2026-06",
+   "repo": null,
+   "track": "java",
+   "parent": "bootcamp-start",
+   "quelle": "kev.dev pages/me/i18n/de.ts:66; b2b-cv career.ts:80",
+   "unsicher": "nur Monat"
+  },
+  {
+   "id": "c-xxx-9853f4e",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(profile): return photo_url from getProfileByUserId",
+   "datum": "2026-06-02",
+   "repo": "xxx",
+   "hash": "9853f4e",
+   "parent": "yourbrand-db",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "sql"
+  },
+  {
+   "id": "b2b-cv",
+   "stufe": 1,
+   "typ": "version",
+   "titel": "b2b-CV",
+   "datum": "2026-06-09",
+   "repo": "b2b-cv",
+   "track": "ts",
+   "parent": "saos-me",
+   "quelle": "„B2B page raw“",
+   "hash": "a5efe04"
+  },
+  {
+   "id": "anlauf-05",
+   "stufe": 2,
+   "typ": "version",
+   "titel": "Website-Anlauf 05 = b2b-cv",
+   "datum": "2026-06-09",
+   "repo": "b2b-cv",
+   "track": "ts",
+   "parent": "b2b-cv",
+   "quelle": "build-log.md:184",
+   "hash": "a5efe04",
+   "unsicher": "Repo „cv“ (nur GitHub, 2026-09-15) passt evtl. dazwischen"
+  },
+  {
+   "id": "c-aniscript-f651123",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "new verson 0.83",
+   "datum": "2026-06-09",
+   "repo": "aniscript",
+   "hash": "f651123",
+   "parent": "p-aniscript",
+   "quelle": "git log (diffstat)",
+   "track": "js"
+  },
+  {
+   "id": "c-b2b-cv-be16509",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(b2b): add modules + cliffhanger i18n keys, update he…",
+   "datum": "2026-06-09",
+   "repo": "b2b-cv",
+   "hash": "be16509",
+   "parent": "b2b-cv",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-releasewatcher-f7a695b",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: add [n] update chapter number by index",
+   "datum": "2026-06-09",
+   "repo": "releasewatcher",
+   "hash": "f7a695b",
+   "parent": "p-releasewatcher",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-b2b-cv-e82d14a",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(chat): responsive mobile layout + add saos static pages",
+   "datum": "2026-06-16",
+   "repo": "b2b-cv",
+   "hash": "e82d14a",
+   "parent": "b2b-cv",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-b2b-cv-d49808b",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(index): add logo click-counter + drop animation + na…",
+   "datum": "2026-06-16",
+   "repo": "b2b-cv",
+   "hash": "d49808b",
+   "parent": "b2b-cv",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-b2b-cv-2c35f97",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(whitelabel): move B2B page to /whitelabel route with…",
+   "datum": "2026-06-16",
+   "repo": "b2b-cv",
+   "hash": "2c35f97",
+   "parent": "b2b-cv",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-aniscript-e09b91c",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix: intro skip, fullscreen settings, F-hotkey, settings…",
+   "datum": "2026-06-17",
+   "repo": "aniscript",
+   "hash": "e09b91c",
+   "parent": "p-aniscript",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "js"
+  },
+  {
+   "id": "c-aniscript-4b6e6f1",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix: remove player.play() from auto-skip to prevent confl…",
+   "datum": "2026-06-17",
+   "repo": "aniscript",
+   "hash": "4b6e6f1",
+   "parent": "p-aniscript",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "js"
+  },
+  {
+   "id": "c-b2b-cv-ec6505e",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(about-redesign): Schritt 2 – About-Me Content → neue…",
+   "datum": "2026-06-17",
+   "repo": "b2b-cv",
+   "hash": "ec6505e",
+   "parent": "b2b-cv",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-releasewatcher-965e70b",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix: check chapter number in final redirect URL instead o…",
+   "datum": "2026-06-17",
+   "repo": "releasewatcher",
+   "hash": "965e70b",
+   "parent": "p-releasewatcher",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-b2b-cv-211e2df",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(saos-boy): Visuelles Gen-III-Battle — Animationen, c…",
+   "datum": "2026-06-18",
+   "repo": "b2b-cv",
+   "hash": "211e2df",
+   "parent": "b2b-cv",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-releasewatcher-aacd9fb",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: per-site check methods and site selection on add",
+   "datum": "2026-06-18",
+   "repo": "releasewatcher",
+   "hash": "aacd9fb",
+   "parent": "p-releasewatcher",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "tschobbo",
+   "stufe": 1,
+   "typ": "projekt",
+   "titel": "Tschobbo",
+   "datum": "2026-06-27",
+   "repo": "jobbot",
+   "track": "llm",
+   "parent": "webstuff",
+   "quelle": "JoBBoT „chore: add jobbot roadmap html“",
+   "hash": "6e376b8"
+  },
+  {
+   "id": "p-jobbot",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "JoBBoT (alt)",
+   "datum": "2026-06-27",
+   "repo": "jobbot",
+   "track": "llm",
+   "parent": "tschobbo",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "= Tschobbo alt"
+  },
+  {
+   "id": "p-instantjobbot",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "instantJobbot",
+   "datum": "2026-06-27",
+   "repo": "instantjobbot",
+   "track": "llm",
+   "parent": "tschobbo",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "gleicher Root wie JoBBoT"
+  },
+  {
+   "id": "c-jobbot-4612b15",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(scrapers): add LinkedIn adapter",
+   "datum": "2026-06-30",
+   "repo": "jobbot",
+   "hash": "4612b15",
+   "parent": "p-jobbot",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "llm"
+  },
+  {
+   "id": "c-jobbot-11c344f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(devjobs-at): __reactRouterContext + Streaming-State-P…",
+   "datum": "2026-06-30",
+   "repo": "jobbot",
+   "hash": "11c344f",
+   "parent": "p-jobbot",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "llm"
+  },
+  {
+   "id": "c-instantjobbot-e867bf9",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(jobs-at): HTML fallback for detail pages without JSON-LD",
+   "datum": "2026-07-01",
+   "repo": "instantjobbot",
+   "hash": "e867bf9",
+   "parent": "p-instantjobbot",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "llm"
+  },
+  {
+   "id": "c-jobbot-bac0990",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(jobs-at): HTML fallback for detail pages without JSON-LD",
+   "datum": "2026-07-01",
+   "repo": "jobbot",
+   "hash": "bac0990",
+   "parent": "p-jobbot",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "llm"
+  },
+  {
+   "id": "c-jobbot-a30dead",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(scrapers): add AMS adapter",
+   "datum": "2026-07-01",
+   "repo": "jobbot",
+   "hash": "a30dead",
+   "parent": "p-jobbot",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "llm"
+  },
+  {
+   "id": "c-jobbot-2f1dc3c",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(filter): regex als Default-Filtermodus statt llama",
+   "datum": "2026-07-02",
+   "repo": "jobbot",
+   "hash": "2f1dc3c",
+   "parent": "p-jobbot",
+   "quelle": "git log (numbers-recon)",
+   "track": "llm"
+  },
+  {
+   "id": "c-jobbot-0ebd38d",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "chore(filter): Verifikationslauf llama3.2:3b über 82 Jobs…",
+   "datum": "2026-07-02",
+   "repo": "jobbot",
+   "hash": "0ebd38d",
+   "parent": "p-jobbot",
+   "quelle": "git log (numbers-recon)",
+   "track": "llm"
+  },
+  {
+   "id": "c-aniscript-5c12cbd",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Replace with AniScript Lite (ScriptCat) 1.0.0, rewrite RE…",
+   "datum": "2026-07-07",
+   "repo": "aniscript",
+   "hash": "5c12cbd",
+   "parent": "p-aniscript",
+   "quelle": "git log (numbers-recon)",
+   "track": "js"
+  },
+  {
+   "id": "c-instantjobbot-b984e43",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(mail): add Gmail draft/send integration and mail-cli…",
+   "datum": "2026-07-15",
+   "repo": "instantjobbot",
+   "hash": "b984e43",
+   "parent": "p-instantjobbot",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "llm"
+  },
+  {
+   "id": "c-instantjobbot-f4d8309",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(model): add status and fit union types, migrate exis…",
+   "datum": "2026-07-15",
+   "repo": "instantjobbot",
+   "hash": "f4d8309",
+   "parent": "p-instantjobbot",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "llm"
+  },
+  {
+   "id": "c-instantjobbot-d220d08",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(ui): design tokens and three-column skeleton",
+   "datum": "2026-07-15",
+   "repo": "instantjobbot",
+   "hash": "d220d08",
+   "parent": "p-instantjobbot",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "llm"
+  },
+  {
+   "id": "c-jobbot-140036e",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(mail): add Gmail draft/send integration and mail-cli…",
+   "datum": "2026-07-15",
+   "repo": "jobbot",
+   "hash": "140036e",
+   "parent": "p-jobbot",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "llm"
+  },
+  {
+   "id": "c-releasewatcher-9a40c89",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix: MangaFire check via JSON API, keep TCB/data files in…",
+   "datum": "2026-07-23",
+   "repo": "releasewatcher",
+   "hash": "9a40c89",
+   "parent": "p-releasewatcher",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-releasewatcher-6d09cfb",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(mangafire): drive headless browser instead of plain f…",
+   "datum": "2026-07-23",
+   "repo": "releasewatcher",
+   "hash": "6d09cfb",
+   "parent": "p-releasewatcher",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-releasewatcher-7849580",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(tcb): read homepage for ground-truth latest chapter,…",
+   "datum": "2026-07-23",
+   "repo": "releasewatcher",
+   "hash": "7849580",
+   "parent": "p-releasewatcher",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-releasewatcher-fc104f0",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(update): stop guessing chapter URLs on manual chapter…",
+   "datum": "2026-07-23",
+   "repo": "releasewatcher",
+   "hash": "fc104f0",
+   "parent": "p-releasewatcher",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "p-renderder",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "Renderder",
+   "datum": "2026-08-08",
+   "repo": "renderder",
+   "track": "js",
+   "parent": "kevdev-01",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Widget in kev.dev (a78f16e)",
+   "adaptiertVon": "Tsoding-Video „One Formula That Demystifies 3D Graphics“ (README)"
+  },
+  {
+   "id": "c-renderder-25df524",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(renderer): Ladezeit, Drag-Performance und Tiefen-Shading",
+   "datum": "2026-08-08",
+   "repo": "renderder",
+   "hash": "25df524",
+   "parent": "p-renderder",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "js"
+  },
+  {
+   "id": "c-renderder-908f202",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(modelle): katana, stoneman, statue00, totempole erga…",
+   "datum": "2026-08-08",
+   "repo": "renderder",
+   "hash": "908f202",
+   "parent": "p-renderder",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "js"
+  },
+  {
+   "id": "c-renderder-b2b9556",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(tools): stl2model.js — STL nach Modell-Format",
+   "datum": "2026-08-08",
+   "repo": "renderder",
+   "hash": "b2b9556",
+   "parent": "p-renderder",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "js"
+  },
+  {
+   "id": "c-renderder-aa9cae9",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(modelle): sieben neue Modelle, Zwischenstufen ignoriert",
+   "datum": "2026-08-09",
+   "repo": "renderder",
+   "hash": "aa9cae9",
+   "parent": "p-renderder",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "js"
+  },
+  {
+   "id": "c-renderder-2f59771",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(tools): dcm2stl, CT-Serie zu .stl",
+   "datum": "2026-08-09",
+   "repo": "renderder",
+   "hash": "2f59771",
+   "parent": "p-renderder",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "js"
+  },
+  {
+   "id": "c-renderder-fcad5e8",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(tools): obj2model nimmt auch einen ganzen Ordner",
+   "datum": "2026-08-09",
+   "repo": "renderder",
+   "hash": "fcad5e8",
+   "parent": "p-renderder",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "js"
+  },
+  {
+   "id": "c-renderder-a229649",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(renderer): Vertex einfuegen per BT4 / Taste \"i\"",
+   "datum": "2026-08-10",
+   "repo": "renderder",
+   "hash": "a229649",
+   "parent": "p-renderder",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "js"
+  },
+  {
+   "id": "c-b2b-cv-4e386ff",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: split the one-pager into three shareable landings",
+   "datum": "2026-08-19",
+   "repo": "b2b-cv",
+   "hash": "4e386ff",
+   "parent": "b2b-cv",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-b2b-cv-7fe7058",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: give the site its design and fill the profile landing",
+   "datum": "2026-08-19",
+   "repo": "b2b-cv",
+   "hash": "7fe7058",
+   "parent": "b2b-cv",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "p-oskalizer",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "Oskalizer",
+   "datum": "2026-09-05",
+   "repo": "oskalizer",
+   "track": "python",
+   "parent": "kevdev-01",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "in kev.dev-Journey genannt",
+   "adaptiertVon": "CC0-Tierfotos (6462467)"
+  },
+  {
+   "id": "kevdev-01",
+   "stufe": 1,
+   "typ": "version",
+   "titel": "kev.dev 01",
+   "datum": "2026-09-18",
+   "repo": "kev.dev",
+   "track": "web",
+   "parent": "b2b-cv",
+   "quelle": "„Initial commit: kev.dev portfolio site“",
+   "hash": "28bfc73",
+   "unsicher": "Abgrenzung 01/02 unklar, kollidiert mit Zählung 01–06"
+  },
+  {
+   "id": "anlauf-06",
+   "stufe": 2,
+   "typ": "version",
+   "titel": "Website-Anlauf 06 = kev.dev",
+   "datum": "2026-09-18",
+   "repo": "kev.dev",
+   "track": "web",
+   "parent": "kevdev-01",
+   "quelle": "pages/me/i18n/de.ts:73 „sechster Anlauf“",
+   "hash": "28bfc73",
+   "unsicher": "3 + SAOS.ME + b2b-cv + cv = 6 → kev.dev wäre 7."
+  },
+  {
+   "id": "c-jobbot-25b4b3e",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(scrapers): add stepstone.at adapter",
+   "datum": "2026-09-30",
+   "repo": "jobbot",
+   "hash": "25b4b3e",
+   "parent": "p-jobbot",
+   "quelle": "git log (numbers-recon)",
+   "track": "llm"
+  },
+  {
+   "id": "p-learn-cpp",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "learn-cpp",
+   "datum": "2026-10-05",
+   "repo": "learn-cpp",
+   "track": "cpp",
+   "parent": "hello-world",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Lernübungen C++"
+  },
+  {
+   "id": "c-learn-cpp-65a51b3",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "init",
+   "datum": "2026-10-05",
+   "repo": "learn-cpp",
+   "hash": "65a51b3",
+   "parent": "p-learn-cpp",
+   "quelle": "git log (diffstat)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-learn-cpp-68e3c33",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "cpp02 finish",
+   "datum": "2026-10-05",
+   "repo": "learn-cpp",
+   "hash": "68e3c33",
+   "parent": "p-learn-cpp",
+   "quelle": "git log (diffstat)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-learn-cpp-3405762",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "add more",
+   "datum": "2026-10-05",
+   "repo": "learn-cpp",
+   "hash": "3405762",
+   "parent": "p-learn-cpp",
+   "quelle": "git log (diffstat)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-learn-cpp-bd134cd",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "output fix",
+   "datum": "2026-10-05",
+   "repo": "learn-cpp",
+   "hash": "bd134cd",
+   "parent": "p-learn-cpp",
+   "quelle": "git log (diffstat)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-learn-cpp-96414da",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "cleanup",
+   "datum": "2026-10-05",
+   "repo": "learn-cpp",
+   "hash": "96414da",
+   "parent": "p-learn-cpp",
+   "quelle": "git log (diffstat)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-learn-cpp-ab1aede",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "more",
+   "datum": "2026-10-06",
+   "repo": "learn-cpp",
+   "hash": "ab1aede",
+   "parent": "p-learn-cpp",
+   "quelle": "git log (diffstat)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-learn-cpp-08898c4",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "more",
+   "datum": "2026-10-06",
+   "repo": "learn-cpp",
+   "hash": "08898c4",
+   "parent": "p-learn-cpp",
+   "quelle": "git log (diffstat)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-oskalizer-f60a8c9",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(ton): Piper-Stimme Thorsten statt espeak-ng, espeak…",
+   "datum": "2026-10-10",
+   "repo": "oskalizer",
+   "hash": "f60a8c9",
+   "parent": "p-oskalizer",
+   "quelle": "git log (numbers-recon)",
+   "track": "python"
+  },
+  {
+   "id": "p-python-uebung",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "python-uebung",
+   "datum": "2026-10-14",
+   "repo": "python-uebung",
+   "track": "python",
+   "parent": "hello-world",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Übung, Import 2026-10-14"
+  },
+  {
+   "id": "c-python-uebung-8748c16",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "chore: wip found while cleaning up",
+   "datum": "2026-10-14",
+   "repo": "python-uebung",
+   "hash": "8748c16",
+   "parent": "p-python-uebung",
+   "quelle": "git log (diffstat)",
+   "track": "python"
+  },
+  {
+   "id": "p-kevdev-casual",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "kevdev-casual",
+   "datum": "2026-10-19",
+   "repo": "kevdev-casual",
+   "track": "web",
+   "parent": "kevdev-01",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Variante von kev.dev",
+   "adaptiertVon": "three.js/Fonts laut NOTICE"
+  },
+  {
+   "id": "p-kevdev-engineering",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "kevdev-engineering",
+   "datum": "2026-10-19",
+   "repo": "kevdev-engineering",
+   "track": "web",
+   "parent": "kevdev-01",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Variante von kev.dev",
+   "adaptiertVon": "Fonts/3D-Modell laut NOTICE"
+  },
+  {
+   "id": "c-kevdev-casual-5bcd1f3",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: Casual-Variante von kev.dev als Vite-Projekt",
+   "datum": "2026-10-19",
+   "repo": "kevdev-casual",
+   "hash": "5bcd1f3",
+   "parent": "p-kevdev-casual",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-kevdev-engineering-84fc7df",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: Engineering-Variante von kev.dev als Vite-Projekt",
+   "datum": "2026-10-19",
+   "repo": "kevdev-engineering",
+   "hash": "84fc7df",
+   "parent": "p-kevdev-engineering",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-kevdev-engineering-5500091",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(yourbrand): Deck auf 25 Folien vertieft",
+   "datum": "2026-10-19",
+   "repo": "kevdev-engineering",
+   "hash": "5500091",
+   "parent": "p-kevdev-engineering",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-kevdev-engineering-b4d9c45",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(decks): TschoBBo und kev.dev vertieft",
+   "datum": "2026-10-19",
+   "repo": "kevdev-engineering",
+   "hash": "b4d9c45",
+   "parent": "p-kevdev-engineering",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-kevdev-engineering-8d7a96b",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(renderer): Konverter hervorgehoben, Schädel-CT als L…",
+   "datum": "2026-10-19",
+   "repo": "kevdev-engineering",
+   "hash": "8d7a96b",
+   "parent": "p-kevdev-engineering",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-kevdev-engineering-d885ae5",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(mobile): eigene Mobile-Version unter 1200 px",
+   "datum": "2026-10-20",
+   "repo": "kevdev-engineering",
+   "hash": "d885ae5",
+   "parent": "p-kevdev-engineering",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-kevdev-engineering-07c34e7",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(desktop): Folie passt immer ins Fenster, Vollbild zei…",
+   "datum": "2026-10-20",
+   "repo": "kevdev-engineering",
+   "hash": "07c34e7",
+   "parent": "p-kevdev-engineering",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "p-loadtest",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "Lastgenerator C++ (loadtest)",
+   "datum": "2026-10-22",
+   "repo": "loadtest",
+   "track": "cpp",
+   "parent": "p-yourbrand",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "aus YourBrand-Loadtest herausgelöst"
+  },
+  {
+   "id": "p-shop",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "Shop „Maschenwerk“ (shop00)",
+   "datum": "2026-10-22",
+   "repo": "shop",
+   "track": "ts",
+   "parent": "p-yourbrand",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Shop-Modul aus YourBrand (Root 62dd537)"
+  },
+  {
+   "id": "c-loadtest-fc9c266",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: Loadtest aus YourBrand als Engine mit austauschbare…",
+   "datum": "2026-10-22",
+   "repo": "loadtest",
+   "hash": "fc9c266",
+   "parent": "p-loadtest",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-loadtest-0b61179",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(cpp): CLI-Optionen, Validierung, --help, tokens.csv…",
+   "datum": "2026-10-22",
+   "repo": "loadtest",
+   "hash": "0b61179",
+   "parent": "p-loadtest",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-shop-62dd537",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: Shop-Modul aus YourBrand als eigenständiges Projekt",
+   "datum": "2026-10-22",
+   "repo": "shop",
+   "hash": "62dd537",
+   "parent": "p-shop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-loadtest-76cc945",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(loadgen): Full Load und Auswahl über den Endpunkt-Ka…",
+   "datum": "2026-10-23",
+   "repo": "loadtest",
+   "hash": "76cc945",
+   "parent": "p-loadtest",
+   "quelle": "git log (numbers-recon)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-loadtest-a5ff9d1",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(cpp): epoll-Worker, Threads und Fortschritt — loadge…",
+   "datum": "2026-10-23",
+   "repo": "loadtest",
+   "hash": "a5ff9d1",
+   "parent": "p-loadtest",
+   "quelle": "git log (numbers-recon)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-loadtest-701241a",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(cpp): Web-UI für loadgen (./run ui, :4455)",
+   "datum": "2026-10-23",
+   "repo": "loadtest",
+   "hash": "701241a",
+   "parent": "p-loadtest",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-loadtest-1f350a6",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(check): Lasttest als Regel",
+   "datum": "2026-10-26",
+   "repo": "loadtest",
+   "hash": "1f350a6",
+   "parent": "p-loadtest",
+   "quelle": "git log (numbers-recon)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-releasewatcher-05d8d95",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix: serve index.html via Bun routes, drop stale puppetee…",
+   "datum": "2026-10-26",
+   "repo": "releasewatcher",
+   "hash": "05d8d95",
+   "parent": "p-releasewatcher",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "p-yourbrand.0.1",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "YourBrand.0.1 (Rebuild)",
+   "datum": "2026-10-27",
+   "repo": "yourbrand.0.1",
+   "track": "python",
+   "parent": "p-yourbrand",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Rebuild von YourBrand"
+  },
+  {
+   "id": "p-saos-desktop",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "saos-desktop",
+   "datum": "2026-10-27",
+   "repo": "saos-desktop",
+   "track": "shell",
+   "parent": "kevdev-01",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "SAOS-Designsystem auf dem Desktop"
+  },
+  {
+   "id": "c-loadtest-4d1e938",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(yourbrand): gewichteter Mix, Chat-Vorbereitung, --we…",
+   "datum": "2026-10-27",
+   "repo": "loadtest",
+   "hash": "4d1e938",
+   "parent": "p-loadtest",
+   "quelle": "git log (numbers-recon)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-kevdev-casual-ec0c4fc",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: Casual neu als Produktseite mit Visitenkarten-Intro…",
+   "datum": "2026-10-28",
+   "repo": "kevdev-casual",
+   "hash": "ec0c4fc",
+   "parent": "p-kevdev-casual",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-kevdev-casual-da8eb7f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: Impressum und Datenschutzerklärung mit Hinweis „Hie…",
+   "datum": "2026-10-28",
+   "repo": "kevdev-casual",
+   "hash": "da8eb7f",
+   "parent": "p-kevdev-casual",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-kevdev-casual-d620f63",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix: ruhigere Scroll-Animationen, größere Karten, Zirbn-B…",
+   "datum": "2026-10-28",
+   "repo": "kevdev-casual",
+   "hash": "d620f63",
+   "parent": "p-kevdev-casual",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-kevdev-casual-a3f49c0",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(halde): Spiralrippen und Löcher im Trichter, höherer…",
+   "datum": "2026-10-28",
+   "repo": "kevdev-casual",
+   "hash": "a3f49c0",
+   "parent": "p-kevdev-casual",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-kevdev-casual-ebe042f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(mobile): 3D bleibt oben stehen, Text scrollt darunter…",
+   "datum": "2026-10-28",
+   "repo": "kevdev-casual",
+   "hash": "ebe042f",
+   "parent": "p-kevdev-casual",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-kevdev-casual-660a65d",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "perf: Schriften nicht mehr als Base64 im CSS, Shader asyn…",
+   "datum": "2026-10-28",
+   "repo": "kevdev-casual",
+   "hash": "660a65d",
+   "parent": "p-kevdev-casual",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-kevdev-casual-4b95bcc",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(halde): Blick von oben auf die drei Löcher am Anfang…",
+   "datum": "2026-10-28",
+   "repo": "kevdev-casual",
+   "hash": "4b95bcc",
+   "parent": "p-kevdev-casual",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-kevdev-engineering-73e2323",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: Impressum und Datenschutzerklärung als eigene Seite…",
+   "datum": "2026-10-28",
+   "repo": "kevdev-engineering",
+   "hash": "73e2323",
+   "parent": "p-kevdev-engineering",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-kevdev-engineering-b87a2f4",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: echter Footer mit Copyright, Links auf die drei kev…",
+   "datum": "2026-10-28",
+   "repo": "kevdev-engineering",
+   "hash": "b87a2f4",
+   "parent": "p-kevdev-engineering",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "web"
+  },
+  {
+   "id": "c-shop-1737469",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(seo): Shop und Produktseiten vorgerendert, Link-Vors…",
+   "datum": "2026-10-28",
+   "repo": "shop",
+   "hash": "1737469",
+   "parent": "p-shop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-shop-657d73e",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(shop): Anfragen fuer Sonderwuensche (Formular, Mails…",
+   "datum": "2026-10-28",
+   "repo": "shop",
+   "hash": "657d73e",
+   "parent": "p-shop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-shop-60b03ce",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(shop): Optionen pro Stueck (Groessen, Farben) mit ei…",
+   "datum": "2026-10-28",
+   "repo": "shop",
+   "hash": "60b03ce",
+   "parent": "p-shop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-shop-5d0300c",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(ui): warmes, luftiges Design und Seite 'Ueber mich'",
+   "datum": "2026-10-28",
+   "repo": "shop",
+   "hash": "5d0300c",
+   "parent": "p-shop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-shop-b4f0dac",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(shop): Fotos pro Stueck mit Upload, Reihenfolge und…",
+   "datum": "2026-10-28",
+   "repo": "shop",
+   "hash": "b4f0dac",
+   "parent": "p-shop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-yourbrand.0.1-7635c6d",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(profiles): add city and interest loaders with data",
+   "datum": "2026-10-28",
+   "repo": "yourbrand.0.1",
+   "hash": "7635c6d",
+   "parent": "p-yourbrand.0.1",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "python"
+  },
+  {
+   "id": "c-yourbrand.0.1-18f497a",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(accounts): honeypot and disposable e-mail domains",
+   "datum": "2026-10-28",
+   "repo": "yourbrand.0.1",
+   "hash": "18f497a",
+   "parent": "p-yourbrand.0.1",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "python"
+  },
+  {
+   "id": "c-yourbrand.0.1-03cfe5f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(frontend): Vite/React scaffold with old design, layo…",
+   "datum": "2026-10-28",
+   "repo": "yourbrand.0.1",
+   "hash": "03cfe5f",
+   "parent": "p-yourbrand.0.1",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "python"
+  },
+  {
+   "id": "c-yourbrand.0.1-177fb21",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(frontend): profile, discover, contacts, chat, notifi…",
+   "datum": "2026-10-28",
+   "repo": "yourbrand.0.1",
+   "hash": "177fb21",
+   "parent": "p-yourbrand.0.1",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "python"
+  },
+  {
+   "id": "c-yourbrand-785f347",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "perf(discover): Deck-Rangliste 5 min je Nutzer in Redis c…",
+   "datum": "2026-10-28",
+   "repo": "yourbrand",
+   "hash": "785f347",
+   "parent": "p-yourbrand",
+   "quelle": "git log (numbers-recon)",
+   "track": "ts"
+  },
+  {
+   "id": "c-yourbrand-a587999",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "chore(loadtest): prod-Image, Postgres-Tuning, heavy-Gate…",
+   "datum": "2026-10-28",
+   "repo": "yourbrand",
+   "hash": "a587999",
+   "parent": "p-yourbrand",
+   "quelle": "git log (numbers-recon)",
+   "track": "ts"
+  },
+  {
+   "id": "c-yourbrand-5ff6beb",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "perf(admin): Dashboard-Stats und -Analytics 30 s im Proze…",
+   "datum": "2026-10-28",
+   "repo": "yourbrand",
+   "hash": "5ff6beb",
+   "parent": "p-yourbrand",
+   "quelle": "git log (numbers-recon)",
+   "track": "ts"
+  },
+  {
+   "id": "c-yourbrand-be4fba1",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "perf(auth): JWT-Secret einmal als KeyObject statt bei jed…",
+   "datum": "2026-10-28",
+   "repo": "yourbrand",
+   "hash": "be4fba1",
+   "parent": "p-yourbrand",
+   "quelle": "git log (numbers-recon)",
+   "track": "ts"
+  },
+  {
+   "id": "c-yourbrand-5375b08",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "perf: Lastabwurf gegen Kippen unter Überlast, /tenant-Mic…",
+   "datum": "2026-10-28",
+   "repo": "yourbrand",
+   "hash": "5375b08",
+   "parent": "p-yourbrand",
+   "quelle": "git log (numbers-recon)",
+   "track": "ts"
+  },
+  {
+   "id": "c-yourbrand-10af530",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "perf(auth): bcrypt-Kosten 12 → 10, alte Hashes beim Login…",
+   "datum": "2026-10-28",
+   "repo": "yourbrand",
+   "hash": "10af530",
+   "parent": "p-yourbrand",
+   "quelle": "git log (numbers-recon)",
+   "track": "ts"
+  },
+  {
+   "id": "c-yourbrand-8e3771e",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "perf(notifications): GET /notifications feed-Index hinzug…",
+   "datum": "2026-10-28",
+   "repo": "yourbrand",
+   "hash": "8e3771e",
+   "parent": "p-yourbrand",
+   "quelle": "git log (numbers-recon)",
+   "track": "ts"
+  },
+  {
+   "id": "p-horror",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "horror",
+   "datum": "2026-10-29",
+   "repo": "horror",
+   "track": "ts",
+   "parent": "browser-game",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Browser-Spiel, aus kev.dev ausgelagert",
+   "adaptiertVon": "Libs/Fonts laut NOTICE.md"
+  },
+  {
+   "id": "c-horror-494c81f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(horror): Rätsel, Treppe, drei Hallen, Boss, Spiegel…",
+   "datum": "2026-10-29",
+   "repo": "horror",
+   "hash": "494c81f",
+   "parent": "p-horror",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-horror-c6de87b",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(horror): verstecktes Horror-Labyrinth unter /saos#de…",
+   "datum": "2026-10-29",
+   "repo": "horror",
+   "hash": "c6de87b",
+   "parent": "p-horror",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-horror-9285873",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(horror): Schrotflinte ab der Hälfte, Zombies, Doom-K…",
+   "datum": "2026-10-29",
+   "repo": "horror",
+   "hash": "9285873",
+   "parent": "p-horror",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-horror-0e6c3ba",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(horror): mehr Leben, sichtbare Hinweise, leiser Schr…",
+   "datum": "2026-10-29",
+   "repo": "horror",
+   "hash": "0e6c3ba",
+   "parent": "p-horror",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-horror-ed2079f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(horror): 5 Wellen, Kopfschuss-Belohnungen, Boss in 3…",
+   "datum": "2026-10-29",
+   "repo": "horror",
+   "hash": "ed2079f",
+   "parent": "p-horror",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-horror-68a45fb",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(horror): Labyrinth oben, 100 Zombies, Spuren an den…",
+   "datum": "2026-10-29",
+   "repo": "horror",
+   "hash": "68a45fb",
+   "parent": "p-horror",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-loadtest-ee2bf78",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(loadgen): --auth-cookie for session logins, target y…",
+   "datum": "2026-10-29",
+   "repo": "loadtest",
+   "hash": "ee2bf78",
+   "parent": "p-loadtest",
+   "quelle": "git log (numbers-recon)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-renderder-06a2b49",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(repo): Renderer und Modelle wieder im Repo",
+   "datum": "2026-10-29",
+   "repo": "renderder",
+   "hash": "06a2b49",
+   "parent": "p-renderder",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "js"
+  },
+  {
+   "id": "c-saos-desktop-49fde87",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: Leisten-Kacheln, Bass-Boost, YT-Skin, SK3-Kachel (M…",
+   "datum": "2026-10-29",
+   "repo": "saos-desktop",
+   "hash": "49fde87",
+   "parent": "p-saos-desktop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "shell"
+  },
+  {
+   "id": "c-saos-desktop-867db4a",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(todo): Notiz-Editor mit Markieren, Zwischenablage, M…",
+   "datum": "2026-10-29",
+   "repo": "saos-desktop",
+   "hash": "867db4a",
+   "parent": "p-saos-desktop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "shell"
+  },
+  {
+   "id": "c-saos-desktop-ed38bcf",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(todo): Aufklappen mit Deadline, Notiz und Steps",
+   "datum": "2026-10-29",
+   "repo": "saos-desktop",
+   "hash": "ed38bcf",
+   "parent": "p-saos-desktop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "shell"
+  },
+  {
+   "id": "c-saos-desktop-ad8086d",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(todo): curses-Liste mit Prio-Farben, neues Todo, Pri…",
+   "datum": "2026-10-29",
+   "repo": "saos-desktop",
+   "hash": "ad8086d",
+   "parent": "p-saos-desktop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "shell"
+  },
+  {
+   "id": "c-horror-fe6093f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(horror): Arena als Prüfstand – alle Waffen und Monst…",
+   "datum": "2026-10-30",
+   "repo": "horror",
+   "hash": "fe6093f",
+   "parent": "p-horror",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-horror-2ce83ce",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(horror): zweite Waffenkammer – 6 Gewehre aus dem FPS…",
+   "datum": "2026-10-30",
+   "repo": "horror",
+   "hash": "2ce83ce",
+   "parent": "p-horror",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-yourbrand.0.1-0bd54c4",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "chore(loadtest): series.sh aborts all series when the hos…",
+   "datum": "2026-10-30",
+   "repo": "yourbrand.0.1",
+   "hash": "0bd54c4",
+   "parent": "p-yourbrand.0.1",
+   "quelle": "git log (numbers-recon)",
+   "track": "python"
+  },
+  {
+   "id": "c-yourbrand.0.1-9904f5f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(ws): bounded group_discard on mass disconnect",
+   "datum": "2026-10-30",
+   "repo": "yourbrand.0.1",
+   "hash": "9904f5f",
+   "parent": "p-yourbrand.0.1",
+   "quelle": "git log (numbers-recon)",
+   "track": "python"
+  },
+  {
+   "id": "p-frost-grind",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "frost-grind (AoeGrinder)",
+   "datum": "2026-10-31",
+   "repo": "frost-grind",
+   "track": "ts",
+   "parent": "browser-game",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Browser-Spiel",
+   "adaptiertVon": "Credits nicht geprüft"
+  },
+  {
+   "id": "c-instantjobbot-a331941",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(auto): Knöpfe neu geordnet, schnellere Mailsuche, Au…",
+   "datum": "2026-10-31",
+   "repo": "instantjobbot",
+   "hash": "a331941",
+   "parent": "p-instantjobbot",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "llm"
+  },
+  {
+   "id": "c-shop-f6361f0",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(demo): Vorschau ohne Backend fuer Vercel, Passwort-T…",
+   "datum": "2026-10-31",
+   "repo": "shop",
+   "hash": "f6361f0",
+   "parent": "p-shop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-frost-grind-a1a8e79",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Tag backup/blau-assets-2026-11-02",
+   "datum": "2026-11-01",
+   "repo": "frost-grind",
+   "hash": "a1a8e79",
+   "parent": "p-frost-grind",
+   "quelle": "git log (tag)",
+   "track": "ts"
+  },
+  {
+   "id": "c-frost-grind-5a60574",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Tag backup/gruen-vfx-2026-11-02",
+   "datum": "2026-11-01",
+   "repo": "frost-grind",
+   "hash": "5a60574",
+   "parent": "p-frost-grind",
+   "quelle": "git log (tag)",
+   "track": "ts"
+  },
+  {
+   "id": "c-frost-grind-5d43576",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Tag backup/main-2026-11-02",
+   "datum": "2026-11-01",
+   "repo": "frost-grind",
+   "hash": "5d43576",
+   "parent": "p-frost-grind",
+   "quelle": "git log (tag)",
+   "track": "ts"
+  },
+  {
+   "id": "c-frost-grind-bfc5466",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Tag backup/waffen-2026-11-02",
+   "datum": "2026-11-01",
+   "repo": "frost-grind",
+   "hash": "bfc5466",
+   "parent": "p-frost-grind",
+   "quelle": "git log (tag)",
+   "track": "ts"
+  },
+  {
+   "id": "c-saos-desktop-b24ccbc",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat: Ring über alle Kacheln, Meta+G für Frost-Grind, Shi…",
+   "datum": "2026-11-01",
+   "repo": "saos-desktop",
+   "hash": "b24ccbc",
+   "parent": "p-saos-desktop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "shell"
+  },
+  {
+   "id": "kevdev-02",
+   "stufe": 1,
+   "typ": "version",
+   "titel": "kev.dev 02",
+   "datum": "2026-11-02",
+   "repo": "kev.dev",
+   "track": "web",
+   "parent": "kevdev-01",
+   "quelle": "„feat(routes): adhdActivated als Startseite…, Portfolio auf /lessAdhd“",
+   "hash": "38df463",
+   "ast": true,
+   "unsicher": "Vorschlag"
+  },
+  {
+   "id": "adhd-active",
+   "stufe": 2,
+   "typ": "version",
+   "titel": "adhd active (laute Startseite)",
+   "datum": "2026-11-02",
+   "repo": "kev.dev",
+   "track": "web",
+   "parent": "kevdev-02",
+   "quelle": "pages/adhdActivated, 38df463",
+   "hash": "38df463"
+  },
+  {
+   "id": "less-adhd",
+   "stufe": 2,
+   "typ": "version",
+   "titel": "less adhd (ruhige Portfolio-Seite)",
+   "datum": "2026-11-02",
+   "repo": "kev.dev",
+   "track": "web",
+   "parent": "kevdev-02",
+   "quelle": "pages/lessAdhd, 38df463",
+   "hash": "38df463"
+  },
+  {
+   "id": "c-frost-grind-74ccf74",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Tag backup/mc-model-2026-11-02",
+   "datum": "2026-11-02",
+   "repo": "frost-grind",
+   "hash": "74ccf74",
+   "parent": "p-frost-grind",
+   "quelle": "git log (tag)",
+   "track": "ts"
+  },
+  {
+   "id": "c-frost-grind-caa64ea",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Tag backup/real-men-2026-11-02",
+   "datum": "2026-11-02",
+   "repo": "frost-grind",
+   "hash": "caa64ea",
+   "parent": "p-frost-grind",
+   "quelle": "git log (tag)",
+   "track": "ts"
+  },
+  {
+   "id": "p-hyperland-tiles",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "hyperland-tiles",
+   "datum": "2026-11-03",
+   "repo": "hyperland-tiles",
+   "track": "shell",
+   "parent": "p-saos-desktop",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Ableger saos-desktop"
+  },
+  {
+   "id": "c-hyperland-tiles-6c3d5cc",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Kacheln aus dem SAOS-Desktop übernehmen",
+   "datum": "2026-11-03",
+   "repo": "hyperland-tiles",
+   "hash": "6c3d5cc",
+   "parent": "p-hyperland-tiles",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-hyperland-tiles-3060b0c",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Wetter-Kachel (saos-windy, windy-skin) ergänzt",
+   "datum": "2026-11-03",
+   "repo": "hyperland-tiles",
+   "hash": "3060b0c",
+   "parent": "p-hyperland-tiles",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-saos-desktop-1719276",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(yt): Timestamps mit Meta+T von überall",
+   "datum": "2026-11-03",
+   "repo": "saos-desktop",
+   "hash": "1719276",
+   "parent": "p-saos-desktop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "shell"
+  },
+  {
+   "id": "c-saos-desktop-f28c6fb",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(todo): Todos als Post-its in den Timer-Farben",
+   "datum": "2026-11-03",
+   "repo": "saos-desktop",
+   "hash": "f28c6fb",
+   "parent": "p-saos-desktop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "shell"
+  },
+  {
+   "id": "c-instantjobbot-6f0d48d",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(formular): Formular-Panel als Userscript mit lokaler…",
+   "datum": "2026-11-05",
+   "repo": "instantjobbot",
+   "hash": "6f0d48d",
+   "parent": "p-instantjobbot",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "llm"
+  },
+  {
+   "id": "c-frost-grind-5749c9d",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(i18n): neue Namen und Daten-Texte über t()",
+   "datum": "2026-11-08",
+   "repo": "frost-grind",
+   "hash": "5749c9d",
+   "parent": "p-frost-grind",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-frost-grind-84e884b",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(i18n): restliche UI-Texte über t()",
+   "datum": "2026-11-08",
+   "repo": "frost-grind",
+   "hash": "84e884b",
+   "parent": "p-frost-grind",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "p-agent-tile",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "Agent Tile",
+   "datum": "2026-11-10",
+   "repo": "agent-tile",
+   "track": "shell",
+   "parent": "webstuff",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Web-Tech (Electron) im Desktop"
+  },
+  {
+   "id": "p-local-tile",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "local-tile",
+   "datum": "2026-11-10",
+   "repo": "local-tile",
+   "track": "llm",
+   "parent": "p-agent-tile",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "eigener Fork",
+   "adaptiertVon": "agent-tile (eigener Fork)"
+  },
+  {
+   "id": "c-agent-tile-f460573",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Umbau: agent-tile als ein Electron-Fenster (Webview, Term…",
+   "datum": "2026-11-10",
+   "repo": "agent-tile",
+   "hash": "f460573",
+   "parent": "p-agent-tile",
+   "quelle": "git log (numbers-recon)",
+   "track": "shell"
+  },
+  {
+   "id": "c-agent-tile-714d557",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Step 0: Fakten prüfen (Hyprland, Brave/ScriptCat, CC-Form…",
+   "datum": "2026-11-10",
+   "repo": "agent-tile",
+   "hash": "714d557",
+   "parent": "p-agent-tile",
+   "quelle": "git log (numbers-recon)",
+   "track": "shell"
+  },
+  {
+   "id": "c-agent-tile-657579a",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Step 4: Quickshell-Panel mit aktiven Sessions, Subagents,…",
+   "datum": "2026-11-10",
+   "repo": "agent-tile",
+   "hash": "657579a",
+   "parent": "p-agent-tile",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-agent-tile-8a6e707",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "App: Warnung bei Sessions draußen mit Übernahme, Abschnit…",
+   "datum": "2026-11-10",
+   "repo": "agent-tile",
+   "hash": "8a6e707",
+   "parent": "p-agent-tile",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-agent-tile-942aba4",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "App: × blendet Panes nur aus, Panel ab 3 Terminals links,…",
+   "datum": "2026-11-10",
+   "repo": "agent-tile",
+   "hash": "942aba4",
+   "parent": "p-agent-tile",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-hyperland-tiles-5ca310e",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(kbd): Modus pink ersetzt wave, ozk hört auf den oska…",
+   "datum": "2026-11-10",
+   "repo": "hyperland-tiles",
+   "hash": "5ca310e",
+   "parent": "p-hyperland-tiles",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "shell"
+  },
+  {
+   "id": "c-kev.dev-09986fd",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(testFable5.2): adhdActivated in laut – Shake, Flash,…",
+   "datum": "2026-11-10",
+   "repo": "kev.dev",
+   "hash": "09986fd",
+   "parent": "kevdev-01",
+   "quelle": "git log (numbers-recon)",
+   "track": "web"
+  },
+  {
+   "id": "c-oskalizer-6462467",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(tiere): echte CC0-Tierfotos und -laute",
+   "datum": "2026-11-10",
+   "repo": "oskalizer",
+   "hash": "6462467",
+   "parent": "p-oskalizer",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "python"
+  },
+  {
+   "id": "c-agent-tile-ef8c4f6",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "App: Fenstersteuerung wie Hyprland, Sessions laufen in tm…",
+   "datum": "2026-11-11",
+   "repo": "agent-tile",
+   "hash": "ef8c4f6",
+   "parent": "p-agent-tile",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-hyperland-tiles-bd2ac83",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "agent-tile: Kopie aus ~/dev/agent-tile (Stand cd0d7b5) in…",
+   "datum": "2026-11-11",
+   "repo": "hyperland-tiles",
+   "hash": "bd2ac83",
+   "parent": "p-hyperland-tiles",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-kev.dev-55d60b8",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "perf(adhdActivated): Audit – Dauerschleifen weg, ruhende…",
+   "datum": "2026-11-11",
+   "repo": "kev.dev",
+   "hash": "55d60b8",
+   "parent": "kevdev-01",
+   "quelle": "git log (numbers-recon)",
+   "track": "web"
+  },
+  {
+   "id": "c-kev.dev-fd503fc",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "perf(adhdActivated): weniger Neuzeichnen – Laufbänder als…",
+   "datum": "2026-11-11",
+   "repo": "kev.dev",
+   "hash": "fd503fc",
+   "parent": "kevdev-01",
+   "quelle": "git log (numbers-recon)",
+   "track": "web"
+  },
+  {
+   "id": "c-kev.dev-5754940",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "perf(adhdActivated): Treffer am Handy flüssiger – Shader…",
+   "datum": "2026-11-11",
+   "repo": "kev.dev",
+   "hash": "5754940",
+   "parent": "kevdev-01",
+   "quelle": "git log (numbers-recon)",
+   "track": "web"
+  },
+  {
+   "id": "c-kev.dev-291eb59",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "perf(adhdActivated): leichtere Handy-Variante der lauten…",
+   "datum": "2026-11-11",
+   "repo": "kev.dev",
+   "hash": "291eb59",
+   "parent": "kevdev-01",
+   "quelle": "git log (numbers-recon)",
+   "track": "web"
+  },
+  {
+   "id": "c-oskalizer-2b0f046",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(tiere): Tiervideos",
+   "datum": "2026-11-11",
+   "repo": "oskalizer",
+   "hash": "2b0f046",
+   "parent": "p-oskalizer",
+   "quelle": "git log (numbers-recon)",
+   "track": "python"
+  },
+  {
+   "id": "c-oskalizer-f12992f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(tiere): vier Tiere pro Taste",
+   "datum": "2026-11-11",
+   "repo": "oskalizer",
+   "hash": "f12992f",
+   "parent": "p-oskalizer",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "python"
+  },
+  {
+   "id": "c-oskalizer-dce375a",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(laute): Rumpeln statt Tier, kaputte Laute raus",
+   "datum": "2026-11-11",
+   "repo": "oskalizer",
+   "hash": "dce375a",
+   "parent": "p-oskalizer",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "python"
+  },
+  {
+   "id": "c-oskalizer-0e98b2f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(tiere): Affe und Katze auf jeder Taste, keine Zoo-Vi…",
+   "datum": "2026-11-12",
+   "repo": "oskalizer",
+   "hash": "0e98b2f",
+   "parent": "p-oskalizer",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "python"
+  },
+  {
+   "id": "c-agent-tile-274354a",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Terminal: Kopieren per Maus/Doppelklick/Strg+Shift+C/V, M…",
+   "datum": "2026-11-13",
+   "repo": "agent-tile",
+   "hash": "274354a",
+   "parent": "p-agent-tile",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-hyperland-tiles-12e0b1a",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "agent-tile: aktualisiert auf Stand fc9d226 (Terminal-Kopi…",
+   "datum": "2026-11-13",
+   "repo": "hyperland-tiles",
+   "hash": "12e0b1a",
+   "parent": "p-hyperland-tiles",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-shop-a8274b7",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(security): Next.js 16.2.4 auf 16.4.6 (kritische Lueck…",
+   "datum": "2026-11-13",
+   "repo": "shop",
+   "hash": "a8274b7",
+   "parent": "p-shop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-yourbrand.0.1-ffa5235",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "docs: 5.9 steps 1–2 – TS reference 1200, lb 8×2 800, 10×2…",
+   "datum": "2026-11-13",
+   "repo": "yourbrand.0.1",
+   "hash": "ffa5235",
+   "parent": "p-yourbrand.0.1",
+   "quelle": "git log (numbers-recon)",
+   "track": "python"
+  },
+  {
+   "id": "c-instantjobbot-8a4081c",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(scrapers): Remote-Portale RemoteOK, Remotive, WWR, J…",
+   "datum": "2026-11-14",
+   "repo": "instantjobbot",
+   "hash": "8a4081c",
+   "parent": "p-instantjobbot",
+   "quelle": "git log (numbers-recon)",
+   "track": "llm"
+  },
+  {
+   "id": "c-kev.dev-df44212",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(adhdActivated): Wandfarbe auf großen Screens auf der…",
+   "datum": "2026-11-14",
+   "repo": "kev.dev",
+   "hash": "df44212",
+   "parent": "kevdev-01",
+   "quelle": "git log (numbers-recon)",
+   "track": "web"
+  },
+  {
+   "id": "c-oskalizer-f9e0c28",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(tiere): freie Videos und Fotos für Affen und Katzen",
+   "datum": "2026-11-14",
+   "repo": "oskalizer",
+   "hash": "f9e0c28",
+   "parent": "p-oskalizer",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "python"
+  },
+  {
+   "id": "p-myweblib",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "myWebLib",
+   "datum": "2026-11-19",
+   "repo": "myweblib",
+   "track": "ts",
+   "parent": "yourbrand-b2b",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Baukasten für Kundenseiten"
+  },
+  {
+   "id": "c-hyperland-tiles-7abe985",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "SYS: Systemmonitor-Kachel (Meta+S), in saos-tile und Ring",
+   "datum": "2026-11-19",
+   "repo": "hyperland-tiles",
+   "hash": "7abe985",
+   "parent": "p-hyperland-tiles",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-oskalizer-1c25af5",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(wirbel): Modus Wirbel mit fallenden Buchstaben, Ente…",
+   "datum": "2026-11-19",
+   "repo": "oskalizer",
+   "hash": "1c25af5",
+   "parent": "p-oskalizer",
+   "quelle": "git log (numbers-recon)",
+   "track": "python"
+  },
+  {
+   "id": "c-saos-desktop-e324cb2",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(sys): Systemmonitor-Kachel SYS auf Meta+S",
+   "datum": "2026-11-19",
+   "repo": "saos-desktop",
+   "hash": "e324cb2",
+   "parent": "p-saos-desktop",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "shell"
+  },
+  {
+   "id": "p-stufftoresuse",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "StuffToResuse",
+   "datum": "2026-11-22",
+   "repo": "stufftoresuse",
+   "track": "ts",
+   "parent": "db",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Snippet-Sammlung DB/Backend/Frontend"
+  },
+  {
+   "id": "c-agent-tile-b1ff61a",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Strg+Plus/Minus/0 zoomt die fokussierte Kachel (Terminal-…",
+   "datum": "2026-11-22",
+   "repo": "agent-tile",
+   "hash": "b1ff61a",
+   "parent": "p-agent-tile",
+   "quelle": "git log (numbers-recon)",
+   "track": "shell"
+  },
+  {
+   "id": "c-hyperland-tiles-6c63008",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "agent-tile: aktualisiert auf Stand 1436db9 (Fix \"Object h…",
+   "datum": "2026-11-22",
+   "repo": "hyperland-tiles",
+   "hash": "6c63008",
+   "parent": "p-hyperland-tiles",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-hyperland-tiles-cb1299a",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "agent-tile (b1ff61a) und local-tile (0a2c4b2): Strg+Plus/…",
+   "datum": "2026-11-22",
+   "repo": "hyperland-tiles",
+   "hash": "cb1299a",
+   "parent": "p-hyperland-tiles",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-local-tile-e0cb9e4",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Fork von agent-tile: Browser statt claude.ai, Starter für…",
+   "datum": "2026-11-22",
+   "repo": "local-tile",
+   "hash": "e0cb9e4",
+   "parent": "p-local-tile",
+   "quelle": "git log (diffstat)",
+   "track": "llm"
+  },
+  {
+   "id": "c-local-tile-17c23a4",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Topbar: CPU, RAM und RAM der Modelle; Token/s je Antwort…",
+   "datum": "2026-11-22",
+   "repo": "local-tile",
+   "hash": "17c23a4",
+   "parent": "p-local-tile",
+   "quelle": "git log (diffstat)",
+   "track": "llm"
+  },
+  {
+   "id": "c-myweblib-1753ac4",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(s4-backend): Abhängigkeiten mit Sicherheitslücken akt…",
+   "datum": "2026-11-22",
+   "repo": "myweblib",
+   "hash": "1753ac4",
+   "parent": "p-myweblib",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-myweblib-44c5a30",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(s4-frontend): next 16.4.6",
+   "datum": "2026-11-22",
+   "repo": "myweblib",
+   "hash": "44c5a30",
+   "parent": "p-myweblib",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-myweblib-35868ba",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(s4-privacy): Standort, Unsichtbar-Modus, Profilsichtb…",
+   "datum": "2026-11-22",
+   "repo": "myweblib",
+   "hash": "35868ba",
+   "parent": "p-myweblib",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-myweblib-cf25c22",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(s4-media): Uploads begrenzt, ohne EXIF öffentlich, al…",
+   "datum": "2026-11-22",
+   "repo": "myweblib",
+   "hash": "cf25c22",
+   "parent": "p-myweblib",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-stufftoresuse-ec109cd",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(echtzeit): Chat-Gateway prüft Sperren, Ablauf, Mitgli…",
+   "datum": "2026-11-22",
+   "repo": "stufftoresuse",
+   "hash": "ec109cd",
+   "parent": "p-stufftoresuse",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-stufftoresuse-9b9e9f7",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(zahlung): Betrag, Währung, livemode und Bestand vor d…",
+   "datum": "2026-11-22",
+   "repo": "stufftoresuse",
+   "hash": "9b9e9f7",
+   "parent": "p-stufftoresuse",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-stufftoresuse-9f7117f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(frontend): CSP mit Nonce als Standard",
+   "datum": "2026-11-22",
+   "repo": "stufftoresuse",
+   "hash": "9f7117f",
+   "parent": "p-stufftoresuse",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-stufftoresuse-622b5dd",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(db): RLS mit getrennter Owner- und App-Rolle",
+   "datum": "2026-11-22",
+   "repo": "stufftoresuse",
+   "hash": "622b5dd",
+   "parent": "p-stufftoresuse",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-instantjobbot-54cebaf",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(postfach,nachfass): Positiv-Tab mit Antwort-Vorschla…",
+   "datum": "2026-11-25",
+   "repo": "instantjobbot",
+   "hash": "54cebaf",
+   "parent": "p-instantjobbot",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "llm"
+  },
+  {
+   "id": "c-myweblib-ffeac18",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(s3): Produktfotos ohne Metadaten neu kodieren",
+   "datum": "2026-11-25",
+   "repo": "myweblib",
+   "hash": "ffeac18",
+   "parent": "p-myweblib",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-myweblib-9dbaacc",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(s4): /setup leitet nach dem Setup serverseitig auf /l…",
+   "datum": "2026-11-25",
+   "repo": "myweblib",
+   "hash": "9dbaacc",
+   "parent": "p-myweblib",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-stufftoresuse-ec9375e",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(db): sechs SQL-Snippets: Demo-Teil in *.demo.sql, nur…",
+   "datum": "2026-11-25",
+   "repo": "stufftoresuse",
+   "hash": "ec9375e",
+   "parent": "p-stufftoresuse",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-stufftoresuse-cefa2e5",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(db): vier TS-Snippets: Demo nur mit SNIPPET_DEMO=1, e…",
+   "datum": "2026-11-25",
+   "repo": "stufftoresuse",
+   "hash": "cefa2e5",
+   "parent": "p-stufftoresuse",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-stufftoresuse-c60923d",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(algorithmen): binaeres-modellformat: NaN, Indizes und…",
+   "datum": "2026-11-25",
+   "repo": "stufftoresuse",
+   "hash": "c60923d",
+   "parent": "p-stufftoresuse",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-stufftoresuse-c61ac58",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(algorithmen): duplikate-finden-und-mergen: erst speic…",
+   "datum": "2026-11-25",
+   "repo": "stufftoresuse",
+   "hash": "c61ac58",
+   "parent": "p-stufftoresuse",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "p-game03",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "game03 (incrementTry, Godot)",
+   "datum": "2026-11-26",
+   "repo": "game03",
+   "track": "unity",
+   "parent": "unity",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "Engine-Spiel (Godot)",
+   "adaptiertVon": "Kenney City-Kits (Zips im Repo)"
+  },
+  {
+   "id": "p-achievement-farm",
+   "stufe": 2,
+   "typ": "projekt",
+   "titel": "achievement-farm",
+   "datum": "2026-11-28",
+   "repo": "achievement-farm",
+   "track": "shell",
+   "parent": "webstuff",
+   "quelle": "erster eigener Commit (git log --all)",
+   "parentGrund": "GitHub-Profil-Spielerei, kein Code"
+  },
+  {
+   "id": "c-achievement-farm-c54f71c",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Add f16.txt",
+   "datum": "2026-11-28",
+   "repo": "achievement-farm",
+   "hash": "c54f71c",
+   "parent": "p-achievement-farm",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-achievement-farm-06f060f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Add f15.txt",
+   "datum": "2026-11-28",
+   "repo": "achievement-farm",
+   "hash": "06f060f",
+   "parent": "p-achievement-farm",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-achievement-farm-b5acc80",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Add f14.txt",
+   "datum": "2026-11-28",
+   "repo": "achievement-farm",
+   "hash": "b5acc80",
+   "parent": "p-achievement-farm",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-achievement-farm-0848084",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Add f13.txt",
+   "datum": "2026-11-28",
+   "repo": "achievement-farm",
+   "hash": "0848084",
+   "parent": "p-achievement-farm",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-achievement-farm-5418218",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Add f12.txt",
+   "datum": "2026-11-28",
+   "repo": "achievement-farm",
+   "hash": "5418218",
+   "parent": "p-achievement-farm",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-achievement-farm-f1f2216",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Add f11.txt",
+   "datum": "2026-11-28",
+   "repo": "achievement-farm",
+   "hash": "f1f2216",
+   "parent": "p-achievement-farm",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-achievement-farm-784b23f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Add f10.txt",
+   "datum": "2026-11-28",
+   "repo": "achievement-farm",
+   "hash": "784b23f",
+   "parent": "p-achievement-farm",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-achievement-farm-3ad0fae",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "Add f9.txt",
+   "datum": "2026-11-28",
+   "repo": "achievement-farm",
+   "hash": "3ad0fae",
+   "parent": "p-achievement-farm",
+   "quelle": "git log (diffstat)",
+   "track": "shell"
+  },
+  {
+   "id": "c-game03-2732896",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(sim): Zahlen-Simulation mit drei Spielertypen, Tabel…",
+   "datum": "2026-11-28",
+   "repo": "game03",
+   "hash": "2732896",
+   "parent": "p-game03",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "unity"
+  },
+  {
+   "id": "c-game03-5476b40",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(massentest): Testszene mit Stufen, Nachbarfeldern, K…",
+   "datum": "2026-11-28",
+   "repo": "game03",
+   "hash": "5476b40",
+   "parent": "p-game03",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "unity"
+  },
+  {
+   "id": "c-game03-28eabd7",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(zombie): Crowd mit vollen Figuren nach Abstand und T…",
+   "datum": "2026-11-28",
+   "repo": "game03",
+   "hash": "28eabd7",
+   "parent": "p-game03",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "unity"
+  },
+  {
+   "id": "c-yourbrand-d5c628f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "fix(csp): Medien vom Backend-Origin in img-src/media-src…",
+   "datum": "2026-11-28",
+   "repo": "yourbrand",
+   "hash": "d5c628f",
+   "parent": "p-yourbrand",
+   "quelle": "git log (numbers-recon)",
+   "track": "ts"
+  },
+  {
+   "id": "c-game03-cfd56b5",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(welt): Spiel auf Hex-Felder und Crowd umgestellt, Za…",
+   "datum": "2026-11-29",
+   "repo": "game03",
+   "hash": "cfd56b5",
+   "parent": "p-game03",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "unity"
+  },
+  {
+   "id": "c-game03-e0f567f",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(skilltree): Knoten-Datei mit Startinhalt und Prüfer",
+   "datum": "2026-11-29",
+   "repo": "game03",
+   "hash": "e0f567f",
+   "parent": "p-game03",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "unity"
+  },
+  {
+   "id": "c-game03-10de572",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(skilltree): Baum-Ansicht ersetzt den alten Shop",
+   "datum": "2026-11-29",
+   "repo": "game03",
+   "hash": "10de572",
+   "parent": "p-game03",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "unity"
+  },
+  {
+   "id": "c-game03-e52b1cd",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(skilltree): Aufdecken in der Ansicht, Blick auf alle…",
+   "datum": "2026-11-29",
+   "repo": "game03",
+   "hash": "e52b1cd",
+   "parent": "p-game03",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "unity"
+  },
+  {
+   "id": "c-game03-3fdf47d",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(skilltree): Kaufen, Preise, Rückgabe, Aufdecken, Kau…",
+   "datum": "2026-11-29",
+   "repo": "game03",
+   "hash": "3fdf47d",
+   "parent": "p-game03",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "unity"
+  },
+  {
+   "id": "c-kev.dev-1ced5fe",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "refactor: Seiten in pages/<name>/, geteilte Module in src…",
+   "datum": "2026-11-29",
+   "repo": "kev.dev",
+   "hash": "1ced5fe",
+   "parent": "kevdev-01",
+   "quelle": "git log (numbers-recon)",
+   "track": "web"
+  },
+  {
+   "id": "c-kev.dev-49712dc",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "perf(lab): Raumlicht hinter offener Seite aus, Tour-Knöpf…",
+   "datum": "2026-11-29",
+   "repo": "kev.dev",
+   "hash": "49712dc",
+   "parent": "kevdev-01",
+   "quelle": "git log (numbers-recon)",
+   "track": "web"
+  },
+  {
+   "id": "c-learn-cpp-8f05640",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "06 erweitert, 07 angelegt",
+   "datum": "2026-11-29",
+   "repo": "learn-cpp",
+   "hash": "8f05640",
+   "parent": "p-learn-cpp",
+   "quelle": "git log (diffstat)",
+   "track": "cpp"
+  },
+  {
+   "id": "c-yourbrand.0.1-3607aa4",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "docs(loadtest): Reihen 5.9 mit lb-10x2/lb-nodebug, Config…",
+   "datum": "2026-11-29",
+   "repo": "yourbrand.0.1",
+   "hash": "3607aa4",
+   "parent": "p-yourbrand.0.1",
+   "quelle": "git log (numbers-recon)",
+   "track": "python"
+  },
+  {
+   "id": "me",
+   "stufe": 1,
+   "typ": "version",
+   "titel": "/me",
+   "datum": "2026-11-30",
+   "repo": "kev.dev",
+   "track": "web",
+   "parent": "kevdev-01",
+   "quelle": "erster eigener /me-Commit",
+   "hash": "462995b",
+   "unsicher": "Seite angelegt 5ff498a (2026-11-29, Autor Claude, nicht gezählt)"
+  },
+  {
+   "id": "c-myweblib-00fa07b",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(verdealbero): S1-Visitenkarte Pizzeria mit Speisekar…",
+   "datum": "2026-12-01",
+   "repo": "myweblib",
+   "hash": "00fa07b",
+   "parent": "p-myweblib",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "c-myweblib-a4aa9cb",
+   "stufe": 3,
+   "typ": "commit",
+   "titel": "feat(s1/s2): Abschnitte menu und gallery unter der Story",
+   "datum": "2026-12-01",
+   "repo": "myweblib",
+   "hash": "a4aa9cb",
+   "parent": "p-myweblib",
+   "quelle": "git log (feat/perf/fix)",
+   "track": "ts"
+  },
+  {
+   "id": "webstuff",
+   "stufe": 1,
+   "typ": "meilenstein",
+   "titel": "Webstuff",
+   "datum": "fehlt",
+   "repo": null,
+   "track": "web",
+   "parent": "todo-liste",
+   "quelle": "kein Beleg; frühestes Web-Repo SAOS.ME 2026-03-28"
+  },
+  {
+   "id": "db",
+   "stufe": 1,
+   "typ": "meilenstein",
+   "titel": "DB",
+   "datum": "fehlt",
+   "repo": null,
+   "track": "sql",
+   "parent": "webstuff",
+   "quelle": "b2b-cv/lib/portfolio/career.ts:135 nennt SQL im Bootcamp-Lehrplan",
+   "unsicher": "kein Projekt gefunden"
+  },
+  {
+   "id": "coffee-db",
+   "stufe": 1,
+   "typ": "projekt",
+   "titel": "Coffee DB",
+   "datum": "fehlt",
+   "repo": null,
+   "track": "sql",
+   "parent": "db",
+   "quelle": "nicht gefunden (find *coffee*/*kaffee*/*.sql)"
+  },
+  {
+   "id": "unity",
+   "stufe": 1,
+   "typ": "projekt",
+   "titel": "Unity",
+   "datum": "fehlt",
+   "repo": null,
+   "track": "unity",
+   "parent": "webstuff",
+   "quelle": "kein ProjectSettings/ oder *.unity unter ~ und auf GitHub"
+  },
+  {
+   "id": "browser-game",
+   "stufe": 1,
+   "typ": "projekt",
+   "titel": "Browser Game",
+   "datum": "fehlt",
+   "repo": null,
+   "track": "unity",
+   "parent": "unity",
+   "quelle": "kein früher Treffer; spätere Kandidaten textAdventure (nur GitHub, 2026-08-10), frost-grind"
+  },
+  {
+   "id": "anlauf-01",
+   "stufe": 2,
+   "typ": "version",
+   "titel": "Website-Anlauf 01 (vor Git)",
+   "datum": "fehlt",
+   "repo": null,
+   "track": "web",
+   "parent": "webstuff",
+   "quelle": "kev.dev docs/build-log.md:175-177 „drei Anläufe vor Git“",
+   "unsicher": "keine Repos/Namen"
+  },
+  {
+   "id": "anlauf-02",
+   "stufe": 2,
+   "typ": "version",
+   "titel": "Website-Anlauf 02 (vor Git)",
+   "datum": "fehlt",
+   "repo": null,
+   "track": "web",
+   "parent": "webstuff",
+   "quelle": "kev.dev docs/build-log.md:175-177 „drei Anläufe vor Git“",
+   "unsicher": "keine Repos/Namen"
+  },
+  {
+   "id": "anlauf-03",
+   "stufe": 2,
+   "typ": "version",
+   "titel": "Website-Anlauf 03 (vor Git)",
+   "datum": "fehlt",
+   "repo": null,
+   "track": "web",
+   "parent": "webstuff",
+   "quelle": "kev.dev docs/build-log.md:175-177 „drei Anläufe vor Git“",
+   "unsicher": "keine Repos/Namen"
+  }
+ ]
+}
