@@ -9,7 +9,7 @@
 // - the graphs of the big panels (konzept 7b): each <div data-graph="…">,
 //   lazily, via graphs.ts + graph.ts (DIAGRAMS.baukasten/db/tschobbo/kevdev stay as data,
 //   no longer drawn on the page); likewise each <div data-chart="…"> (the
-//   Baukasten's bar chart + tenant matrix) via charts.ts
+//   Baukasten's bar chart, tenant matrix and security block) via charts.ts
 // - per [data-panel]: scene frame or kanji (panels.ts), teaser and number
 //   bar (numbers.ts, with its rules: live only "belegt", bar from 2 on)
 import "./sections.css";
@@ -305,7 +305,7 @@ function loadGraphs(hosts: HTMLElement[]) {
 
 /** Loads a panel's graphs/charts once the panel is within a screen height of the view. */
 function watchGraphs(hosts: HTMLElement[]) {
-  // a panel can hold several hosts (the Baukasten: graph + two charts)
+  // a panel can hold several hosts (the Baukasten: graph + three charts)
   const hostsOf = new Map<Element, HTMLElement[]>();
   for (const h of hosts) {
     const panel = h.closest(".proj") ?? h;

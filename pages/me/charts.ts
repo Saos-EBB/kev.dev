@@ -1,4 +1,4 @@
-// The two charts at the end of the Baukasten panel's X-ray layer (they fill
+// The three blocks at the end of the Baukasten panel's X-ray layer (they fill
 // what its text leaves next to the taller db + loadtest column):
 //
 // - "endpoints": a horizontal bar per module of data/graphs/baukasten.json,
@@ -6,6 +6,10 @@
 //   generator hits (routes[].underLoad), the rest muted; "x / y" as text.
 // - "tenants": which tenant has which feature module switched on, a real
 //   <table> from data/graphs/tenants.json.
+// - "security": the security branch of YourBrand, counted per area as bars
+//   (data/graphs/security.json, areas[].commits) plus a short list
+//   "layer: what was wrong → how it is now" (items[]; the texts are i18n
+//   keys xc.sec.<id>.*, the sources of every item sit in the JSON only).
 //
 // Loaded like graphs.ts: projects.ts imports this module only once the X-ray
 // is switched on or the panel comes near, and each JSON is its own lazy chunk.
@@ -21,7 +25,7 @@
 // tenant-config.loader.ts: tier defaults, then overrides) and the
 // @RequiresModule controllers, whose route prefixes name the matching
 // Baukasten nodes (so a row reads "Chat" like the bar chart, not "chat").
-import { tHtml, type Key } from "./i18n";
+import { isKey, tHtml, type Key } from "./i18n";
 
 // a text that follows the language switch (same as graph.ts's i18n())
 const i18n = (key: Key) => `<span data-i18n="${key}">${tHtml(key)}</span>`;
@@ -89,10 +93,53 @@ function tenants({ modules, tenants }: TenantsJson) {
     <p class="xc-note">${i18n("xc.tenants.note")}</p>`;
 }
 
+// --- security ---
+
+// security.json is written by hand (no script): every area lists its commit
+// hashes, every item its file:line / commit sources. Source is the public
+// repo github.com/Saos-EBB/YourBrand, branch origin/fix/security-from-myweblib
+// at d5c628f (the commit the other two blocks use), compared to origin/main.
+// Only fixed findings are on it, described as "what was wrong → the fix".
+type SecurityJson = {
+  areas: { id: string; commits: string[] }[];
+  items: { id: string; sources: string[] }[];
+};
+
+function security({ areas, items }: SecurityJson) {
+  // the count is the length of the hash list, so the JSON can't disagree with itself
+  const rows = areas.map((a) => ({ id: a.id, count: a.commits.length })).sort((a, b) => b.count - a.count);
+  const total = rows.reduce((sum, r) => sum + r.count, 0);
+  const max = rows[0]?.count ?? 1;
+  // same bar row as "endpoints" (one track per area, length against the
+  // biggest), but the whole track is filled: there's no second share here
+  const bars = rows.map(
+    (r) => `<li class="xc-bar">
+      <span class="xc-bar-name">${i18n(`xc.sec.area.${r.id}` as Key)}</span>
+      <span class="xc-bar-cell" aria-hidden="true"><span class="xc-bar-track" style="--w: ${(r.count / max) * 100}%"><span class="xc-bar-fill" style="--w: 100%"></span></span></span>
+      <span class="xc-bar-val">${r.count}</span>
+    </li>`,
+  );
+  // an item without a "was" key is a measure, not a fixed finding: then
+  // only the fix shows (rate limits, browser headers, uploads)
+  const list = items.map(({ id }) => {
+    const was = isKey(`xc.sec.${id}.was`)
+      ? `<span class="xc-was">${i18n(`xc.sec.${id}.was` as Key)}</span> <span class="dec-arrow" aria-hidden="true">→</span> `
+      : "";
+    return `<div><dt>${i18n(`xc.sec.${id}.layer` as Key)}</dt><dd>${was}<b>${i18n(`xc.sec.${id}.fix` as Key)}</b></dd></div>`;
+  });
+  return `<h5>${i18n("xc.sec.title")}</h5>
+    <p class="xc-cap"><b>${total}</b> ${i18n("xc.sec.commits")}</p>
+    <ul class="xc-bars xc-bars--tight" aria-label="${tHtml("xc.sec.list")}" data-i18n-attr="aria-label:xc.sec.list">${bars.join("")}</ul>
+    <p class="xc-sub">${i18n("xc.sec.fixes")}</p>
+    <dl class="xc-sec">${list.join("")}</dl>
+    <p class="xc-note">${i18n("xc.sec.note")}</p>`;
+}
+
 /** name (data-chart) → loads its JSON and builds the markup */
 const CHARTS: Record<string, () => Promise<string>> = {
   endpoints: async () => endpoints((await import("../../data/graphs/baukasten.json")).default as BaukastenJson),
   tenants: async () => tenants((await import("../../data/graphs/tenants.json")).default as TenantsJson),
+  security: async () => security((await import("../../data/graphs/security.json")).default as SecurityJson),
 };
 
 /** Fills a host <div data-chart="…">; once (a second call does nothing). */

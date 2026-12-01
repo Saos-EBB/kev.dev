@@ -276,6 +276,24 @@
 .xc-matrix th[scope="row"] small { text-transform: none; }
 .xc-matrix td { font-weight: 700; opacity: 0.5; }
 .xc-matrix td.is-on { opacity: 1; background: var(--accent); color: var(--on-accent); }
+/* the security block (charts.ts): its bars reuse .xc-bar; below them
+   "layer | what was wrong → fix" rows, inked like .proj-dec (3px left rule),
+   the layer as a small uppercase label in its own column on wide screens */
+.xc-sub { font: 700 var(--fs-small)/1.3 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; margin: var(--s2) 0 0; }
+.xc-sec { margin: 0; display: grid; gap: var(--s2); font-size: var(--fs-small); }
+.xc-sec > div { padding-left: var(--s2); border-left: 3px solid var(--on-surface); }
+.xc-sec dt { font: 700 12px/1.3 var(--font-body); letter-spacing: 0.04em; text-transform: uppercase; }
+.xc-sec dd { margin: 2px 0 0; line-height: 1.4; }
+.xc-was { opacity: 0.75; }
+@media (min-width: 901px) {
+  /* same name column as the bars above, so the block reads as one table */
+  .xc-sec > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: var(--s2); align-items: baseline; }
+  .xc-sec dd { margin: 0; }
+  /* its bars stay at the phone size: nine areas at full height would push
+     the panel past the db + loadtest column next to it */
+  .proj .xc-bars--tight { gap: 6px; }
+  .xc-bars--tight .xc-bar-track { height: 14px; }
+}
 
 /* the number bar: up to three values side by side, date + environment small below each */
 .proj .proj-nums { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--s3); }

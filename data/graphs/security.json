@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "source": "YourBrand",
+    "repo": "github.com/Saos-EBB/YourBrand (public)",
+    "ref": "origin/fix/security-from-myweblib",
+    "commit": "d5c628f",
+    "base": "origin/main",
+    "date": "2026-11-28",
+    "howCounted": "git log origin/main..d5c628f = 51 commits, all dated 2026-11-28. 50 sorted into areas below by their conventional-commit scope; 125b43f (adapts the imported fixes to YourBrand, no fix of its own) left out. Each hash appears once.",
+    "handWritten": "by hand from `git show <commit>` / `git show d5c628f:<path>`; file:line refer to d5c628f"
+  },
+  "areas": [
+    {
+      "id": "auth",
+      "commits": [
+        "9c0f73c",
+        "93e59bb",
+        "ec35308",
+        "8ab73f7",
+        "522d2c3",
+        "46d1557",
+        "664a0a8",
+        "62e5ce9",
+        "ae77db7"
+      ]
+    },
+    {
+      "id": "game",
+      "commits": [
+        "70240ac",
+        "d361590",
+        "59db383",
+        "0388572",
+        "80d4396",
+        "c82e4d2",
+        "dead576"
+      ]
+    },
+    {
+      "id": "social",
+      "commits": [
+        "9240e14",
+        "6ad939c",
+        "c8f60d4",
+        "c0f72a6",
+        "98fa3c1",
+        "f22bcb9",
+        "6630f47"
+      ]
+    },
+    {
+      "id": "web",
+      "commits": [
+        "17255bf",
+        "d5c628f",
+        "32c254c",
+        "2b188b4",
+        "5b714de",
+        "8d2dd5c"
+      ]
+    },
+    {
+      "id": "admin",
+      "commits": [
+        "2f7910b",
+        "e865df1",
+        "46eed8a",
+        "c84f088",
+        "b7eff99"
+      ]
+    },
+    {
+      "id": "moderation",
+      "commits": [
+        "a3ffa82",
+        "d722b3f",
+        "ca88df9",
+        "fa00cce",
+        "06609f6"
+      ]
+    },
+    {
+      "id": "data",
+      "commits": [
+        "f700cdf",
+        "8852c9a",
+        "e5c76c2",
+        "22de580",
+        "b0c63f2"
+      ]
+    },
+    {
+      "id": "api",
+      "commits": [
+        "50fff8a",
+        "4d28734",
+        "dcf4d76",
+        "33ca87d"
+      ]
+    },
+    {
+      "id": "payment",
+      "commits": [
+        "fe291a1",
+        "fb7c482"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "login",
+      "sources": [
+        "backend/src/modules/core/auth/auth.service.ts:24 (DUMMY_HASH), :147 (compare against it for unknown logins)",
+        "522d2c3 fix(s4-auth): Register ohne Konto-Enumeration (same 200 for new and existing address, hash in both paths)"
+      ]
+    },
+    {
+      "id": "session",
+      "sources": [
+        "backend/src/modules/core/auth/auth.service.ts:226-240 (UPDATE … RETURNING user_id, reused revoked token → revokeAllRefreshTokens)",
+        "auth.service.ts:363/383/401/423 (revokeAllRefreshTokens on password change/reset etc.)",
+        "93e59bb fix(s4-auth): Sitzungen enden beim Passwortwechsel, Refresh atomar, Mail-Bestätigung Pflicht"
+      ]
+    },
+    {
+      "id": "token",
+      "sources": [
+        "frontend/lib/store/authStore.ts:59 (partialize only user, comment: no reading via XSS from localStorage, refresh via httpOnly cookie)",
+        "62e5ce9 fix(s4-frontend): Access-Token nur im Speicher (before: partialize kept accessToken)"
+      ]
+    },
+    {
+      "id": "roles",
+      "sources": [
+        "backend/src/common/guards/jwt.guard.ts:35-40 (role from userStateCached, not from the payload)",
+        "ec35308 fix(s4-auth): Rolle aus Status-Cache/DB statt aus dem JWT (demoted admin with old token → 403)"
+      ]
+    },
+    {
+      "id": "admin",
+      "sources": [
+        "backend/src/modules/core/admin/admin.service.ts:477-480 (assertMayTakeOver)",
+        "2f7910b fix(s4-admin): Admin kann Owner-/Admin-Konten nicht mehr übernehmen",
+        "c84f088 fix(s4-admin): Export fremder Konten mit derselben Rollenpruefung wie Mail/Reset",
+        "backend/migrations/018_admin_audit_log.sql:1-17 (no FK on users, survives deletion/pseudonymisation), e865df1"
+      ]
+    },
+    {
+      "id": "limits",
+      "sources": [
+        "backend/src/modules/core/auth/auth.controller.ts:49, :60 (5 per 60 s), :105, :113 (3 per 60 s)",
+        "8ab73f7 fix(s4-auth): Bann-Fallback in der DB, Auth-Throttle ohne Redis (strict throttles count in memory when Redis is down)",
+        "c0f72a6 fix(sockets): Sperren, Eingaben und Rate-Limit auch am WebSocket"
+      ]
+    },
+    {
+      "id": "web",
+      "sources": [
+        "frontend/proxy.ts:43 (nonce per request), :49 (script-src nonce + strict-dynamic), :61 (frame-ancestors 'none'); 17255bf",
+        "backend/src/main.ts:45 (helmet)",
+        "frontend/next.config.ts:9 (poweredByHeader: false); 32c254c"
+      ]
+    },
+    {
+      "id": "gdpr",
+      "sources": [
+        "backend/migrations/021_art9_consent_check_for_share.sql:5-7, :26 (FOR SHARE OF c)",
+        "e5c76c2 fix(gdpr): Art.-9-Prüfung sperrt die Einwilligung (Race beim Widerruf; reproduced in a throwaway Postgres: 1 row left without fix, 0 with)"
+      ]
+    }
+  ]
+}
