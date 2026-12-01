@@ -19,7 +19,6 @@ import { mountProjects } from "./projects";
 import { mountGalleries } from "./gallery";
 import { mountWhy } from "./why";
 import { mountContact } from "./contact";
-import { mountSmoke } from "./smoke";
 import { initKanjiCards } from "./kanji";
 import { protectMedia } from "./protect";
 import { useLenis } from "./scroll";
@@ -55,4 +54,7 @@ initKanjiCards(); // after everything that renders kanji (holograms, the seal)
 protectMedia();
 // blocks sit on plates over the moving background
 document.documentElement.classList.add("plates");
-if (!document.documentElement.classList.contains("mock")) mountSmoke();
+// the shader background (and three.js with it, ~145 KB gzip) as its own chunk:
+// it loads beside the page instead of in front of it, so the text and the
+// hero hologram don't wait for it
+if (!document.documentElement.classList.contains("mock")) import("./smoke").then((m) => m.mountSmoke());

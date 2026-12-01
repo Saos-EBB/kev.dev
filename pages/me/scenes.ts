@@ -23,14 +23,18 @@ import drawnWebpL from "../../assets/styled/selfie-hund-1086.webp";
 // cooking, drawn as a manga panel (only my hands in it, tools/assets.sh)
 import kochenTone from "../../assets/styled/kochen-drawn-tone.webp";
 import kochenAvifS from "../../assets/styled/kochen-drawn-600.avif";
+import kochenAvifM from "../../assets/styled/kochen-drawn-1100.avif";
 import kochenAvifL from "../../assets/styled/kochen-drawn-1536.avif";
 import kochenWebpS from "../../assets/styled/kochen-drawn-600.webp";
+import kochenWebpM from "../../assets/styled/kochen-drawn-1100.webp";
 import kochenWebpL from "../../assets/styled/kochen-drawn-1536.webp";
 // coding at my desk, first-person (only my hands in it, tools/assets.sh)
 import codenTone from "../../assets/styled/coden-drawn-tone.webp";
 import codenAvifS from "../../assets/styled/coden-drawn-600.avif";
+import codenAvifM from "../../assets/styled/coden-drawn-1100.avif";
 import codenAvifL from "../../assets/styled/coden-drawn-1536.avif";
 import codenWebpS from "../../assets/styled/coden-drawn-600.webp";
+import codenWebpM from "../../assets/styled/coden-drawn-1100.webp";
 import codenWebpL from "../../assets/styled/coden-drawn-1536.webp";
 // two skate tricks as drawn frame sequences, looping (GIF → video, tools/assets.sh)
 import skate1Webm from "../../assets/styled/skate-1.webm";
@@ -47,7 +51,8 @@ import { tHtml, type Key } from "./i18n";
 
 type Seal = { x: number; y: number; size: number };
 // a finished drawing: grayscale, multiplied onto paper + an accent wash
-type Drawn = { avif: [string, string]; webp: [string, string]; tone: string; w: number; h: number; label: Key; seal?: Seal };
+type Drawn = { avif: [string, string]; webp: [string, string]; tone: string; w: number; h: number; label: Key; /** its width beside the others from 761 px, in vw (for sizes: the browser picks the smallest file that is still sharp) */ vw: number;
+  /** a width between the two (desktop, ~900-1100 px shown) */ mid?: { w: number; avif: string; webp: string }; seal?: Seal };
 // a drawn frame sequence on a loop, multiplied onto paper like a drawing
 // delay: ms before its first start, so the clips beside each other don't move in step
 type Clip = { webm: string; mp4: string; poster: string; w: number; h: number; label: Key; delay?: number };
@@ -74,7 +79,8 @@ const PANELS: Panel[] = [
     cut: [[-60, 0], [780, 0], [760, 540], [-60, 560]],
     cap: [16, 16],
     drawn: {
-      avif: [codenAvifS, codenAvifL], webp: [codenWebpS, codenWebpL], tone: codenTone, w: 1536, h: 1024,
+      avif: [codenAvifS, codenAvifL], webp: [codenWebpS, codenWebpL], tone: codenTone, w: 1536, h: 1024, vw: 62,
+      mid: { w: 1100, avif: codenAvifM, webp: codenWebpM },
       label: "scenes.coden.alt",
     },
   },
@@ -85,7 +91,7 @@ const PANELS: Panel[] = [
     cap: [822, 8],
     stampLow: true, // on phones the top-right is his seal
     drawn: {
-      avif: [wurfAvifS, wurfAvifL], webp: [wurfWebpS, wurfWebpL], tone: wurfTone, w: 1024, h: 1956,
+      avif: [wurfAvifS, wurfAvifL], webp: [wurfWebpS, wurfWebpL], tone: wurfTone, w: 1024, h: 1956, vw: 47,
       label: "scenes.spielen.alt",
       seal: { x: 57.5, y: 5.05, size: 6.5 }, // just over his face, seen from the side
     },
@@ -96,7 +102,8 @@ const PANELS: Panel[] = [
     cut: [[-60, 578], [760, 558], [739, 1105], [-60, 1125]],
     cap: [16, 1074],
     drawn: {
-      avif: [kochenAvifS, kochenAvifL], webp: [kochenWebpS, kochenWebpL], tone: kochenTone, w: 1536, h: 1024,
+      avif: [kochenAvifS, kochenAvifL], webp: [kochenWebpS, kochenWebpL], tone: kochenTone, w: 1536, h: 1024, vw: 63,
+      mid: { w: 1100, avif: kochenAvifM, webp: kochenWebpM },
       label: "scenes.kochen.alt",
     },
   },
@@ -107,7 +114,7 @@ const PANELS: Panel[] = [
     cap: [16, 1700],
     stamp: [370, 1680], // above the caption
     drawn: {
-      avif: [drawnAvifS, drawnAvifL], webp: [drawnWebpS, drawnWebpL], tone: drawnTone, w: 1086, h: 1448,
+      avif: [drawnAvifS, drawnAvifL], webp: [drawnWebpS, drawnWebpL], tone: drawnTone, w: 1086, h: 1448, vw: 36,
       label: "scenes.hund.alt",
       seal: { x: 71, y: 36, size: 47 }, // over the blank square where his face was
     },
@@ -142,11 +149,12 @@ const PANELS: Panel[] = [
 const sealHtml = (s?: Seal) =>
   s ? `<div class="art-seal" style="left:${s.x}%;top:${s.y}%;width:${s.size}%;--seal:${s.size}" aria-hidden="true"><span lang="ja">息子</span></div>` : "";
 
+const srcset = (d: Drawn, f: "avif" | "webp") => [`${d[f][0]} 600w`, d.mid && `${d.mid[f]} ${d.mid.w}w`, `${d[f][1]} ${d.w}w`].filter(Boolean).join(", ");
 const drawnHtml = (d: Drawn) => `
   <div class="art art-drawn" style="--ar:${d.w}/${d.h};--m:url(${d.tone})">
     <picture>
-      <source type="image/avif" srcset="${d.avif[0]} 600w, ${d.avif[1]} ${d.w}w" sizes="(max-width: 760px) 92vw, 60vw">
-      <img src="${d.webp[1]}" srcset="${d.webp[0]} 600w, ${d.webp[1]} ${d.w}w" sizes="(max-width: 760px) 92vw, 60vw"
+      <source type="image/avif" srcset="${srcset(d, "avif")}" sizes="(max-width: 760px) 92vw, ${d.vw}vw">
+      <img src="${d.webp[1]}" srcset="${srcset(d, "webp")}" sizes="(max-width: 760px) 92vw, ${d.vw}vw"
         width="${d.w}" height="${d.h}" loading="lazy" decoding="async" alt="${tHtml(d.label)}" data-i18n-attr="alt:${d.label}">
     </picture>
     ${sealHtml(d.seal)}

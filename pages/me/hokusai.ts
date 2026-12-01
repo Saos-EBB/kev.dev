@@ -10,6 +10,14 @@ export function mountHokusai() {
   const host = document.createElement("div");
   host.className = "hokusai-bg";
   host.setAttribute("aria-hidden", "true");
-  host.innerHTML = `<img class="great-wave" src="${wave1400}" srcset="${wave1400} 1400w, ${wave2400} 2400w" sizes="max(104vw, 150vh)" alt="" decoding="async">`;
-  return host;
+  host.hidden = true;
+  // the picture (230-580 KB) only loads once the welle look shows it: an
+  // <img> in a hidden box still downloads, so it gets its sources on the first show
+  const show = (on: boolean) => {
+    if (on && !host.firstChild) {
+      host.innerHTML = `<img class="great-wave" src="${wave1400}" srcset="${wave1400} 1400w, ${wave2400} 2400w" sizes="max(104vw, 150vh)" alt="" decoding="async">`;
+    }
+    host.hidden = !on;
+  };
+  return { host, show };
 }

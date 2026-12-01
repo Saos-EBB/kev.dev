@@ -99,14 +99,14 @@ echo "manga-wurf → assets/styled/wurf-drawn-{600,1024}.{avif,webp}, wurf-drawn
 # cooking: dim sum folded by hand, udon with crispy pork and peas, drawn as a
 # manga panel by an image model (only my hands and forearms in it)
 magick "$RAW/manga-kochen.png" -colorspace Gray -level 4%,96% "$RAW/prep/kochen-drawn.png"
-drawn_out "$RAW/prep/kochen-drawn.png" kochen-drawn 600 1536
-echo "manga-kochen → assets/styled/kochen-drawn-{600,1536}.{avif,webp}, kochen-drawn-tone.webp"
+drawn_out "$RAW/prep/kochen-drawn.png" kochen-drawn 600 1100 1536
+echo "manga-kochen → assets/styled/kochen-drawn-{600,1100,1536}.{avif,webp}, kochen-drawn-tone.webp"
 
 # coding at my desk, first-person, drawn as a manga panel by an image model
 # from a photo of my room (only my hands in it)
 magick "$RAW/manga-coden.png" -colorspace Gray -level 4%,96% "$RAW/prep/coden-drawn.png"
-drawn_out "$RAW/prep/coden-drawn.png" coden-drawn 600 1536
-echo "manga-coden → assets/styled/coden-drawn-{600,1536}.{avif,webp}, coden-drawn-tone.webp"
+drawn_out "$RAW/prep/coden-drawn.png" coden-drawn 600 1100 1536
+echo "manga-coden → assets/styled/coden-drawn-{600,1100,1536}.{avif,webp}, coden-drawn-tone.webp"
 
 # two skate tricks, drawn as manga frame sequences by an image model from my
 # videos. GIFs are far too heavy for the page: looping VP9 WebM + an H.264 MP4
