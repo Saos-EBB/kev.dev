@@ -114,7 +114,7 @@ export const en: Record<Key, string> = {
   "proj.tschobbo.b2": "Writes cover letters locally with llama.cpp and Gemma 4 — no cloud",
   "proj.tschobbo.adapters": "12 job board adapters, 11 active",
   "proj.tschobbo.b3": "Sends automatically (fullSend), e.g. 79 applications in one run on 15 Nov 2026.",
-  "proj.tschobbo.b4": "Runs fully local on [KEVIN: hardware], [KEVIN: X s per cover letter], [KEVIN: GPU yes/no].",
+  "proj.tschobbo.b4": "Runs fully local on a laptop (Ryzen 7 PRO 5850U, 8 cores, 30 GB RAM): ~20–30 s per cover letter with the model loaded, ~45–80 s cold. The writer runs on the CPU, only the filter on the iGPU.",
   "proj.tschobbo.annoyed": "First I wanted to filter with an LLM – way too slow, so regex. Then I stumbled on JEV, a small local model, tried it out and tuned it. Now I rate the filtered jobs myself: that makes JEV better, and with the same ratings I sharpen the regex, because it's still way faster.",
   "proj.agenttile.kicker": "All my Claude Code sessions in one window",
   "proj.agenttile.badge": "running",

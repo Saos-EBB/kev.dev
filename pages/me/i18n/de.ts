@@ -116,7 +116,7 @@ export const de = {
   "proj.tschobbo.b2": "Schreibt Anschreiben lokal mit llama.cpp und Gemma 4 — keine Cloud",
   "proj.tschobbo.adapters": "12 Jobbörsen-Adapter, 11 aktiv",
   "proj.tschobbo.b3": "Versendet automatisch (fullSend), z.B. 79 Bewerbungen in einem Lauf am 15.11.2026.",
-  "proj.tschobbo.b4": "Läuft komplett lokal auf [KEVIN: Hardware], [KEVIN: X s pro Anschreiben], [KEVIN: GPU ja/nein].",
+  "proj.tschobbo.b4": "Läuft komplett lokal auf einem Laptop (Ryzen 7 PRO 5850U, 8 Kerne, 30 GB RAM): ~20–30 s pro Anschreiben bei geladenem Modell, ~45–80 s kalt. Der Writer läuft auf der CPU, nur der Filter auf der iGPU.",
   "proj.tschobbo.annoyed": "Erst wollte ich mit einem LLM filtern – viel zu langsam, also Regex. Dann bin ich auf JEV gestoßen, ein kleines lokales Modell, hab's ausprobiert und optimiert. Jetzt bewerte ich die gefilterten Jobs selbst: Damit wird JEV besser, und mit denselben Bewertungen schärfe ich den Regex nach, weil der immer noch viel schneller ist.",
   "proj.agenttile.kicker": "Alle Claude-Code-Sessions in einem Fenster",
   "proj.agenttile.badge": "läuft",

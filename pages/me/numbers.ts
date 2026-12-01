@@ -122,11 +122,12 @@ export const NUMBERS: NumberEntry[] = [
   },
 
   // --- TschoBBo ---
+  // vorher: Datum des Commits fc16903 in JoBBoT, der „~3-4 Min“ ins README brachte (README.md:79-82); kein eigenes Messdatum.
   {
     id: "tb-per-application-before", panel: "tschobbo", labelKey: "num.perApplicationBefore", teaserOnly: true,
     from: "3–4 min", value: 57.84, unit: "s",
     source: "JB README.md:82; IJ data/fullsend-monitor-2026-11-15",
-    date: "[KEVIN: Datum vorher] → 2026-11-15", env: "num.env.tschobboBefore", status: "belegt",
+    date: "2026-07-04 → 2026-11-15", env: "num.env.tschobboBefore", status: "belegt",
   },
   {
     id: "tb-per-application", panel: "tschobbo", labelKey: "num.perApplication",
