@@ -21,6 +21,7 @@ import { mountContact } from "./contact";
 import { mountSmoke } from "./smoke";
 import { initKanjiCards } from "./kanji";
 import { protectMedia } from "./protect";
+import { useLenis } from "./scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,6 +30,7 @@ if (!calm) {
   // anchors: the header's links glide too (they stop below the header via
   // scroll-margin-top in base.css, which Lenis respects)
   const lenis = new Lenis({ anchors: true });
+  useLenis(lenis); // for scrolls started from code (scroll.ts)
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);

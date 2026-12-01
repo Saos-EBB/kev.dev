@@ -86,6 +86,17 @@ export const de = {
   "jtree.legend.phase": "Phase",
   "jtree.legend.projekt": "Projekt",
   "jtree.legend.version": "Version",
+  // the info card / speech bubble on a node (journey-tree/card.ts)
+  "jtree.card.toProject": "Zum Projekt →",
+  "jtree.card.showCommits": "Commits zeigen",
+  "jtree.card.hideCommits": "Commits ausblenden",
+  "jtree.card.commits": "Commits",
+  "jtree.card.activeDays": "aktive Tage",
+  "jtree.card.uploaded": "hochgeladen am",
+  "jtree.card.close": "schließen",
+  "jtree.card.repo": "Repo",
+  "jtree.card.onGithub": "Commit auf GitHub",
+  "jtree.card.why": "Warum",
 
   // projects
   "proj.kicker": "machen",

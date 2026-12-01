@@ -31,6 +31,55 @@
 /* dev only: a missing date, marked like the other open spots (.is-dev, sections.css) */
 .jt-date.is-dev { fill: #e0f; outline: none; }
 
+/* --- nodes are buttons (step 4): pointer, and a visible focus ring around the shape --- */
+.jt-node { cursor: pointer; outline: none; }
+.jt-node--commit .jt-shape { fill: var(--on-surface); stroke-width: 2; }
+@media (hover: hover) { .jt-node:hover .jt-shape { stroke: var(--accent); } }
+.jt-node:focus-visible .jt-shape { stroke: var(--glow); stroke-width: 5; }
+.jt-node:focus-visible .jt-title { text-decoration: underline; text-decoration-thickness: 2px; }
+.jt-node[aria-expanded="true"] .jt-shape { stroke: var(--accent); }
+
+/* --- the info card (card.ts): "tip" (hover), "pinned", "bubble" (touch).
+   Placed in JS (left/top inside .jtree), never outside the viewport. --- */
+.jcard {
+  position: absolute; z-index: 5; width: max-content; max-width: min(320px, calc(100vw - 16px));
+  padding: var(--s2) var(--s3); color: var(--on-surface); background: var(--surface);
+  border: 3px solid var(--on-surface); box-shadow: 5px 5px 0 var(--accent);
+  font: 400 var(--fs-small)/1.4 var(--font-body); text-align: left;
+}
+.jcard[hidden] { display: none; }
+.jcard p { margin: 0; }
+.jcard > * + * { margin-top: 6px; }
+.jc-title { font-weight: 800; font-size: 1.05em; padding-right: 0; }
+.jcard--pinned .jc-title, .jcard--bubble .jc-title, .jcard--bubble .jc-satz:first-of-type { padding-right: 28px; } /* room for × */
+.jc-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; opacity: 0.9; }
+.jc-track, .jc-badge { font-weight: 700; padding: 0 5px; border: 2px solid var(--on-surface); }
+.jc-track { background: var(--accent); color: var(--on-accent); }
+.jc-badge { background: var(--on-surface); color: var(--surface); }
+.jc-satz { max-width: 36ch; }
+.jc-repo { font-size: 0.95em; }
+.jc-repo-name { font-weight: 600; }
+.jc-hash { color: inherit; font-weight: 700; }
+.jc-upload { font-size: 0.85em; opacity: 0.75; }
+.jc-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.jc-btn {
+  padding: 4px 10px; cursor: pointer; font: 700 var(--fs-small)/1.2 var(--font-body);
+  color: var(--on-surface); background: var(--surface); border: 2px solid var(--on-surface); box-shadow: 2px 2px 0 var(--on-surface);
+}
+.jc-btn--go { background: var(--accent); color: var(--on-accent); }
+.jc-btn:hover { translate: -1px -1px; box-shadow: 3px 3px 0 var(--on-surface); }
+.jc-close {
+  position: absolute; top: 2px; right: 2px; width: 28px; height: 28px; padding: 0; cursor: pointer;
+  font: 700 20px/1 var(--font-body); color: var(--on-surface); background: none; border: 0;
+}
+.jc-btn:focus-visible, .jc-close:focus-visible, .jc-hash:focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; }
+/* the bubble: an arrow to the node (--arrow-x from card.ts), below the bubble when it flipped above the node */
+.jcard--bubble::before {
+  content: ""; position: absolute; left: var(--arrow-x, 50%); top: -11px; translate: -50% 0;
+  border: 10px solid transparent; border-top: 0; border-bottom-color: var(--on-surface);
+}
+.jcard--bubble.is-flipped::before { top: auto; bottom: -11px; border-bottom: 0; border-top: 10px solid var(--on-surface); }
+
 /* --- the switch: + / −, stuck over the panel's top right edge like a date label --- */
 .jtree-toggle {
   position: absolute; top: 0; right: var(--s4); translate: 0 -55%; z-index: 1;

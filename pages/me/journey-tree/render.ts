@@ -9,13 +9,25 @@
 // Both are redrawn from the same TreeNode on every switch and language change,
 // on crossing 700 px (resize, rotating) and, on mobile, on a width change
 // (the labels wrap to the width).
-// Later steps hook in here: step 4 (cards, unfolding commits: `expanded` in
-// draw()), step 6 (growing: the data-depth / data-to attributes below).
+// Step 4 (interaction): every node is a button (tabindex, role, aria-label).
+// What it does depends on `(hover: hover)`, not on the width:
+//   - with hover: hover/focus shows the info card (card.ts, "tip"); it stays
+//     while the pointer is on the node or the card (short close delay).
+//     Click/Enter on a node with commits unfolds them (stufe 3); on any other
+//     node it pins the card, a second click or Esc closes it. Tab from a node
+//     into its card's buttons pins it too.
+//   - without hover: a tap opens the speech bubble (same card, "bubble"),
+//     with "Commits zeigen" and "Zum Projekt →" where there are any.
+// Unfolded commits are part of the tree (buildTree's `expanded`), so both
+// layouts place them like any other node, at level 1 too.
+// Later: step 6 (growing: the data-depth / data-to attributes below).
 import "./journey-tree.css";
 import raw from "virtual:journey";
 import { reveal } from "../reveal";
 import { currentLang, LANG_EVENT } from "../i18n";
-import { buildTree, esc, listHtml, tr, type JourneyData, type Lang, type NodeTyp } from "./data";
+import { scrollToEl } from "../scroll";
+import { buildTree, dateLabel, esc, listHtml, titleOf, tr, type JNode, type JourneyData, type Lang, type NodeTyp } from "./data";
+import { NodeCard, type CardMode } from "./card";
 import { layoutDesktop, RADIUS, type Placed, type Run } from "./layout-desktop";
 import { edgePathMobile, layoutMobile } from "./layout-mobile";
 
@@ -23,6 +35,13 @@ import { edgePathMobile, layoutMobile } from "./layout-mobile";
 const MOBILE = window.matchMedia("(max-width: 699px)");
 
 const data = raw as JourneyData;
+
+/** Which interaction: hover card (mouse, trackpad) or speech bubble (touch). */
+const HOVER = window.matchMedia("(hover: hover)");
+
+/** the nodes that have commits to unfold (their stufe-3 children) */
+const WITH_COMMITS = new Set(data.knoten.filter((n) => n.stufe === 3 && n.parent).map((n) => n.parent!));
+const byId = new Map(data.knoten.map((n) => [n.id, n]));
 
 /** `npm run dev`: what's missing (a date that says "fehlt") shows up, marked like elsewhere on /me (.is-dev) */
 const DEV = import.meta.env.DEV;
@@ -73,15 +92,20 @@ function run(q: Run): string {
   }
 }
 
-function node(p: Placed): string {
+// a node is a button: its name is title + date (the label's text is hidden
+// from screen readers, it would only repeat that); aria-expanded where it
+// has commits to unfold
+function node(p: Placed, lang: Lang, expanded: ReadonlySet<string>): string {
   const n = p.t.node;
   const cls = `jt-node jt-node--${n.typ}${n.badge ? " jt-node--pregit" : ""}`;
   const l = p.label;
   const frame = `translate(${l.x} ${l.y})${l.turned ? " rotate(90)" : ""}`;
+  const name = [titleOf(n, lang), dateLabel(n, lang)].filter(Boolean).join(", ");
+  const exp = WITH_COMMITS.has(n.id) ? ` aria-expanded="${expanded.has(n.id)}"` : "";
   return (
-    `<g class="${cls}" data-id="${esc(n.id)}" data-depth="${p.t.depth}">` +
+    `<g class="${cls}" data-id="${esc(n.id)}" data-depth="${p.t.depth}" tabindex="0" role="button" aria-label="${esc(name)}"${exp}>` +
     `<g transform="translate(${p.x} ${p.y})">${shape(n.typ, p.r)}</g>` +
-    `<g class="jt-label" transform="${frame}">${l.runs.map(run).join("")}</g></g>`
+    `<g class="jt-label" transform="${frame}" aria-hidden="true">${l.runs.map(run).join("")}</g></g>`
   );
 }
 
@@ -104,8 +128,8 @@ function tag(p: Placed): string {
 }
 
 /** The tree as SVG; `mobileWidth`: the container's width on mobile (the git-log layout fills it), null on desktop. */
-function svg(level: 1 | 2, lang: Lang, mobileWidth: number | null): string {
-  const tree = buildTree(data.knoten, { level });
+function svg(level: 1 | 2, expanded: ReadonlySet<string>, lang: Lang, mobileWidth: number | null): string {
+  const tree = buildTree(data.knoten, { level, expanded });
   const mobile = mobileWidth !== null;
   const { nodes, width, height } = mobile ? layoutMobile(tree, lang, mobileWidth) : layoutDesktop(tree, lang);
   const kids = nodes.filter((p) => p.parent);
@@ -114,10 +138,10 @@ function svg(level: 1 | 2, lang: Lang, mobileWidth: number | null): string {
     : edge;
   return (
     `<svg class="jt-svg${mobile ? " jt-svg--m" : ""}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" ` +
-    `style="max-width:${width}px" aria-hidden="true" focusable="false">` +
-    `<g class="jt-edges">${kids.map(edgeOf).join("")}</g>` +
-    `<g class="jt-tags">${kids.map(tag).join("")}</g>` +
-    `<g class="jt-nodes">${nodes.map(node).join("")}</g>` +
+    `style="max-width:${width}px" focusable="false">` +
+    `<g class="jt-edges" aria-hidden="true">${kids.map(edgeOf).join("")}</g>` +
+    `<g class="jt-tags" aria-hidden="true">${kids.map(tag).join("")}</g>` +
+    `<g class="jt-nodes">${nodes.map((p) => node(p, lang, expanded)).join("")}</g>` +
     `</svg>`
   );
 }
@@ -155,18 +179,205 @@ export function mountJourneyTree(host: HTMLElement) {
   host.classList.add("jtree--js");
 
   let level: 1 | 2 = 1;
+  const expanded = new Set<string>(); // nodes whose commits are unfolded
   let drawnWidth = 0; // the width the mobile graph was laid out for
+  const card = new NodeCard(host);
   const draw = () => {
     const lang = currentLang();
+    // the focus sits on a node: back onto the same node after redrawing
+    const focused = (document.activeElement as Element | null)?.closest?.(".jt-node")?.getAttribute("data-id");
     drawnWidth = canvas.clientWidth;
-    canvas.innerHTML = svg(level, lang, MOBILE.matches ? Math.max(240, drawnWidth) : null);
-    list.innerHTML = listHtml(buildTree(data.knoten, { level }), lang);
+    canvas.innerHTML = svg(level, expanded, lang, MOBILE.matches ? Math.max(240, drawnWidth) : null);
+    list.innerHTML = listHtml(buildTree(data.knoten, { level, expanded }), lang);
+    if (focused) nodeEl(focused)?.focus({ preventScroll: true });
+    // an open card follows its node (new text, new place), or closes when the node is gone
+    if (card.open) {
+      if (nodeEl(card.nodeId!)) openCard(card.nodeId!, card.mode);
+      else closeCard();
+    }
     keyList.innerHTML = legend(lang);
     toggle.setAttribute("aria-pressed", String(level === 2));
     toggle.setAttribute("aria-label", tr(lang, "jtree.more"));
     toggle.title = tr(lang, "jtree.more");
     toggle.innerHTML = `<span aria-hidden="true">${level === 1 ? "+" : "−"}</span>`;
   };
+
+  // --- the info card (step 4) ---------------------------------------------
+
+  const nodeEl = (id: string) => canvas.querySelector<SVGGElement>(`.jt-node[data-id="${CSS.escape(id)}"]`);
+  const panelOf = (n: JNode) => (n.panelId ? document.querySelector<HTMLElement>(`#projekte [data-panel="${CSS.escape(n.panelId)}"]`) : null);
+
+  let closeTimer = 0;
+  const cancelClose = () => (clearTimeout(closeTimer), (closeTimer = 0));
+  /** a tip closes a moment after the pointer/focus left node and card (so the pointer can cross the gap) */
+  const closeSoon = () => {
+    if (!card.open || card.mode !== "tip") return;
+    cancelClose();
+    closeTimer = window.setTimeout(closeCard, 250);
+  };
+  function closeCard() {
+    cancelClose();
+    if (card.nodeId) nodeEl(card.nodeId)?.removeAttribute("aria-describedby");
+    card.hide();
+  }
+  /** Opens (or refreshes) the card on node `id`; false when there's nothing to show. */
+  function openCard(id: string, mode: CardMode): boolean {
+    const n = byId.get(id);
+    const g = nodeEl(id);
+    if (!n || !g) return false;
+    cancelClose();
+    if (card.nodeId && card.nodeId !== id) nodeEl(card.nodeId)?.removeAttribute("aria-describedby");
+    const ok = card.show(n, g.querySelector(".jt-shape") ?? g, {
+      data, lang: currentLang(), hasCommits: WITH_COMMITS.has(id), expanded: expanded.has(id), panel: panelOf(n),
+    }, mode);
+    if (ok && mode === "tip") g.setAttribute("aria-describedby", card.el.id);
+    else g.removeAttribute("aria-describedby");
+    return ok;
+  }
+  const toggleCommits = (id: string) => {
+    if (expanded.has(id)) expanded.delete(id);
+    else expanded.add(id);
+    draw(); // stufe 3 appears at once (growing comes in step 6)
+  };
+
+  /** A click/tap or Enter/Space on a node; `keyboard`: then the focus goes into a card that opens as a dialog. */
+  const activate = (id: string, keyboard: boolean) => {
+    if (HOVER.matches) {
+      if (WITH_COMMITS.has(id)) {
+        toggleCommits(id); // the tip (if open) stays and follows the node
+        if (!card.open) openCard(id, "tip");
+        return;
+      }
+      if (card.nodeId === id && card.mode === "pinned") return closeCard();
+      if (openCard(id, "pinned") && keyboard) card.focusables()[0]?.focus();
+      return;
+    }
+    if (card.nodeId === id) return closeCard();
+    if (openCard(id, "bubble") && keyboard) card.focusables()[0]?.focus();
+  };
+
+  const nodeOf = (t: EventTarget | null) => (t instanceof Element ? t.closest<SVGGElement>(".jt-node") : null);
+
+  // hover: the tip, while the pointer is on a node or on the card
+  canvas.addEventListener("pointerover", (e) => {
+    const g = nodeOf(e.target);
+    if (!g || !HOVER.matches || e.pointerType === "touch") return;
+    cancelClose();
+    if (card.mode !== "tip" && card.open) return; // a pinned card stays put
+    if (card.nodeId !== g.dataset.id) openCard(g.dataset.id!, "tip");
+  });
+  // …and closes soon after the pointer is anywhere else. Watched on the whole
+  // document rather than as pointerout of the node: a redraw (unfolding)
+  // replaces the node under the pointer, and the old one sends nothing.
+  // A tip the keyboard opened (:focus-visible) doesn't care about the mouse.
+  document.addEventListener("pointerover", (e) => {
+    if (!card.open || card.mode !== "tip" || e.pointerType === "touch") return;
+    const own = nodeEl(card.nodeId!);
+    if (card.el.contains(e.target as Node) || own?.contains(e.target as Node)) return cancelClose();
+    if (!own?.matches(":focus-visible")) closeSoon();
+  });
+
+  // focus: the same tip for the keyboard
+  let quiet = false; // focus handed back to a node (Esc, close): no new tip
+  const focusNode = (id: string) => {
+    quiet = true;
+    nodeEl(id)?.focus();
+    quiet = false;
+  };
+  canvas.addEventListener("focusin", (e) => {
+    const g = nodeOf(e.target);
+    if (!g || !HOVER.matches || quiet) return;
+    if (card.open && card.mode !== "tip" && card.nodeId === g.dataset.id) return;
+    openCard(g.dataset.id!, "tip");
+  });
+  // the focus left node and card (only that pair counts): a tip closes after
+  // the delay; a pinned card / bubble closes when the focus went somewhere
+  // else on the page (a click on nothing is the pointerdown below)
+  host.addEventListener("focusout", (e) => {
+    if (!card.open) return;
+    const own = nodeEl(card.nodeId!);
+    const on = (x: EventTarget | null) => x instanceof Node && (card.el.contains(x) || !!own?.contains(x));
+    if (!on(e.target) || on(e.relatedTarget)) return;
+    if (card.mode === "tip") closeSoon();
+    else if (e.relatedTarget) closeCard();
+  });
+
+  canvas.addEventListener("click", (e) => {
+    const g = nodeOf(e.target);
+    if (g) activate(g.dataset.id!, e.detail === 0); // detail 0: a click from the keyboard
+  });
+  canvas.addEventListener("keydown", (e) => {
+    const g = nodeOf(e.target);
+    if (!g) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      activate(g.dataset.id!, true);
+    } else if (e.key === "Tab" && !e.shiftKey && HOVER.matches && card.nodeId === g.dataset.id) {
+      // Tab from a node whose card has something to use ("Zum Projekt →", a
+      // commit link): into the card, pinned, so it's a dialog now
+      if (!card.el.querySelector('[data-act="project"], a[href]')) return;
+      if (card.mode === "tip") openCard(g.dataset.id!, "pinned");
+      const first = card.focusables().find((b) => !b.classList.contains("jc-close"));
+      if (!first) return;
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  // in the card: its buttons; Tab off its ends goes back into the tree, after/at its node
+  card.el.addEventListener("click", (e) => {
+    const act = (e.target as Element).closest<HTMLElement>("[data-act]")?.dataset.act;
+    const id = card.nodeId;
+    if (!act || !id) return;
+    const fromKeyboard = card.el.contains(document.activeElement);
+    if (act === "close") {
+      closeCard();
+      if (fromKeyboard) focusNode(id);
+    } else if (act === "commits") {
+      closeCard();
+      toggleCommits(id);
+      if (fromKeyboard) focusNode(id);
+    } else if (act === "project") {
+      const panel = panelOf(byId.get(id)!);
+      closeCard();
+      if (!panel) return;
+      scrollToEl(panel);
+      // the keyboard lands there too (without a second jump)
+      if (!panel.hasAttribute("tabindex")) panel.setAttribute("tabindex", "-1");
+      panel.focus({ preventScroll: true });
+    }
+  });
+  card.el.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || !card.nodeId) return;
+    const items = card.focusables();
+    const at = items.indexOf(document.activeElement as HTMLElement);
+    const nodes = [...canvas.querySelectorAll<SVGGElement>(".jt-node")];
+    const own = nodeEl(card.nodeId);
+    if (!own) return;
+    if (!e.shiftKey && at === items.length - 1) {
+      e.preventDefault();
+      closeCard();
+      (nodes[nodes.indexOf(own) + 1] ?? own).focus();
+    } else if (e.shiftKey && at === 0) {
+      e.preventDefault();
+      own.focus();
+    }
+  });
+
+  // Esc closes (and gives the focus back to the node); a click elsewhere closes too
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !card.open) return;
+    const id = card.nodeId!;
+    const inside = card.el.contains(document.activeElement) || nodeEl(id)?.contains(document.activeElement);
+    closeCard();
+    if (inside) focusNode(id);
+  });
+  document.addEventListener("pointerdown", (e) => {
+    if (card.open && !card.el.contains(e.target as Node) && !nodeOf(e.target)) closeCard();
+  });
+  // hover ↔ touch (a tablet docks a mouse): the other behaviour, from closed
+  HOVER.addEventListener("change", closeCard);
+
   // a native button: Enter and Space click it, the focus stays on it
   toggle.addEventListener("click", () => {
     level = level === 1 ? 2 : 1;

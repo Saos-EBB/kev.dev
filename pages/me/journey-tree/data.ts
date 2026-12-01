@@ -193,6 +193,18 @@ const TRACKS: Record<string, string> = {
   unity: "Unity", godot: "Godot", cpp: "C++", python: "Python", shell: "Shell",
 };
 
+/** A track's label ("ts" → "TS"), for the info card (card.ts). */
+export const trackLabel = (track: string) => TRACKS[track] ?? track;
+
+/**
+ * A day-exact ISO date in full ("22. Jan. 2026" / "Jan 22, 2026"), for the
+ * info card; anything else (a month, a text date) as the tree labels it.
+ */
+export function fullDate(d: string, lang: Lang): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return dateLabel({ datum: d } as JNode, lang) ?? d;
+  return new Date(`${d}T12:00:00`).toLocaleDateString(lang === "de" ? "de-DE" : "en-US", { day: "numeric", month: "short", year: "numeric" });
+}
+
 /**
  * The branch label on the edge into `child`, as in the sketch ("Java", "JS",
  * "SQL", "TS", "LLM"): where a branch starts, i.e. the child's track differs

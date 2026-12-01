@@ -31,6 +31,7 @@ const GAP = 8; // node → label, and between label parts
 const AIR = 12; // after a label, before whatever comes next in the row
 const HANG = 22; // the column of a leaf with a hanging label (one text line + its halo)
 const MAX_W = 1240; // wider than this: hanging leaf labels
+const COMMIT_MAX = 40; // a commit subject longer than this is cut in the label (step 4)
 
 // type sizes, the same as in journey-tree.css (.jt-title, .jt-date, .jt-tag)
 const FS_TITLE = 12;
@@ -83,7 +84,9 @@ const MISSING = "Datum fehlt"; // dev only (render.ts drops it live), so German 
 /** The pieces of a label and how far it reaches (its width; turned: its length). */
 function runsOf(t: TreeNode, lang: Lang, hanging: boolean, tag: string | null): { runs: Run[]; size: number } {
   const n = t.node;
-  const title = titleOf(n, lang);
+  // a commit's subject can be long; in the tree it's cut (the card has it whole)
+  const full = titleOf(n, lang);
+  const title = n.typ === "commit" && [...full].length > COMMIT_MAX ? [...full].slice(0, COMMIT_MAX - 1).join("").trimEnd() + "…" : full;
   const date = dateLabel(n, lang);
   const missing = !date && isMissingDate(n) ? MISSING : null;
   const d = date ?? missing;

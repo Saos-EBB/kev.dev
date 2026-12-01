@@ -84,6 +84,17 @@ export const en: Record<Key, string> = {
   "jtree.legend.phase": "Phase",
   "jtree.legend.projekt": "Project",
   "jtree.legend.version": "Version",
+  // the info card / speech bubble on a node (journey-tree/card.ts)
+  "jtree.card.toProject": "To the project →",
+  "jtree.card.showCommits": "Show commits",
+  "jtree.card.hideCommits": "Hide commits",
+  "jtree.card.commits": "commits",
+  "jtree.card.activeDays": "active days",
+  "jtree.card.uploaded": "uploaded on",
+  "jtree.card.close": "close",
+  "jtree.card.repo": "Repo",
+  "jtree.card.onGithub": "Commit on GitHub",
+  "jtree.card.why": "Why",
 
   // projects
   "proj.kicker": "make",
