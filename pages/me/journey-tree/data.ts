@@ -190,7 +190,7 @@ export const badgeOf = (n: JNode, lang: Lang) => (n.badge === "vor Git" ? tr(lan
 // branch labels: tech names, the same in every language
 const TRACKS: Record<string, string> = {
   java: "Java", js: "JS", sql: "SQL", ts: "TS", llm: "LLM", web: "Web",
-  unity: "Unity", cpp: "C++", python: "Python", shell: "Shell",
+  unity: "Unity", godot: "Godot", cpp: "C++", python: "Python", shell: "Shell",
 };
 
 /**

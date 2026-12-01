@@ -160,9 +160,9 @@
       "sichtbarkeit": "public",
       "url": "https://github.com/Saos-EBB/YourBrand",
       "firstCommit": "2026-04-20",
-      "lastCommit": "2026-11-28",
-      "commitCount": 581,
-      "activeDays": 71,
+      "lastCommit": "2026-12-01",
+      "commitCount": 591,
+      "activeDays": 72,
       "commitsProMonat": {
         "2026-04": 9,
         "2026-05": 169,
@@ -171,7 +171,8 @@
         "2026-08": 32,
         "2026-09": 63,
         "2026-10": 110,
-        "2026-11": 56
+        "2026-11": 56,
+        "2026-12": 10
       },
       "sprachen": [
         {
@@ -187,11 +188,11 @@
           "anteil": 7
         },
         {
-          "ext": "html",
+          "ext": "js",
           "anteil": 4
         },
         {
-          "ext": "js",
+          "ext": "html",
           "anteil": 4
         }
       ],
@@ -199,7 +200,7 @@
       "trackGrund": "NestJS/Next.js",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 13,
-      "eigeneMitClaudeCoAutor": 405,
+      "eigeneMitClaudeCoAutor": 415,
       "notiz": "3 Wurzeln: enthält Historie von XXX (86e6537) und XXX-Frontend (c5ac4cd), Merge-Root f30f518; 2 weitere lokale Checkouts desselben Remotes"
     },
     {
@@ -450,18 +451,18 @@
       "url": "https://github.com/Saos-EBB/kev.dev",
       "firstCommit": "2026-09-18",
       "lastCommit": "2026-12-01",
-      "commitCount": 390,
+      "commitCount": 392,
       "activeDays": 41,
       "commitsProMonat": {
         "2026-09": 118,
         "2026-10": 200,
         "2026-11": 61,
-        "2026-12": 11
+        "2026-12": 13
       },
       "sprachen": [
         {
           "ext": "js",
-          "anteil": 50
+          "anteil": 49
         },
         {
           "ext": "ts",
@@ -484,7 +485,7 @@
       "trackGrund": "Portfolio-Seiten",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 94,
-      "eigeneMitClaudeCoAutor": 381
+      "eigeneMitClaudeCoAutor": 383
     },
     {
       "id": "learn-cpp",
@@ -1054,8 +1055,8 @@
           "anteil": 1
         }
       ],
-      "track": "unity",
-      "trackGrund": "Game-Engine (Godot/GDScript) – kein eigener Track, „unity“ als Engine-Ast",
+      "track": "godot",
+      "trackGrund": "Godot/GDScript (gd 95 %), Engine-Spiel",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 0,
       "eigeneMitClaudeCoAutor": 108,
@@ -1817,7 +1818,7 @@
       "parentGrund": "Engine-Spiel (Godot)",
       "adaptiertVon": "Kenney City-Kits (Zips im Repo)",
       "datum": "2026-11-26",
-      "track": "unity",
+      "track": "godot",
       "panelId": null,
       "satz": "[KEVIN: 1 Satz]"
     },
