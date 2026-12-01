@@ -68,6 +68,12 @@
             <p class="sec-lead" data-i18n="journey.lead">Ich lerne. Ich baue, um zu verstehen. Ich baue, weil ich es liebe.</p>
           </div>
         </header>
+        <!-- the journey tree (docs/konzept-journey.md): here a nested list,
+             written at build time from data/journey/history.json (vite.config.ts,
+             "journey-tree"); journey-tree/render.ts draws it as an SVG tree
+             with the +/- switch and keeps the list for screen readers. -->
+        <div class="jtree"><!-- journey-tree --></div>
+        <!-- the old panels: replaced by the tree in step 5 -->
         <ol class="journey-panels">
           <li class="journey-step">
             <span class="journey-when" data-i18n="journey.bootcamp.when">Okt 2025</span>

@@ -75,6 +75,15 @@ export const en: Record<Key, string> = {
   "journey.today.when": "today",
   "journey.today.what": "[KEVIN: what are you working on right now]",
   "journey.today.why": "[KEVIN: why]",
+  // journey tree
+  "jtree.more": "Show all projects",
+  "jtree.months": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec",
+  "jtree.ca": "approx.",
+  "jtree.preGit": "before Git",
+  "jtree.legend.meilenstein": "Milestone",
+  "jtree.legend.phase": "Phase",
+  "jtree.legend.projekt": "Project",
+  "jtree.legend.version": "Version",
 
   // projects
   "proj.kicker": "make",
@@ -330,4 +339,23 @@ export const en: Record<Key, string> = {
   "kanji.hanasu": "speak, talk",
   "kanji.musuko": "son",
   "kanji.mado": "window",
+};
+
+// The journey tree's node titles in English, by node id (history.json is
+// German and stays the source; only titles with German words are listed,
+// names like "Hello World" or "kev.dev 01" stay as they are).
+export const enNodeTitles: Record<string, string> = {
+  "bootcamp-start": "Bootcamp start (Talent Hub – IT Ibis Acam Linz)",
+  "todo-liste": "To-do list (JS)",
+  "fuer-mich": "Built for me",
+  "zertifikat": "Junior Developer certificate",
+  "ausbildungs-uebungen": "Training exercises (LinkedLists, Shapes, unit tests)",
+  "anlaeufe-vor-git": "Website attempts before Git",
+  "p-yourbrand": "YourBrand (old, NestJS)",
+  "p-xxx-frontend": "XXX frontend (predecessor)",
+  "p-loadtest": "Load generator C++ (loadtest)",
+  "p-shop": "Shop for a client",
+  "p-jobbot": "JoBBoT (old)",
+  "adhd-active": "adhd active (loud start page)",
+  "less-adhd": "less adhd (calm portfolio page)",
 };

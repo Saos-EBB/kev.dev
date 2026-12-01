@@ -75,6 +75,17 @@ export const de = {
   "journey.today.when": "heute",
   "journey.today.what": "[KEVIN: woran arbeitest du gerade]",
   "journey.today.why": "[KEVIN: warum]",
+  // journey tree (journey-tree/): the +/- switch, date parts, badge, the key
+  // to the shapes. Node titles come from data/journey/history.json (German);
+  // their English versions are enNodeTitles in en.ts.
+  "jtree.more": "Alle Projekte zeigen",
+  "jtree.months": "Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez",
+  "jtree.ca": "ca.",
+  "jtree.preGit": "vor Git",
+  "jtree.legend.meilenstein": "Meilenstein",
+  "jtree.legend.phase": "Phase",
+  "jtree.legend.projekt": "Projekt",
+  "jtree.legend.version": "Version",
 
   // projects
   "proj.kicker": "machen",
