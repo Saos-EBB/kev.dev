@@ -6,7 +6,7 @@
 .sec h2 { font: 400 var(--fs-h2)/0.95 var(--font-display); text-transform: uppercase; margin: 0; }
 .sec-lead { margin: var(--s3) 0 0; color: var(--text-soft); max-width: 60ch; }
 
-/* --- manga panels, shared by the journey and the projects ---
+/* --- manga panels (the projects) ---
    Ink and gutter from the tokens: paper = --surface, ink = --on-surface, and
    a --surface gutter around the ink, so the outline reads on dark looks too.
    Layers inside each panel: ::before ink, ::after paper, both cut by the same
@@ -14,19 +14,19 @@
    as an outline along every edge, the slanted ones too; the content sits on
    top, unclipped. The gutter is a drop-shadow on the panel itself (on paper
    it's invisible). */
-.journey { --ink: 4px; --gut: 6px; --slant: 44px; }
+.journey { --ink: 4px; --gut: 6px; } /* the break's outline and gutter */
 .projects { --ink: 4px; --gut: 8px; --slant: 30px; }
-.journey-step, .proj {
+.proj {
   position: relative; isolation: isolate; color: var(--on-surface);
   filter:
     drop-shadow(var(--gut) 0 0 var(--surface)) drop-shadow(calc(-1 * var(--gut)) 0 0 var(--surface))
     drop-shadow(0 var(--gut) 0 var(--surface)) drop-shadow(0 calc(-1 * var(--gut)) 0 var(--surface));
 }
-.journey-step::before, .journey-step::after, .proj::before, .proj::after { content: ""; position: absolute; z-index: -1; clip-path: var(--cut); }
-.journey-step::before, .proj::before { inset: 0; background: var(--on-surface); }
-.journey-step::after, .proj::after { inset: var(--ink); background: var(--surface); }
+.proj::before, .proj::after { content: ""; position: absolute; z-index: -1; clip-path: var(--cut); }
+.proj::before { inset: 0; background: var(--on-surface); }
+.proj::after { inset: var(--ink); background: var(--surface); }
 
-/* a speech bubble (journey "warum", projects "was mich genervt hat"), the
+/* a speech bubble (projects "was mich genervt hat"), the
    tail points up at what it's about */
 .bubble {
   position: relative; margin: 0; padding: var(--s3) var(--s4);
@@ -39,15 +39,15 @@
 
 /* panels come in once they're reached (reveal.ts sets html.reveal-on, then
    .is-in per panel); the start state is each component's own */
-.reveal-on :is(.journey-step, .proj) {
+.reveal-on .proj {
   transition: opacity 0.5s ease-out, translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @media (prefers-reduced-motion: reduce) {
-  :root:not(.force-motion) .reveal-on :is(.journey-step, .proj) { transition: none; opacity: 1; translate: none; rotate: none; scale: none; }
+  :root:not(.force-motion) .reveal-on .proj { transition: none; opacity: 1; translate: none; rotate: none; scale: none; }
 }
 
-/* --- journey: a "Bruch" into manga style, then every step a panel --- */
-.journey { overflow-x: clip; } /* the break bleeds to the edges, panels slide in from outside */
+/* --- journey: a "Bruch" into manga style, then the tree (journey-tree/) --- */
+.journey { overflow-x: clip; } /* the break bleeds to the edges */
 
 /* the break: a full-width band cut diagonally; screentone dots behind
    speedlines that radiate from a clear spot. The outline is a drop-shadow on
@@ -71,32 +71,6 @@
     repeating-conic-gradient(from 0deg at var(--focus), var(--on-surface) 0 1.4deg, transparent 1.4deg 6deg),
     var(--tone), var(--surface);
 }
-
-/* the panels: one under another, alternating sides and slant */
-.journey-panels { list-style: none; margin: 0 auto; padding: 0; max-width: 1040px; display: grid; gap: var(--s6); }
-.journey-step {
-  --cut: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
-  width: min(100%, 760px);
-  padding: var(--s5) calc(var(--s4) + var(--slant)) var(--s4) var(--s4);
-}
-.journey-step:nth-child(even) {
-  --cut: polygon(0 0, 100% 0, 100% 100%, var(--slant) 100%);
-  justify-self: end; padding-left: calc(var(--s4) + var(--slant)); padding-right: var(--s4);
-}
-
-/* the date: a big label stuck over the panel's top edge */
-.journey-when {
-  position: absolute; top: 0; left: calc(-1 * var(--s2)); translate: 0 -55%; rotate: -3deg;
-  font: 400 clamp(24px, 3.2vw, 38px)/1 var(--font-display); padding: var(--s1) var(--s3) var(--s2);
-  background: var(--accent); color: var(--on-accent); border: 3px solid var(--on-surface);
-}
-.journey-step:nth-child(even) .journey-when { left: auto; right: calc(-1 * var(--s2)); rotate: 3deg; }
-.journey-what { margin: var(--s2) 0 var(--s4); font-size: 1.05em; }
-.journey-why b { font-weight: 400; font-size: var(--fs-small); letter-spacing: 0.2em; text-transform: uppercase; color: var(--on-surface); margin-right: var(--s2); }
-
-/* slide in: odd panels from the left, even ones from the right, with a small turn */
-.reveal-on .journey-step:not(.is-in) { opacity: 0; translate: -80px 0; rotate: -2deg; }
-.reveal-on .journey-step:nth-child(even):not(.is-in) { translate: 80px 0; rotate: 2deg; }
 
 /* --- projects: YourBrand as one manga page of three panels, the other
    projects as a panel grid below it. In each panel the diagram sits above
@@ -286,11 +260,8 @@
 .gl-subject { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
 
 @media (max-width: 760px) {
-  .journey { --ink: 3px; --gut: 4px; --slant: 14px; }
-  .journey-step { width: 100%; padding-top: var(--s5); padding-bottom: var(--s3); }
+  .journey { --ink: 3px; --gut: 4px; }
   .bubble { padding: var(--s2) var(--s3); border-radius: 20px; }
-  .reveal-on .journey-step:not(.is-in) { translate: -32px 0; }
-  .reveal-on .journey-step:nth-child(even):not(.is-in) { translate: 32px 0; }
   /* projects: flatter slants, tighter page, everything in one column */
   .projects { --ink: 3px; --gut: 5px; --slant: 12px; }
   .proj { --pad: var(--s3); }

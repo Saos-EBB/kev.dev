@@ -18,6 +18,7 @@
 // scrolls with the page; it's placed so it never leaves the viewport (it
 // flips to the other side of the node at an edge).
 import { badgeOf, dateLabel, esc, fullDate, isPlaceholder, titleOf, tr, trackLabel, type JNode, type JourneyData, type Lang } from "./data";
+import { satzKeyText, whyText } from "./texts";
 
 export type CardMode = "tip" | "pinned" | "bubble";
 
@@ -33,17 +34,25 @@ export interface CardCtx {
 }
 
 /**
- * The "why" text (WARUM) of a node: comes in step 5. The card already has
- * its slot; with nothing here it stays empty (no heading, no space).
+ * One text of the card as a <p>: live only real ones, a [KEVIN: …]
+ * placeholder shows in dev only, marked (.is-dev). `label`: a bold lead-in
+ * ("Warum"), which goes away together with the text.
  */
-const whyOf = (_n: JNode): string | null => null;
-
-/** The node's sentence: live only real ones (placeholders are null in the build); in dev the [KEVIN: …] ones show, marked. */
-function satzHtml(n: JNode): string {
-  if (!n.satz) return "";
-  if (isPlaceholder(n.satz)) return import.meta.env.DEV ? `<p class="jc-satz is-dev">${esc(n.satz)}</p>` : "";
-  return `<p class="jc-satz">${esc(n.satz)}</p>`;
+function textHtml(cls: string, text: string | null | undefined, label = ""): string {
+  if (!text) return "";
+  const dev = isPlaceholder(text);
+  if (dev && !import.meta.env.DEV) return "";
+  return `<p class="${cls}${dev ? " is-dev" : ""}">${label ? `<b>${esc(label)}</b> ` : ""}${esc(text)}</p>`;
 }
+
+/**
+ * The node's sentence: its i18n text (texts.ts, step 5) where it has one,
+ * else history.json's `satz` (placeholders there are null in the build).
+ */
+const satzHtml = (n: JNode, lang: Lang) => textHtml("jc-satz", satzKeyText(n.id, lang) ?? n.satz);
+
+/** The WARUM (texts.ts); nodes without one have no slot (no heading, no space). */
+const whyHtml = (n: JNode, lang: Lang) => textHtml("jc-why", whyText(n.id, lang), tr(lang, "jtree.card.why"));
 
 /** The card's inner HTML; null when there is nothing to show (a phase without its sentence, live). */
 export function cardHtml(n: JNode, ctx: CardCtx, mode: CardMode): string | null {
@@ -53,7 +62,7 @@ export function cardHtml(n: JNode, ctx: CardCtx, mode: CardMode): string | null 
 
   // on a touch device a phase says only its sentence (concept: phases are chapters, not projects)
   if (mode === "bubble" && n.typ === "phase") {
-    const s = satzHtml(n);
+    const s = satzHtml(n, lang);
     return s ? closeBtn + s : null;
   }
 
@@ -84,8 +93,6 @@ export function cardHtml(n: JNode, ctx: CardCtx, mode: CardMode): string | null 
     repoLine = `<p class="jc-repo"><span class="jc-repo-name">${esc(tr(lang, "jtree.card.repo"))} ${esc(repo.name)}</span>${stats ? `<br>${stats}` : ""}</p>`;
   }
 
-  const why = whyOf(n);
-  const whyHtml = why ? `<p class="jc-why"><b>${esc(tr(lang, "jtree.card.why"))}</b> ${esc(why)}</p>` : "";
   const upload = n.uploadDatum ? `<p class="jc-upload">${esc(tr(lang, "jtree.card.uploaded"))} ${esc(fullDate(n.uploadDatum, lang))}</p>` : "";
 
   // buttons: in a tooltip for the mouse only (see the top)
@@ -101,8 +108,8 @@ export function cardHtml(n: JNode, ctx: CardCtx, mode: CardMode): string | null 
     closeBtn +
     `<p class="jc-title">${esc(title)}</p>` +
     (meta ? `<p class="jc-meta">${meta}</p>` : "") +
-    satzHtml(n) +
-    whyHtml +
+    satzHtml(n, lang) +
+    whyHtml(n, lang) +
     repoLine +
     upload +
     (actions ? `<p class="jc-actions">${actions}</p>` : "")

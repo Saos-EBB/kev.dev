@@ -53,28 +53,27 @@ export const de = {
   "journey.kicker": "der Weg",
   "journey.title": "Journey",
   "journey.lead": "Ich lerne. Ich baue, um zu verstehen. Ich baue, weil ich es liebe.",
-  "journey.whyLabel": "warum",
-  "journey.bootcamp.when": "Okt 2025",
+  // the journey tree's info cards (journey-tree/texts.ts maps node → key):
+  // the texts of the old manga panels (step 5), what = the card's sentence,
+  // why = its WARUM; plus the sentences still missing for phases and the
+  // nodes before Git
   "journey.bootcamp.what": "Full-Stack-Bootcamp bei Talent Hub – IT Ibis Acam in Linz, die Basics von Hand: Java, OOP, SQL, Datenstrukturen.",
   "journey.bootcamp.why": "[KEVIN: Wann war dein erstes Hello World in Java, und warum hast du angefangen?]",
-  "journey.first.when": "[KEVIN: wann]",
-  "journey.first.what": "Ein Passwort-Cracker, eine Tamagotchi-App und ein Unity-Spiel, das ich nach zwei Wochen verworfen habe.",
   "journey.first.why": "[KEVIN: warum]",
-  "journey.yourbrand.when": "Apr – Jun 2026",
   "journey.yourbrand.what": "YourBrand, mein Abschlussprojekt: ein modulares White-Label-SaaS, ca. 450 h. Am Anfang stand ein „Das schaffst du nicht“.",
   "journey.yourbrand.why": "Wollte lernen, wie man Software modular baut und ein echtes Produkt mit Businesslogik auf die Beine stellt.",
-  "journey.cert.when": "Jun 2026",
-  "journey.cert.what": "Zertifikat Junior Developer.",
   "journey.cert.why": "[KEVIN: was hat es dir bedeutet]",
-  "journey.loadtest.when": "Jul 2026",
   "journey.loadtest.what": "Der Lasttest für YourBrand, erst als Bash-Skript, dann als eigener Lastgenerator in C++.",
   "journey.loadtest.why": "Wissen statt raten, wie viel YourBrand aushält — und dabei lernen, wo ein Backend unter Last wirklich einknickt.",
-  "journey.kevdev.when": "Sep 2026",
-  "journey.kevdev.what": "kev.dev, der sechste Anlauf auf eine eigene Seite. Dazu der Oskalizer für meinen Sohn.",
+  "journey.kevdev.what": "kev.dev, nach mehreren Anläufen auf eine eigene Seite. Dazu der Oskalizer für meinen Sohn.",
   "journey.kevdev.why": "Ein Portfolio, das man erlebt statt liest — und in dem jedes Element einen Grund hat.",
-  "journey.today.when": "heute",
   "journey.today.what": "[KEVIN: woran arbeitest du gerade]",
   "journey.today.why": "[KEVIN: warum]",
+  "journey.webstuff.what": "[KEVIN: 1 Satz, was du in der Webstuff-Phase gelernt hast]",
+  "journey.db.what": "[KEVIN: 1 Satz, was du in der DB-Phase gelernt hast]",
+  "journey.coffeeDb.what": "[KEVIN: 1 Satz zu Coffee DB]",
+  "journey.unity.what": "[KEVIN: 1 Satz zu Unity]",
+  "journey.browserGame.what": "[KEVIN: 1 Satz zum Browser Game]",
   // journey tree (journey-tree/): the +/- switch, date parts, badge, the key
   // to the shapes. Node titles come from data/journey/history.json (German);
   // their English versions are enNodeTitles in en.ts.
