@@ -8,7 +8,8 @@
 //   you scroll, stroke-dashoffset): each <div data-dg="…"> gets DIAGRAMS[…]
 // - the graphs of the big panels (konzept 7b): each <div data-graph="…">,
 //   lazily, via graphs.ts + graph.ts (DIAGRAMS.baukasten/db/tschobbo/kevdev stay as data,
-//   no longer drawn on the page)
+//   no longer drawn on the page); likewise each <div data-chart="…"> (the
+//   Baukasten's bar chart + tenant matrix) via charts.ts
 // - per [data-panel]: scene frame or kanji (panels.ts), teaser and number
 //   bar (numbers.ts, with its rules: live only "belegt", bar from 2 on)
 import "./sections.css";
@@ -284,30 +285,43 @@ function fillArt(el: HTMLElement) {
 // The big panels show a graph instead of the diagram. Renderer, adapters and
 // JSON are lazy chunks: nothing of it loads for the manga view at the top.
 
-/** Draws the graphs into `hosts` (each once; graphs.ts skips what's done). */
+/**
+ * Draws the graphs (data-graph, graphs.ts) and charts (data-chart, charts.ts)
+ * into `hosts` (each once; both modules skip what's done). Each module loads
+ * only when one of its hosts is asked for.
+ */
 function loadGraphs(hosts: HTMLElement[]) {
-  if (!hosts.length) return;
-  import("./graphs").then(async ({ loadGraph }) => {
-    await Promise.all(hosts.map(loadGraph));
+  const graphs = hosts.filter((h) => h.dataset.graph);
+  const charts = hosts.filter((h) => h.dataset.chart);
+  if (!graphs.length && !charts.length) return;
+  Promise.all([
+    graphs.length && import("./graphs").then(({ loadGraph }) => Promise.all(graphs.map(loadGraph))),
+    charts.length && import("./charts").then(({ loadChart }) => Promise.all(charts.map(loadChart))),
+  ]).then(() => {
     // the panels got taller (when the X-ray is on): everything below moved
     requestAnimationFrame(() => ScrollTrigger.refresh());
   });
 }
 
-/** Loads a graph once its panel is within a screen height of the view. */
+/** Loads a panel's graphs/charts once the panel is within a screen height of the view. */
 function watchGraphs(hosts: HTMLElement[]) {
-  const panelOf = new Map(hosts.map((h) => [h.closest(".proj") ?? h, h]));
+  // a panel can hold several hosts (the Baukasten: graph + two charts)
+  const hostsOf = new Map<Element, HTMLElement[]>();
+  for (const h of hosts) {
+    const panel = h.closest(".proj") ?? h;
+    hostsOf.set(panel, [...(hostsOf.get(panel) ?? []), h]);
+  }
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         io.unobserve(e.target);
-        loadGraphs([panelOf.get(e.target)!]);
+        loadGraphs(hostsOf.get(e.target)!);
       }
     },
     { rootMargin: "100% 0px" },
   );
-  panelOf.forEach((_, panel) => io.observe(panel));
+  hostsOf.forEach((_, panel) => io.observe(panel));
 }
 
 export function mountProjects(root: HTMLElement) {
@@ -318,7 +332,7 @@ export function mountProjects(root: HTMLElement) {
     const missing = [...new Set(NUMBERS.map((n) => n.panel))].filter((p) => !section.querySelector(`[data-panel="${p}"]`));
     if (missing.length) console.info(`[numbers] no panel yet for: ${missing.join(", ")}`);
   }
-  const graphHosts = [...section.querySelectorAll<HTMLElement>(".proj-graph[data-graph]")];
+  const graphHosts = [...section.querySelectorAll<HTMLElement>(".proj-graph[data-graph], .proj-chart[data-chart]")];
   const panels = section.querySelectorAll<HTMLElement>("[data-panel]");
   panels.forEach((el) => { fillArt(el); fillNumbers(el); });
   document.addEventListener(LANG_EVENT, () => panels.forEach(fillNumbers));

@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "source": "YourBrand",
+    "commit": "d5c628f",
+    "generatedBy": "scripts/graph-tenants.py",
+    "files": [
+      "backend/src/common/tenant/tenant.types.ts",
+      "tenants/default/tenant.json",
+      "tenants/campus-match/tenant.json",
+      "tenants/kiez/tenant.json",
+      "tenants/miteinander/tenant.json",
+      "tenants/underground/tenant.json",
+      "backend/src/**/*.controller.ts (@RequiresModule)"
+    ]
+  },
+  "modules": [
+    {
+      "id": "chat",
+      "nodes": [
+        "Chat"
+      ]
+    },
+    {
+      "id": "matching",
+      "nodes": [
+        "Matching"
+      ]
+    },
+    {
+      "id": "payments",
+      "nodes": [
+        "Payment"
+      ]
+    },
+    {
+      "id": "hidden",
+      "nodes": [
+        "Badge",
+        "Beef",
+        "Coin",
+        "Teeth"
+      ]
+    },
+    {
+      "id": "board",
+      "nodes": [
+        "Board"
+      ]
+    },
+    {
+      "id": "caretaker",
+      "nodes": [
+        "Care"
+      ]
+    },
+    {
+      "id": "orgs",
+      "nodes": [
+        "Org"
+      ]
+    },
+    {
+      "id": "shop",
+      "nodes": [
+        "Shop"
+      ]
+    }
+  ],
+  "tenants": [
+    {
+      "slug": "default",
+      "name": "YourBrand",
+      "tier": "premium",
+      "modules": [
+        "chat",
+        "matching",
+        "payments",
+        "hidden"
+      ]
+    },
+    {
+      "slug": "campus-match",
+      "name": "Campus Match",
+      "tier": "premium",
+      "modules": [
+        "chat",
+        "matching",
+        "payments"
+      ]
+    },
+    {
+      "slug": "kiez",
+      "name": "KiezConnect",
+      "tier": "core",
+      "modules": [
+        "chat",
+        "payments",
+        "board"
+      ]
+    },
+    {
+      "slug": "miteinander",
+      "name": "Miteinander",
+      "tier": "connect",
+      "modules": [
+        "chat",
+        "caretaker",
+        "orgs"
+      ]
+    },
+    {
+      "slug": "underground",
+      "name": "Underground",
+      "tier": "premium",
+      "modules": [
+        "chat",
+        "matching",
+        "payments",
+        "hidden"
+      ]
+    }
+  ]
+}

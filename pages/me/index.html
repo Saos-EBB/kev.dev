@@ -204,6 +204,12 @@
                   <dd><span class="dec-arrow" aria-hidden="true">→</span> <b data-i18n="proj.baukasten.dec3.pick">bleiben, Schweres über Redis, Queue und Object-Storage auslagern</b> <span data-i18n="proj.baukasten.dec3.why">Ein Rewrite würde den sauberen Kern (RLS, Email-Verschlüsselung, Coin-Ledger) unnötig riskieren.</span></dd>
                 </div>
               </dl>
+              <!-- two charts from data/graphs/ (charts.ts, lazy like the
+                   graph): endpoints per module (baukasten.json) and which
+                   tenant uses which module (tenants.json); without JS they
+                   stay empty, the bullets above carry the facts -->
+              <div class="proj-chart" data-chart="endpoints"></div>
+              <div class="proj-chart" data-chart="tenants"></div>
             </div>
           </article>
           <article class="proj proj--medium" data-panel="db">
