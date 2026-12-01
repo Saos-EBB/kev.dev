@@ -24,7 +24,6 @@
         }
       ],
       "track": "java",
-      "trackGrund": "java 98 %",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 5,
       "eigeneMitClaudeCoAutor": 1,
@@ -87,7 +86,6 @@
         }
       ],
       "track": "java",
-      "trackGrund": "java 100 %",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 1,
       "eigeneMitClaudeCoAutor": 0
@@ -124,7 +122,6 @@
         }
       ],
       "track": "ts",
-      "trackGrund": "ts 93 %",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 12,
       "eigeneMitClaudeCoAutor": 32
@@ -150,7 +147,7 @@
         }
       ],
       "track": "js",
-      "trackGrund": "js 100 %, ScriptCat-Userscripts",
+      "trackGrund": "ScriptCat-Userscripts",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 8,
       "eigeneMitClaudeCoAutor": 7,
@@ -199,7 +196,7 @@
         }
       ],
       "track": "ts",
-      "trackGrund": "ts 63 %, tsx 20 %, sql 10 % – NestJS/Next.js",
+      "trackGrund": "NestJS/Next.js",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 13,
       "eigeneMitClaudeCoAutor": 405,
@@ -229,7 +226,7 @@
         }
       ],
       "track": "sql",
-      "trackGrund": "ts 83 %, sql 15 % – Schema/Auth-Backend, Stufe-1 „YourBrand DB“",
+      "trackGrund": "Schema/Auth-Backend, Stufe-1 „YourBrand DB“",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 0,
       "eigeneMitClaudeCoAutor": 46,
@@ -258,7 +255,6 @@
         }
       ],
       "track": "ts",
-      "trackGrund": "tsx 62 %, ts 36 %",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 0,
       "eigeneMitClaudeCoAutor": 59,
@@ -303,7 +299,6 @@
         }
       ],
       "track": "ts",
-      "trackGrund": "tsx 46 %, ts 36 %",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 0,
       "eigeneMitClaudeCoAutor": 241
@@ -341,7 +336,7 @@
         }
       ],
       "track": "llm",
-      "trackGrund": "Job-Bot mit LLM-Anschreiben, ts 87 %",
+      "trackGrund": "Job-Bot mit LLM-Anschreiben",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 7,
       "eigeneMitClaudeCoAutor": 252,
@@ -382,7 +377,7 @@
         }
       ],
       "track": "llm",
-      "trackGrund": "Scraper + LLM-Anschreiben (llama.cpp), ts 91 %",
+      "trackGrund": "Scraper + LLM-Anschreiben (llama.cpp)",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 7,
       "eigeneMitClaudeCoAutor": 636,
@@ -408,7 +403,6 @@
         }
       ],
       "track": "js",
-      "trackGrund": "js 92 %",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 1,
       "eigeneMitClaudeCoAutor": 40,
@@ -443,7 +437,7 @@
         }
       ],
       "track": "python",
-      "trackGrund": "py 46 % / js 46 %, Tastatur-Grab in Python",
+      "trackGrund": "Tastatur-Grab in Python",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 0,
       "eigeneMitClaudeCoAutor": 34,
@@ -456,13 +450,13 @@
       "url": "https://github.com/Saos-EBB/kev.dev",
       "firstCommit": "2026-09-18",
       "lastCommit": "2026-12-01",
-      "commitCount": 388,
+      "commitCount": 390,
       "activeDays": 41,
       "commitsProMonat": {
         "2026-09": 118,
         "2026-10": 200,
         "2026-11": 61,
-        "2026-12": 9
+        "2026-12": 11
       },
       "sprachen": [
         {
@@ -487,10 +481,10 @@
         }
       ],
       "track": "web",
-      "trackGrund": "Portfolio-Seiten, ts 53 %, css 14 %",
+      "trackGrund": "Portfolio-Seiten",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 94,
-      "eigeneMitClaudeCoAutor": 379
+      "eigeneMitClaudeCoAutor": 381
     },
     {
       "id": "learn-cpp",
@@ -515,7 +509,6 @@
         }
       ],
       "track": "cpp",
-      "trackGrund": "cpp 89 %",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 0,
       "eigeneMitClaudeCoAutor": 1
@@ -538,7 +531,6 @@
         }
       ],
       "track": "python",
-      "trackGrund": "py 100 %",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 0,
       "eigeneMitClaudeCoAutor": 1,
@@ -604,7 +596,7 @@
         }
       ],
       "track": "web",
-      "trackGrund": "Vite-Seite, ts 81 %",
+      "trackGrund": "Vite-Seite",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 0,
       "eigeneMitClaudeCoAutor": 20,
@@ -644,7 +636,7 @@
         }
       ],
       "track": "cpp",
-      "trackGrund": "Name/Engine C++ (feat(cpp) d2e8c6d); Dateien: js 43 %, sh 27 %, cpp 12 %",
+      "trackGrund": "Name/Engine C++ (feat(cpp) d2e8c6d)",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 0,
       "eigeneMitClaudeCoAutor": 17,
@@ -685,7 +677,6 @@
         }
       ],
       "track": "ts",
-      "trackGrund": "ts 67 %, tsx 23 %",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 1,
       "eigeneMitClaudeCoAutor": 67,
@@ -726,7 +717,7 @@
         }
       ],
       "track": "python",
-      "trackGrund": "py 72 % – Django-Neubau",
+      "trackGrund": "Django-Neubau",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 0,
       "eigeneMitClaudeCoAutor": 243,
@@ -796,7 +787,6 @@
         }
       ],
       "track": "ts",
-      "trackGrund": "ts 79 %",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 1,
       "eigeneMitClaudeCoAutor": 25,
@@ -831,7 +821,6 @@
         }
       ],
       "track": "ts",
-      "trackGrund": "ts 91 %",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 9,
       "eigeneMitClaudeCoAutor": 628,
@@ -912,7 +901,7 @@
         }
       ],
       "track": "shell",
-      "trackGrund": "sh 38 %, js 25 % – Electron/Hyprland",
+      "trackGrund": "Electron/Hyprland",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 0,
       "eigeneMitClaudeCoAutor": 24,
@@ -993,7 +982,6 @@
         }
       ],
       "track": "ts",
-      "trackGrund": "ts 68 %, tsx 20 %",
       "tags": [
         "s1-pizzeria"
       ],
@@ -1036,7 +1024,7 @@
         }
       ],
       "track": "ts",
-      "trackGrund": "gemischt, ts 35 %",
+      "trackGrund": "gemischt",
       "tags": [],
       "claudeCommitsNichtGezaehlt": 44,
       "eigeneMitClaudeCoAutor": 109
@@ -1671,7 +1659,7 @@
       "parent": "yourbrand-db",
       "quelle": "erster eigener Commit (git log --all)",
       "parentGrund": "Merge von XXX + XXX-Frontend",
-      "panelId": "yourbrand",
+      "panelId": "baukasten",
       "datum": "2026-04-20",
       "track": "ts",
       "satz": "[KEVIN: 1 Satz]"
@@ -1917,8 +1905,8 @@
       "parent": "p-yourbrand",
       "quelle": "git log (numbers-recon)",
       "track": "ts",
-      "panelId": "yourbrand",
-      "freigegeben": false
+      "panelId": "baukasten",
+      "freigegeben": true
     },
     {
       "id": "c-yourbrand-2c622b7",
@@ -1931,8 +1919,8 @@
       "parent": "p-yourbrand",
       "quelle": "git log (numbers-recon)",
       "track": "ts",
-      "panelId": "yourbrand",
-      "freigegeben": false
+      "panelId": "baukasten",
+      "freigegeben": true
     },
     {
       "id": "c-yourbrand-0904cd0",
@@ -1945,8 +1933,8 @@
       "parent": "p-yourbrand",
       "quelle": "git log (numbers-recon)",
       "track": "ts",
-      "panelId": "yourbrand",
-      "freigegeben": false
+      "panelId": "baukasten",
+      "freigegeben": true
     },
     {
       "id": "c-yourbrand-16b2308",
@@ -1959,8 +1947,8 @@
       "parent": "p-yourbrand",
       "quelle": "git log (numbers-recon)",
       "track": "ts",
-      "panelId": "yourbrand",
-      "freigegeben": false
+      "panelId": "baukasten",
+      "freigegeben": true
     },
     {
       "id": "c-yourbrand-785f347",
@@ -1973,8 +1961,8 @@
       "parent": "p-yourbrand",
       "quelle": "git log (numbers-recon)",
       "track": "ts",
-      "panelId": "yourbrand",
-      "freigegeben": false
+      "panelId": "baukasten",
+      "freigegeben": true
     },
     {
       "id": "c-yourbrand-5375b08",
@@ -1987,8 +1975,8 @@
       "parent": "p-yourbrand",
       "quelle": "git log (numbers-recon)",
       "track": "ts",
-      "panelId": "yourbrand",
-      "freigegeben": false
+      "panelId": "baukasten",
+      "freigegeben": true
     },
     {
       "id": "c-yourbrand-a587999",
@@ -2001,8 +1989,8 @@
       "parent": "p-yourbrand",
       "quelle": "git log (numbers-recon)",
       "track": "ts",
-      "panelId": "yourbrand",
-      "freigegeben": false
+      "panelId": "baukasten",
+      "freigegeben": true
     },
     {
       "id": "c-yourbrand-10af530",
@@ -2015,8 +2003,8 @@
       "parent": "p-yourbrand",
       "quelle": "git log (numbers-recon)",
       "track": "ts",
-      "panelId": "yourbrand",
-      "freigegeben": false
+      "panelId": "baukasten",
+      "freigegeben": true
     },
     {
       "id": "c-loadtest-fc9c266",
@@ -2030,7 +2018,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "cpp",
       "panelId": "loadtest",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-loadtest-0b61179",
@@ -2044,7 +2032,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "cpp",
       "panelId": "loadtest",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-loadtest-76cc945",
@@ -2058,7 +2046,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "cpp",
       "panelId": "loadtest",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-loadtest-a5ff9d1",
@@ -2072,7 +2060,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "cpp",
       "panelId": "loadtest",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-loadtest-701241a",
@@ -2086,7 +2074,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "cpp",
       "panelId": "loadtest",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-loadtest-1f350a6",
@@ -2100,7 +2088,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "cpp",
       "panelId": "loadtest",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-loadtest-4d1e938",
@@ -2114,7 +2102,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "cpp",
       "panelId": "loadtest",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-loadtest-ee2bf78",
@@ -2128,7 +2116,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "cpp",
       "panelId": "loadtest",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-jobbot-4612b15",
@@ -2142,7 +2130,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "llm",
       "panelId": "tschobbo",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-jobbot-11c344f",
@@ -2156,7 +2144,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "llm",
       "panelId": "tschobbo",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-jobbot-bac0990",
@@ -2170,7 +2158,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "llm",
       "panelId": "tschobbo",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-jobbot-a30dead",
@@ -2184,7 +2172,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "llm",
       "panelId": "tschobbo",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-jobbot-2f1dc3c",
@@ -2198,7 +2186,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "llm",
       "panelId": "tschobbo",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-jobbot-25b4b3e",
@@ -2212,7 +2200,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "llm",
       "panelId": "tschobbo",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-instantjobbot-8a4081c",
@@ -2226,7 +2214,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "llm",
       "panelId": "tschobbo",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-instantjobbot-54cebaf",
@@ -2240,7 +2228,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "llm",
       "panelId": "tschobbo",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-kev.dev-cdbab47",
@@ -2254,7 +2242,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "web",
       "panelId": "kevdev",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-kev.dev-8cfaf09",
@@ -2268,7 +2256,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "web",
       "panelId": "kevdev",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-kev.dev-4d273d8",
@@ -2282,7 +2270,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "web",
       "panelId": "kevdev",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-kev.dev-7fcbab0",
@@ -2296,7 +2284,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "web",
       "panelId": "kevdev",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-kev.dev-a93b6c3",
@@ -2310,7 +2298,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "web",
       "panelId": "kevdev",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-kev.dev-38df463",
@@ -2324,7 +2312,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "web",
       "panelId": "kevdev",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-kev.dev-09986fd",
@@ -2338,7 +2326,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "web",
       "panelId": "kevdev",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-kev.dev-1ced5fe",
@@ -2352,7 +2340,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "web",
       "panelId": "kevdev",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-agent-tile-f460573",
@@ -2366,7 +2354,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "shell",
       "panelId": "agenttile",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-agent-tile-657579a",
@@ -2380,7 +2368,7 @@
       "quelle": "git log (diffstat)",
       "track": "shell",
       "panelId": "agenttile",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-agent-tile-8a6e707",
@@ -2394,7 +2382,7 @@
       "quelle": "git log (diffstat)",
       "track": "shell",
       "panelId": "agenttile",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-agent-tile-942aba4",
@@ -2408,7 +2396,7 @@
       "quelle": "git log (diffstat)",
       "track": "shell",
       "panelId": "agenttile",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-agent-tile-42bad48",
@@ -2422,7 +2410,7 @@
       "quelle": "git log (diffstat)",
       "track": "shell",
       "panelId": "agenttile",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-agent-tile-ef8c4f6",
@@ -2436,7 +2424,7 @@
       "quelle": "git log (diffstat)",
       "track": "shell",
       "panelId": "agenttile",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-agent-tile-274354a",
@@ -2450,7 +2438,7 @@
       "quelle": "git log (diffstat)",
       "track": "shell",
       "panelId": "agenttile",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-agent-tile-b1ff61a",
@@ -2464,7 +2452,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "shell",
       "panelId": "agenttile",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-aniscript-d9bdeb1",
@@ -2478,7 +2466,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "js",
       "panelId": "userscripts",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-aniscript-44e3489",
@@ -2492,7 +2480,7 @@
       "quelle": "git log (diffstat)",
       "track": "js",
       "panelId": "userscripts",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-aniscript-74def48",
@@ -2506,7 +2494,7 @@
       "quelle": "git log (diffstat)",
       "track": "js",
       "panelId": "userscripts",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-aniscript-8d09418",
@@ -2520,7 +2508,7 @@
       "quelle": "git log (diffstat)",
       "track": "js",
       "panelId": "userscripts",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-aniscript-f651123",
@@ -2534,7 +2522,7 @@
       "quelle": "git log (diffstat)",
       "track": "js",
       "panelId": "userscripts",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-aniscript-e09b91c",
@@ -2548,7 +2536,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "js",
       "panelId": "userscripts",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-aniscript-4b6e6f1",
@@ -2562,7 +2550,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "js",
       "panelId": "userscripts",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-aniscript-5c12cbd",
@@ -2576,7 +2564,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "js",
       "panelId": "userscripts",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-oskalizer-f60a8c9",
@@ -2590,7 +2578,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "python",
       "panelId": "oskalizer",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-oskalizer-6462467",
@@ -2604,7 +2592,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "python",
       "panelId": "oskalizer",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-oskalizer-2b0f046",
@@ -2618,7 +2606,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "python",
       "panelId": "oskalizer",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-oskalizer-f12992f",
@@ -2632,7 +2620,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "python",
       "panelId": "oskalizer",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-oskalizer-dce375a",
@@ -2646,7 +2634,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "python",
       "panelId": "oskalizer",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-oskalizer-0e98b2f",
@@ -2660,7 +2648,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "python",
       "panelId": "oskalizer",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-oskalizer-f9e0c28",
@@ -2674,7 +2662,7 @@
       "quelle": "git log (feat/perf/fix)",
       "track": "python",
       "panelId": "oskalizer",
-      "freigegeben": false
+      "freigegeben": true
     },
     {
       "id": "c-oskalizer-1c25af5",
@@ -2688,7 +2676,7 @@
       "quelle": "git log (numbers-recon)",
       "track": "python",
       "panelId": "oskalizer",
-      "freigegeben": false
+      "freigegeben": true
     }
   ]
 }
