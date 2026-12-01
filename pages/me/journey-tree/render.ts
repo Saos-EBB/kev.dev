@@ -20,10 +20,14 @@
 //     with "Commits zeigen" and "Zum Projekt →" where there are any.
 // Unfolded commits are part of the tree (buildTree's `expanded`), so both
 // layouts place them like any other node, at level 1 too.
-// Later: step 6 (growing: the data-depth / data-to attributes below).
+// Step 6 (grow.ts): the tree grows once at first sight (CSS, delays written
+// here as --jt-in / --jt-len), and +/- and stufe 3 animate from the old
+// drawing into the new one (FLIP). Reduced motion (`calm`): neither.
 import "./journey-tree.css";
 import raw from "virtual:journey";
 import { reveal } from "../reveal";
+import { calm } from "../motion";
+import { frameOf, growTiming, switchTree, type Frame, type Pos } from "./grow";
 import { currentLang, LANG_EVENT } from "../i18n";
 import { scrollToEl } from "../scroll";
 import { buildTree, dateLabel, esc, listHtml, titleOf, tr, type JNode, type JourneyData, type Lang, type NodeTyp } from "./data";
@@ -95,7 +99,7 @@ function run(q: Run): string {
 // a node is a button: its name is title + date (the label's text is hidden
 // from screen readers, it would only repeat that); aria-expanded where it
 // has commits to unfold
-function node(p: Placed, lang: Lang, expanded: ReadonlySet<string>): string {
+function node(p: Placed, lang: Lang, expanded: ReadonlySet<string>, delay: number): string {
   const n = p.t.node;
   const cls = `jt-node jt-node--${n.typ}${n.badge ? " jt-node--pregit" : ""}`;
   const l = p.label;
@@ -103,47 +107,59 @@ function node(p: Placed, lang: Lang, expanded: ReadonlySet<string>): string {
   const name = [titleOf(n, lang), dateLabel(n, lang)].filter(Boolean).join(", ");
   const exp = WITH_COMMITS.has(n.id) ? ` aria-expanded="${expanded.has(n.id)}"` : "";
   return (
-    `<g class="${cls}" data-id="${esc(n.id)}" data-depth="${p.t.depth}" tabindex="0" role="button" aria-label="${esc(name)}"${exp}>` +
+    `<g class="${cls}" data-id="${esc(n.id)}" data-depth="${p.t.depth}" style="--jt-in:${delay.toFixed(2)}s" tabindex="0" role="button" aria-label="${esc(name)}"${exp}>` +
     `<g transform="translate(${p.x} ${p.y})">${shape(n.typ, p.r)}</g>` +
     `<g class="jt-label" transform="${frame}" aria-hidden="true">${l.runs.map(run).join("")}</g></g>`
   );
 }
 
 // --- edges: down from the parent, along a bus, down into the child; one path
-// per child (step 6 can draw each with stroke-dashoffset) --------------------
+// per child, pathLength 1 so the first growth can draw it with stroke-dashoffset
 
-function edge(p: Placed): string {
+function edgePath(p: Placed): string {
   const q = p.parent!;
-  return `<path class="jt-edge" data-to="${esc(p.t.node.id)}" d="M${q.x} ${q.y + q.r}V${p.busY}H${p.x}V${p.y - p.r}"/>`;
+  return `M${q.x} ${q.y + q.r}V${p.busY}H${p.x}V${p.y - p.r}`;
 }
 
 // the branch label ("Java", "SQL", …) on the drop into the child, below the bus
-function tag(p: Placed): string {
+function tag(p: Placed, delay: number): string {
   const g = p.tag;
   if (!g) return "";
   return (
-    `<g class="jt-tag"><rect x="${g.x - g.w / 2}" y="${g.y - 7}" width="${g.w}" height="14" rx="2"/>` +
+    `<g class="jt-tag" data-to="${esc(p.t.node.id)}" style="--jt-in:${delay.toFixed(2)}s"><rect x="${g.x - g.w / 2}" y="${g.y - 7}" width="${g.w}" height="14" rx="2"/>` +
     `<text x="${g.x}" y="${g.y + 3.5}">${esc(g.text)}</text></g>`
   );
 }
 
-/** The tree as SVG; `mobileWidth`: the container's width on mobile (the git-log layout fills it), null on desktop. */
-function svg(level: 1 | 2, expanded: ReadonlySet<string>, lang: Lang, mobileWidth: number | null): string {
+/**
+ * The tree as SVG, plus every node's place (for the switch animation, grow.ts);
+ * `mobileWidth`: the container's width on mobile (the git-log layout fills it), null on desktop.
+ */
+function svg(level: 1 | 2, expanded: ReadonlySet<string>, lang: Lang, mobileWidth: number | null): { html: string; pos: Map<string, Pos> } {
   const tree = buildTree(data.knoten, { level, expanded });
   const mobile = mobileWidth !== null;
   const { nodes, width, height } = mobile ? layoutMobile(tree, lang, mobileWidth) : layoutDesktop(tree, lang);
   const kids = nodes.filter((p) => p.parent);
-  const edgeOf = mobile
-    ? (p: Placed) => `<path class="jt-edge" data-to="${esc(p.t.node.id)}" d="${edgePathMobile(p)}"/>`
-    : edge;
-  return (
+  const pos = new Map(nodes.map((p) => [p.t.node.id, { x: p.x, y: p.y, parent: p.parent?.t.node.id ?? null }]));
+  // first sight (CSS): each edge grows from its parent's row to its child's,
+  // the node pops when it's reached, the branch tag shows once the edge is there
+  const time = growTiming(nodes.map((p) => p.y));
+  const edgeOf = (p: Placed) => {
+    const { delay, len } = time.edge(p.parent!.y, p.y);
+    return (
+      `<path class="jt-edge" data-to="${esc(p.t.node.id)}" pathLength="1" style="--jt-in:${delay.toFixed(2)}s;--jt-len:${len.toFixed(2)}s" ` +
+      `d="${mobile ? edgePathMobile(p) : edgePath(p)}"/>`
+    );
+  };
+  const html = (
     `<svg class="jt-svg${mobile ? " jt-svg--m" : ""}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" ` +
     `style="max-width:${width}px" focusable="false">` +
     `<g class="jt-edges" aria-hidden="true">${kids.map(edgeOf).join("")}</g>` +
-    `<g class="jt-tags" aria-hidden="true">${kids.map(tag).join("")}</g>` +
-    `<g class="jt-nodes">${nodes.map((p) => node(p, lang, expanded)).join("")}</g>` +
+    `<g class="jt-tags" aria-hidden="true">${kids.map((p) => tag(p, time.node(p.y) - 0.1)).join("")}</g>` +
+    `<g class="jt-nodes">${nodes.map((p) => node(p, lang, expanded, time.node(p.y))).join("")}</g>` +
     `</svg>`
   );
+  return { html, pos };
 }
 
 // the key to the shapes, under the tree
@@ -181,13 +197,21 @@ export function mountJourneyTree(host: HTMLElement) {
   let level: 1 | 2 = 1;
   const expanded = new Set<string>(); // nodes whose commits are unfolded
   let drawnWidth = 0; // the width the mobile graph was laid out for
+  let drawnPos = new Map<string, Pos>(); // where the current drawing's nodes are
   const card = new NodeCard(host);
-  const draw = () => {
+  /** `animate`: +/- and stufe 3 play from the old drawing into the new one (grow.ts); language, resize: at once */
+  const draw = (animate = false) => {
     const lang = currentLang();
     // the focus sits on a node: back onto the same node after redrawing
     const focused = (document.activeElement as Element | null)?.closest?.(".jt-node")?.getAttribute("data-id");
+    // the old drawing as it is on screen, before it's replaced (only once the
+    // tree has grown in: before that nobody has seen it)
+    const oldSvg = canvas.querySelector<SVGSVGElement>(".jt-svg");
+    const old: Frame | null = animate && !calm && oldSvg && host.classList.contains("is-in") ? frameOf(oldSvg, drawnPos) : null;
     drawnWidth = canvas.clientWidth;
-    canvas.innerHTML = svg(level, expanded, lang, MOBILE.matches ? Math.max(240, drawnWidth) : null);
+    const drawn = svg(level, expanded, lang, MOBILE.matches ? Math.max(240, drawnWidth) : null);
+    canvas.innerHTML = drawn.html;
+    drawnPos = drawn.pos;
     list.innerHTML = listHtml(buildTree(data.knoten, { level, expanded }), lang);
     if (focused) nodeEl(focused)?.focus({ preventScroll: true });
     // an open card follows its node (new text, new place), or closes when the node is gone
@@ -200,6 +224,9 @@ export function mountJourneyTree(host: HTMLElement) {
     toggle.setAttribute("aria-label", tr(lang, "jtree.more"));
     toggle.title = tr(lang, "jtree.more");
     toggle.innerHTML = `<span aria-hidden="true">${level === 1 ? "+" : "−"}</span>`;
+    // last, so the card above was placed at the nodes' final places
+    const newSvg = canvas.querySelector<SVGSVGElement>(".jt-svg");
+    if (old && newSvg) switchTree(old, frameOf(newSvg, drawnPos));
   };
 
   // --- the info card (step 4) ---------------------------------------------
@@ -237,7 +264,7 @@ export function mountJourneyTree(host: HTMLElement) {
   const toggleCommits = (id: string) => {
     if (expanded.has(id)) expanded.delete(id);
     else expanded.add(id);
-    draw(); // stufe 3 appears at once (growing comes in step 6)
+    draw(true); // stufe 3 grows out of its node (grow.ts)
   };
 
   /** A click/tap or Enter/Space on a node; `keyboard`: then the focus goes into a card that opens as a dialog. */
@@ -381,9 +408,9 @@ export function mountJourneyTree(host: HTMLElement) {
   // a native button: Enter and Space click it, the focus stays on it
   toggle.addEventListener("click", () => {
     level = level === 1 ? 2 : 1;
-    draw();
+    draw(true);
   });
-  document.addEventListener(LANG_EVENT, draw);
+  document.addEventListener(LANG_EVENT, () => draw());
   // across 700 px (resize, rotating): the other layout; mobile starts at level 1 again (concept #16)
   MOBILE.addEventListener("change", () => {
     if (MOBILE.matches) level = 1;
@@ -399,6 +426,7 @@ export function mountJourneyTree(host: HTMLElement) {
     });
   }).observe(canvas);
   draw();
-  // comes in once, like the panels (reduced motion: reveal() does nothing)
+  // comes in once, like the panels, and the tree grows as it does (journey-tree.css);
+  // reduced motion: reveal() does nothing, all there at once
   reveal([host], { threshold: 0.1 });
 }

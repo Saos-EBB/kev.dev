@@ -12,7 +12,8 @@
 
 /* --- the SVG --- */
 .jtree-canvas { display: flex; justify-content: center; }
-.jt-svg { display: block; width: 100%; height: auto; }
+.jt-svg { display: block; width: 100%; height: auto; overflow: visible; } /* visible: nodes flying in/out of a switch (grow.ts) may cross the edge */
+.jt-ghosts { pointer-events: none; } /* nodes on their way out (grow.ts) */
 .jt-edge { fill: none; stroke: var(--on-surface); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .jt-shape { fill: var(--surface); stroke: var(--on-surface); stroke-width: 3; stroke-linejoin: round; }
 .jt-node--phase .jt-shape, .jt-node--version .jt-shape { fill: var(--on-surface); }
@@ -136,6 +137,26 @@
 /* comes in once (reveal.ts); reduced motion: there from the start */
 .reveal-on .jtree { transition: opacity 0.5s ease-out, translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .reveal-on .jtree:not(.is-in) { opacity: 0; translate: 0 48px; }
+
+/* step 6: the tree grows once with it (grow.ts, concept #17): top to bottom,
+   edges drawn along their length (pathLength="1"), nodes pop, labels and branch
+   tags fade in. Delays and lengths come per element from render.ts (--jt-in,
+   --jt-len). The start state only exists under html.reveal-on before .is-in; after that
+   nothing switches any more, and redrawn nodes are just there. */
+.reveal-on .jtree .jt-edge {
+  stroke-dasharray: 1 1;
+  transition: stroke-dashoffset var(--jt-len, 0.2s) linear var(--jt-in, 0s);
+}
+.reveal-on .jtree .jt-shape {
+  transform-box: fill-box; transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) var(--jt-in, 0s), opacity 0.12s linear var(--jt-in, 0s);
+}
+.reveal-on .jtree .jt-label, .reveal-on .jtree .jt-tag { transition: opacity 0.3s ease-out var(--jt-in, 0s); }
+.reveal-on .jtree:not(.is-in) .jt-edge { stroke-dashoffset: 1; }
+.reveal-on .jtree:not(.is-in) .jt-shape { transform: scale(0.2); opacity: 0; }
+.reveal-on .jtree:not(.is-in) :is(.jt-label, .jt-tag) { opacity: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   :root:not(.force-motion) .reveal-on .jtree { transition: none; opacity: 1; translate: none; }
+  :root:not(.force-motion) .reveal-on .jtree :is(.jt-edge, .jt-shape, .jt-label, .jt-tag) { transition: none; stroke-dashoffset: 0; transform: none; opacity: 1; }
 }
