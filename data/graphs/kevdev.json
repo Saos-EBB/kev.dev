@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "kev.dev",
-    "commit": "5304a36",
+    "commit": "ba73c4a",
     "generatedBy": "scripts/graph-kevdev.py",
     "pageCount": 15
   },
@@ -101,6 +101,16 @@
     {
       "id": "pages/me/contact.ts",
       "label": "contact",
+      "external": false
+    },
+    {
+      "id": "pages/me/graph.ts",
+      "label": "graph",
+      "external": false
+    },
+    {
+      "id": "pages/me/graphs.ts",
+      "label": "graphs",
       "external": false
     },
     {
@@ -216,6 +226,16 @@
       "lazy": false
     },
     {
+      "from": "pages/me/graph.ts",
+      "to": "pages/me/i18n",
+      "lazy": false
+    },
+    {
+      "from": "pages/me/graphs.ts",
+      "to": "pages/me/graph.ts",
+      "lazy": false
+    },
+    {
       "from": "pages/me/hero.ts",
       "to": "gsap",
       "lazy": false
@@ -324,6 +344,11 @@
       "from": "pages/me/projects.ts",
       "to": "gsap",
       "lazy": false
+    },
+    {
+      "from": "pages/me/projects.ts",
+      "to": "pages/me/graphs.ts",
+      "lazy": true
     },
     {
       "from": "pages/me/projects.ts",
