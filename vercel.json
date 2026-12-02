@@ -3,39 +3,124 @@
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "redirects": [
     {
       "source": "/",
-      "destination": "/adhdActivated",
+      "destination": "https://kev-active.vercel.app/adhdActivated",
+      "permanent": false
+    },
+    {
+      "source": "/me",
+      "destination": "https://kev-me.vercel.app/me",
+      "permanent": false
+    },
+    {
+      "source": "/mockup",
+      "destination": "https://kev-me.vercel.app/mockup",
+      "permanent": false
+    },
+    {
+      "source": "/links",
+      "destination": "https://kev-me.vercel.app/links",
+      "permanent": false
+    },
+    {
+      "source": "/impressum",
+      "destination": "https://kev-me.vercel.app/impressum",
+      "permanent": false
+    },
+    {
+      "source": "/datenschutz",
+      "destination": "https://kev-me.vercel.app/datenschutz",
+      "permanent": false
+    },
+    {
+      "source": "/lessAdhd",
+      "destination": "https://kev-less.vercel.app/lessAdhd",
+      "permanent": false
+    },
+    {
+      "source": "/lessLab",
+      "destination": "https://kev-less.vercel.app/lessLab",
+      "permanent": false
+    },
+    {
+      "source": "/graph/:id(yourbrand|tschobbo|kevdev)",
+      "destination": "https://kev-less.vercel.app/lessAdhd#eng/:id",
+      "permanent": false
+    },
+    {
+      "source": "/graph/:id(yourbrand|tschobbo|kevdev).html",
+      "destination": "https://kev-less.vercel.app/lessAdhd#eng/:id",
+      "permanent": false
+    },
+    {
+      "source": "/ct-look",
+      "destination": "https://kev-ct.vercel.app/ct-look",
+      "permanent": false
+    },
+    {
+      "source": "/adhdActivated",
+      "destination": "https://kev-active.vercel.app/adhdActivated",
+      "permanent": false
+    },
+    {
+      "source": "/adhdActivated/:path*",
+      "destination": "https://kev-active.vercel.app/adhdActivated/:path*",
       "permanent": false
     },
     {
       "source": "/agressiveIntro",
-      "destination": "/adhdActivated",
-      "permanent": true
+      "destination": "https://kev-active.vercel.app/adhdActivated",
+      "permanent": false
     },
     {
-      "source": "/graph/:id(yourbrand|tschobbo|kevdev)",
-      "destination": "/lessAdhd#eng/:id",
-      "permanent": true
-    },
-    {
-      "source": "/graph/:id(yourbrand|tschobbo|kevdev).html",
-      "destination": "/lessAdhd#eng/:id",
-      "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/adhdActivated/:path*",
-      "destination": "/adhdActivated"
+      "source": "/adhdLab",
+      "destination": "https://kev-adhdlab-saos.vercel.app/adhdLab",
+      "permanent": false
     },
     {
       "source": "/adhdLab/:path*",
-      "destination": "/adhdLab"
+      "destination": "https://kev-adhdlab-saos.vercel.app/adhdLab/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/tryout",
+      "destination": "https://kev-adhdlab-saos.vercel.app/tryout",
+      "permanent": false
+    },
+    {
+      "source": "/legacy",
+      "destination": "https://kev-legacy-saos.vercel.app/legacy",
+      "permanent": false
+    },
+    {
+      "source": "/saos",
+      "destination": "https://kev-legacy-saos.vercel.app/saos",
+      "permanent": false
+    },
+    {
+      "source": "/notHosted",
+      "destination": "https://kev-legacy-saos.vercel.app/notHosted",
+      "permanent": false
+    },
+    {
+      "source": "/yourbrand",
+      "destination": "https://yourbrand-concept.vercel.app/",
+      "permanent": false
+    },
+    {
+      "source": "/yourbrand/:path*",
+      "destination": "https://yourbrand-concept.vercel.app/:path*",
+      "permanent": false
     }
   ]
 }
