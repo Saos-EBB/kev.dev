@@ -118,6 +118,11 @@
       "permanent": false
     },
     {
+      "source": "/yourbrand/",
+      "destination": "https://yourbrand-concept.vercel.app/",
+      "permanent": false
+    },
+    {
       "source": "/yourbrand/:path*",
       "destination": "https://yourbrand-concept.vercel.app/:path*",
       "permanent": false
